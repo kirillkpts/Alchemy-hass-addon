@@ -1,0 +1,3942 @@
+[
+  {
+    "id": "alexander",
+    "title": "Alexander",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Crème de Cacao (Brown)",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Cream",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Sprinkle fresh ground nutmeg on top.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "img": "alexander.webp",
+    "glass": "купе",
+    "description": "«Alexander» — сливочный и нежный коктейль с гладким, бархатистым вкусом. Cognac придает теплоту и глубину, а крем-де-какао придает нежную шоколадную сладость. Свежие сливки смягчают края, создавая сбалансированный и округлый глоток. Гарнир из мускатного ореха привносит тонкую пряность, которая дополняет насыщенность, но не подавляет.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/alexander/"
+  },
+  {
+    "id": "amaretto-sour",
+    "title": "Amaretto Sour",
+    "ingredients": [
+      {
+        "name": "Disaronno",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar syrup (optional)",
+        "amount": 5.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg white (optional)",
+        "amount": 1.0,
+        "unit": "белок"
+      }
+    ],
+    "garnish": "Garnish with a slice of lemon.",
+    "steps": [
+      "Shake all the ingredients with ice."
+    ],
+    "img": "amaretto-sour.webp",
+    "glass": "скалы",
+    "description": "Amaretto Sour — нежный ореховый коктейль с идеальным балансом кисло-сладкого. Миндальный вкус амаретто дополняется свежим лимонным соком, а яичный белок создает шелковистую пену. Он насыщенный, но освежающий, что делает его классикой, которая нравится публике.",
+    "base": "Амаретто",
+    "source": "https://disaronno.com/en-au/drinks/disaronno-sour/"
+  },
+  {
+    "id": "americano",
+    "title": "Americano",
+    "ingredients": [
+      {
+        "name": "Bitter Campari",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda Water",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with half orange slice and a lemon zest.",
+    "steps": [
+      "Mix the ingredients directly in an old fashioned glass filled with ice cubes.",
+      "Add a splash of Soda Water. Stir gently."
+    ],
+    "img": "americano.webp",
+    "glass": "скалы",
+    "description": "Americano легкий и освежающий, с отчетливым горько-сладким характером. Campari привносит острую травяную горчинку, а сладкий Vermouth добавляет глубину и нежную сладость. Газированная вода поднимает настроение напитку, придавая ему хрустящую и шипучую текстуру. Общий баланс доступен, что делает его мягким коктейлем в стиле аперитива.",
+    "base": "Кампари",
+    "source": "https://iba-world.com/iba-cocktail/americano/"
+  },
+  {
+    "id": "angel-face",
+    "title": "Angel Face",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Apricot Brandy",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Calvados",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "img": "angel-face.webp",
+    "glass": "купе",
+    "description": "Angel Face представляет собой многослойный фруктовый профиль с сухой основой. Gin привносит свежие растительные ноты, а абрикосовый Brandy добавляет сладость косточковых фруктов. Calvados привносит яблочные ноты, которые дополняют вкус тонкой сложностью. Вкус гладкий и сбалансированный, в равной степени сочетающий свежесть и глубину.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/angel-face/"
+  },
+  {
+    "id": "aperol-spritz",
+    "title": "Aperol Spritz",
+    "ingredients": [
+      {
+        "name": "Prosecco D.O.C.",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Aperol",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda water",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Orange slice",
+        "amount": 1.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with a slice of orange.",
+    "steps": [
+      "Fill a large wine glass generously with ice.",
+      "Pour in 3 parts of Prosecco D.O.C.",
+      "Add 2 parts of Aperol.",
+      "Top up with 1 part of soda water."
+    ],
+    "img": "aperol-spritz.webp",
+    "glass": "вино",
+    "description": "Aperol Spritz — легкий, освежающий итальянский аперитив красивого оранжевого оттенка. Aperol привносит горько-сладкий цитрусовый вкус, сбалансированный шипучестью Prosecco и газированной воды. Он идеально подходит для теплых вечеров и общественных встреч.",
+    "base": "Апероль",
+    "source": "https://www.aperol.com/en-us/aperol-spritz-cocktail/"
+  },
+  {
+    "id": "aviation",
+    "title": "Aviation",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      }
+    ],
+    "garnish": "Optional Maraschino Cherry.",
+    "steps": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with cracked ice and strain into a chilled cocktail glass."
+    ],
+    "img": "aviation.webp",
+    "glass": "купе",
+    "description": "The Aviation — нежный коктейль с цветочно-цитрусовыми нотами. Gin обеспечивает свежую основу, а Maraschino Liqueur добавляет тонкую вишневую сладость. Лимонный сок придает напитку терпкую кислинку, уравновешивая богатство остальных элементов. Фиолетовый крем придает нежную цветочную ноту, делая глоток гладким и изысканным.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/aviation/"
+  },
+  {
+    "id": "bees-knees",
+    "title": "Bee’s Knees",
+    "ingredients": [
+      {
+        "name": "Dry Gin",
+        "amount": 52.5,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "ч. л."
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Optionally garnish with a lemon or orange zest.",
+    "steps": [
+      "Stir honey with lemon and orange juices until it dissolves, add gin and shake with ice. Strain into a chilled cocktail glass."
+    ],
+    "img": "bees-knees.webp",
+    "glass": "купе",
+    "description": "The Bee’s Knees предлагает яркий цитрусовый профиль, смягченный естественной сладостью меда. Gin обеспечивает свежую растительную основу, которая уравновешивает терпкость лимона и апельсина. Мед придает напитку гладкую текстуру и завершает острые ноты, придавая напитку нежный вкус. В целом, он освежающий, но многослойный, с гармонией сладких, кислых и травяных элементов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/bees-knees/"
+  },
+  {
+    "id": "bellini",
+    "title": "Bellini",
+    "ingredients": [
+      {
+        "name": "Prosecco",
+        "amount": 100.0,
+        "unit": "мл"
+      },
+      {
+        "name": "White Peach Puree",
+        "amount": 50.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "N/A.",
+    "steps": [
+      "Pour peach puree into the mixing glass with ice, add the Prosecco wine.",
+      "Stir gently and pour in a chilled flute glass.",
+      "NOTE: Puccini – Fresh Mandarin Orange Juice; Rossini – Fresh Strawberry Puree; Tintoretto – Fresh Pomegranate Juice."
+    ],
+    "img": "bellini.webp",
+    "glass": "вино",
+    "description": "Bellini легкий и шипучий, с нежным фруктовым характером. Персиковое пюре придает мягкую сладость и бархатистую текстуру, а Prosecco создает хрустящие пузырьки и сухое послевкусие. Баланс мягкий: фрукты и игристое вино дополняют друг друга, но не подавляют. Его вкус гладкий и живой, что делает его тонким и освежающим выбором.",
+    "base": "Просекко",
+    "source": "https://iba-world.com/iba-cocktail/bellini/"
+  },
+  {
+    "id": "between-the-sheets",
+    "title": "Between the Sheets",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cognac",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Triple Sec",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with ice and strain into a chilled cocktail glass."
+    ],
+    "img": "between-the-sheets.webp",
+    "glass": "купе",
+    "description": "Between the Sheets сочетается теплота Cognac с более легким характером Rum, сбалансированная цитрусовыми и апельсиновым ликером. Лимонный сок добавляет острую кислотность, которая отсекает богатство спиртных напитков. Трипл сек придает нотку сладости и ярко-оранжевые нотки, завершающие смесь. Вкус свежий и гладкий, с многослойной сложностью, которая остается сбалансированной.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/between-the-sheets/"
+  },
+  {
+    "id": "black-russian",
+    "title": "Black Russian",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Coffee Liqueur",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour the ingredients into the old fashioned glass filled with ice cubes.",
+      "Stir gently. strain ingredients into old fashioned glass filled with ice.",
+      "NOTE: WHITE RUSSIAN – Float fresh cream on the top and stir in slowly."
+    ],
+    "img": "black-russian.webp",
+    "glass": "скалы",
+    "description": "Black Russian – смелый и прямолинейный напиток с сильным кофейным вкусом, поддерживаемым чистой водочной основой. Кофейный ликер добавляет сладости и глубины, создавая плавный контраст с нейтральностью спиртного. Вкус у него богатый, но несложный, со слегка сиропообразной текстурой ликера. В целом это прямой и сбалансированный напиток с темным, крепким характером.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/black-russian/"
+  },
+  {
+    "id": "bloody-mary",
+    "title": "Bloody Mary",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Tomato Juice",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "Tabasco, Celery Salt, Pepper",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Celery, lemon wedge (Optional).",
+    "steps": [
+      "Stir gently all the ingredients in a mixing glass with ice, pour into rocks glass.",
+      "NOTE: If requested served with ice, pour into highball glass."
+    ],
+    "img": "bloody-mary.webp",
+    "glass": "скалы",
+    "description": "Bloody Mary пикантна и крепка, сочетая в себе чистую нейтральность водки с насыщенностью томатного сока. Лимонный сок добавляет яркости, а вустершир и острый соус придают глубину и остроту. Приправы, такие как соль и перец из сельдерея, усиливают сложность, придавая напитку многослойный характер. Вкус полный и гладкий, с балансом кислотности, пряностей и вкусов умами.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/bloody-mary/"
+  },
+  {
+    "id": "blue-lagoon",
+    "title": "Blue Lagoon",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Blue Curaçao",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lemon-lime soda",
+        "amount": 75.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with an orange slice and maraschino cherry.",
+    "steps": [
+      "Pour the vodka, blue curaçao and lime juice into a Collins glass and briefly stir.",
+      "Fill the glass with ice.",
+      "Top with lemon-lime soda and briefly stir."
+    ],
+    "img": "blue-lagoon.webp",
+    "glass": "хайбол",
+    "description": "Blue Lagoon — яркий и освежающий хайбол. Его яркий синий цвет происходит от Blue Curacao, который придает вину сладкий апельсиновый привкус. В сочетании с Vodka и лимонадом это пикантный цитрусовый напиток, идеально подходящий для летних дней.",
+    "base": "Водка",
+    "source": "https://www.diffordsguide.com/cocktails/recipe/264/blue-lagoon"
+  },
+  {
+    "id": "boulevardier",
+    "title": "Boulevardier",
+    "ingredients": [
+      {
+        "name": "Bourbon or Rye Whiskey",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Bitter Campari",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a orange zest, optionally a lemon zest.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "img": "boulevardier.webp",
+    "glass": "купе",
+    "description": "Boulevardier – смелый и горько-сладкий вкус, в основе которого лежит Whiskey, обеспечивающий теплоту и глубину. Campari придает острую травяную горечь, которая контрастирует с округлой сладостью Vermouth. Баланс структурирован, каждый элемент вносит свой вклад в многослойный вкусовой профиль. Вкус у него гладкий и слегка вязкий, что делает его созерцательным и хорошо сбалансированным коктейлем.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/boulevardier/"
+  },
+  {
+    "id": "bramble",
+    "title": "Bramble",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 12.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Crème de Mûre",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish optionally with a lemon slice and blackberries.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker except the Crème de Mûre, shake well with ice, strain into chilled old fashioned glass filled with crushed ice, then pour the blackberry liqueur (Crème de Mûre) over the top of the drink, in a circular motion."
+    ],
+    "img": "bramble.webp",
+    "glass": "скалы",
+    "description": "Bramble — освежающий и фруктовый аромат, в основе которого лежат свежие растительные нотки Gin. Лимонный сок придает терпкость, уравновешенную нежной сладостью сахарного сиропа. Crème de mûre добавляет насыщенные ноты ежевики, которые струятся по всему напитку, создавая многослойный эффект. Колотый лед придает ему охлаждающую текстуру, делая вкус легким и бодрящим.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/bramble/"
+  },
+  {
+    "id": "brandy-crusta",
+    "title": "Brandy Crusta",
+    "ingredients": [
+      {
+        "name": "Brandy",
+        "amount": 52.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Rub a slice of orange (or lemon) around the rim of the glass and dip it in pulverized white sugar, so that the sugar will adhere to the edge of the glass. Carefully curling place the orange/lemon peel around the inside of the glass.",
+    "steps": [
+      "Mix together all ingredients with ice cubes in a mixing",
+      "glass and strain into a prepared slim cocktail glass."
+    ],
+    "img": "brandy-crusta.webp",
+    "glass": "купе",
+    "description": "Brandy Crusta сложный и сбалансированный, в основе которого лежит Brandy, создающий теплоту и глубину. Цитрусовые ноты лимонного сока и кюрасао осветляют профиль, а Maraschino добавляет легкую сладость. Биттеры и сироп дополняют вкус, создавая многослойную игру сладких, кислых и ароматических нот. Засахаренный ободок и украшение из цедры цитрусовых усиливают текстуру и аромат, придавая напитку изысканный характер.",
+    "base": "Бренди",
+    "source": "https://iba-world.com/iba-cocktail/brandy-crusta/"
+  },
+  {
+    "id": "caipirinha",
+    "title": "Caipirinha",
+    "ingredients": [
+      {
+        "name": "Cachaça",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lime cut into small wedges",
+        "amount": 1.0,
+        "unit": "шт"
+      },
+      {
+        "name": "",
+        "amount": 4.0,
+        "unit": "ч. л."
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Place lime and sugar into a double old fashioned glass and muddle gently.",
+      "Fill the glass with cracked ice and add Cachaça. Stir gently to involve ingredients.",
+      "Note: Caipiroska – Instead of Cachaça use Vodka; Caipirissima – Instead of Cachaça use Rum. Caipirão – Instead of Cachaça use Licor Beirão."
+    ],
+    "img": "caipirinha.webp",
+    "glass": "скалы",
+    "description": "Caipirinha яркая и освежающая, а кашаса придает деревенскую, землистую основу. Свежий лайм добавляет острую кислотность, которая уравновешивает сладость тростникового сахара. Перемешанные фрукты создают текстурированное ощущение во рту, смешивая сок и масла с напитком. В целом, он свежий, слегка сырой и бодрящий, с естественным балансом сладких, кислых и бодрящих нот.",
+    "base": "Кашаса",
+    "source": "https://iba-world.com/iba-cocktail/caipirinha/"
+  },
+  {
+    "id": "canchanchara",
+    "title": "Canchanchara",
+    "ingredients": [
+      {
+        "name": "Cuban Aguardiente",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Raw Honey",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Water",
+        "amount": 50.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime wedge.",
+    "steps": [
+      "Mix honey with water and lime juice and spread the mixture on the bottom and sides of the glass.",
+      "Add cracked ice, and then the rum.",
+      "End by energetically stirring from bottom to top."
+    ],
+    "img": "canchanchara.webp",
+    "glass": "скалы",
+    "description": "Canchanchara нежный и сбалансированный, с ароматом aguardiente, придающим легкий, деревенский характер. Мед обеспечивает мягкую сладость, которая смягчает острую остроту сока лайма. Вода разбавляет и округляет напиток, придавая ему более легкую консистенцию и приятный вкус. Общее впечатление землистое, слегка сладкое и освежающее, с тонкой сложностью сочетания цитрусовых и меда.",
+    "base": "Агуардьенте",
+    "source": "https://iba-world.com/iba-cocktail/canchanchara/"
+  },
+  {
+    "id": "cardinale",
+    "title": "Cardinale",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Bitter Campari",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lemon zest.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled cocktail glass."
+    ],
+    "img": "cardinale.webp",
+    "glass": "купе",
+    "description": "Cardinale — свежий и ароматный, центральную структуру которого составляют растительные ноты Gin. Dry Vermouth добавляет травяную сухость и легкую сладость, а Campari — горчинку. Баланс чистый и слегка острый, аромат усиливается цитрусовой цедрой. Вкус у него гладкий и легкий, с продолжительным травяным и горьковатым послевкусием.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/cardinale/"
+  },
+  {
+    "id": "casino",
+    "title": "Casino",
+    "ingredients": [
+      {
+        "name": "Old Tom Gin",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with a lemon zest and a maraschino cherry.",
+    "steps": [
+      "Pour all ingredients into cocktails shaker, shake well with ice, strain",
+      "into chilled rocks glass with ice."
+    ],
+    "img": "casino.webp",
+    "glass": "скалы",
+    "description": "Casino яркое и сбалансированное, а Gin Old Tom создает слегка сладкую растительную основу. Ликер Maraschino добавляет нежную вишневую нотку, которая дополняет цитрусовую остроту лимонного сока. Апельсиновый биттер привносит тонкую пряность и сложность, дополняя вкусовой профиль. Вкус свежий и гладкий, с многослойным взаимодействием сладких, кислых и травяных элементов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/casino/"
+  },
+  {
+    "id": "champagne-cocktail",
+    "title": "Champagne Cocktail",
+    "ingredients": [
+      {
+        "name": "Chilled Champagne",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cognac",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "Grand Marnier (optional)",
+        "amount": 0.0,
+        "unit": "капли"
+      },
+      {
+        "name": "sugar cube",
+        "amount": 1.0,
+        "unit": "кубик"
+      }
+    ],
+    "garnish": "Garnish with orange zest and maraschino cherry.",
+    "steps": [
+      "Place the sugar cube with 2 dashes of bitters in a large Champagne glass, add the cognac.",
+      "Pour gently chilled Champagne."
+    ],
+    "img": "champagne-cocktail.webp",
+    "glass": "вино",
+    "description": "Champagne Cocktail шипучий и ароматный, а Champagne придает ему свежую и сухую основу. Cognac добавляет глубину и теплоту, а горький вкус придает пикантность и сложность. Кубик сахара привносит нежную сладость, которая постепенно растворяется, уравновешивая более острые ноты. Вкус живой и игристый, с изысканным сочетанием сухих, сладких и ароматических элементов.",
+    "base": "Шампанское",
+    "source": "https://iba-world.com/iba-cocktail/champagne-cocktail/"
+  },
+  {
+    "id": "chartreuse-swizzle",
+    "title": "Chartreuse Swizzle",
+    "ingredients": [
+      {
+        "name": "Green Chartreuse",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Falernum",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with mint leaves and grated nutmeg.",
+    "steps": [
+      "Pour all ingredients into a tall glass, add pebble ice.",
+      "With the help of a swizzle stick (or cocktail spoon) mix vigorously, complete by filling the glass with more pebble ice."
+    ],
+    "img": "chartreuse-swizzle.webp",
+    "glass": "хайбол",
+    "description": "Chartreuse Swizzle — яркий и сложный аромат с травянистой интенсивностью зеленого зеленовато-желтого цвета в основе. Ананасовый сок добавляет тропическую сладость, а лайм придает острую кислотность, чтобы сбалансировать насыщенность. Falernum придает утонченную пряность и глубину, подчеркивая многослойный характер напитка. Ощущение во рту охлаждающее и текстурированное галькой льда, что делает его освежающим, но ярким.",
+    "base": "Шартрез",
+    "source": "https://iba-world.com/iba-cocktail/chartreuse-swizzle/"
+  },
+  {
+    "id": "clover-club",
+    "title": "Clover Club",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Raspberry Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg White",
+        "amount": 0.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Fresh raspberries.",
+    "steps": [
+      "Pour all ingredients into cocktails shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "clover-club.webp",
+    "glass": "купе",
+    "description": "Clover Club легкий и сбалансированный, с растительными нотами Gin, образующими свежую основу. Малиновый сироп придает нежную фруктовую сладость, а лимонный сок – яркую кислинку. Яичный белок создает гладкую шелковистую текстуру и нежную пену, смягчающую резкие ноты. Общий характер изысканный, с гармоничным сочетанием терпких, сладких и травяных нот.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/clover-club/"
+  },
+  {
+    "id": "corpse-reviver-2",
+    "title": "Corpse Reviver #2",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lillet Blanc",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with an orange zest.",
+    "steps": [
+      "Pour all ingredients into shaker with ice.",
+      "Shake well and strain in chilled cocktail glass."
+    ],
+    "img": "corpse-reviver-2.webp",
+    "glass": "купе",
+    "description": "Corpse Reviver #2 — свежий и ароматный, с чистой ботанической базой Gin. Cointreau добавляет апельсиновую сладость, а Lillet Blanc — тонкие цветочные и травяные ноты. Лимонный сок обостряет профиль кислотностью, а нотки абсента привносят легкий анисовый характер. Вкус гладкий и живой, со сбалансированным взаимодействием цитрусовых, травяных и сладких элементов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/corpse-reviver-2/"
+  },
+  {
+    "id": "cosmopolitan",
+    "title": "Cosmopolitan",
+    "ingredients": [
+      {
+        "name": "Vodka Citron",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cranberry Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon twist.",
+    "steps": [
+      "Add all ingredients into cocktail shaker filled with ice.",
+      "Shake well and strain into large cocktail glass."
+    ],
+    "img": "cosmopolitan.webp",
+    "glass": "купе",
+    "description": "Cosmopolitan яркий и сбалансированный, с водочно-цитронной нотой чистой цитрусовой ноты. Cointreau придает апельсиновую сладость, а сок лайма обостряет напиток кислинкой. Клюквенный сок придает терпкую фруктовость, завершающую профиль. Вкус гладкий и освежающий, с многослойным характером, в котором сбалансированы сладкие, кислые и цитрусовые нотки.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/cosmopolitan/"
+  },
+  {
+    "id": "cuba-libre",
+    "title": "Cuba Libre",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cola",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lime wedge.",
+    "steps": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "img": "cuba-libre.webp",
+    "glass": "хайбол",
+    "description": "Cuba Libre – простой и освежающий напиток с белым Rum, обеспечивающим легкую, чистую спиртовую основу. Кола добавляет сладости и шипучести, а сок лайма придает яркий цитрусовый оттенок. Баланс прост, но эффективен: в нем гармонично сочетаются сладкие, кислые и спиртные ноты. Его вкус гладкий и шипучий, что делает его легким для питья и доступным.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/cuba-libre/"
+  },
+  {
+    "id": "daiquiri",
+    "title": "Daiquiri",
+    "ingredients": [
+      {
+        "name": "White Cuban Ron",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "барная ложка"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "In a cocktail shaker add all ingredients. Stir well to dissolve the sugar.",
+      "Add ice and shake. Strain into chilled cocktail glass."
+    ],
+    "img": "daiquiri.webp",
+    "glass": "купе",
+    "description": "Daiquiri свежий и освежающий, а белый Rum обеспечивает чистую и легкую спиртовую основу. Сок лайма придает острую кислотность, которая уравновешивает сладость сахара. Напиток мягкий, но яркий, с простым характером, подчеркивающим игру кисло-сладкого. Вкус легкий и охлаждающий, что делает коктейль элегантным и лаконичным.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/daiquiri/"
+  },
+  {
+    "id": "dark-n-stormy",
+    "title": "Dark ‘N’ Stormy",
+    "ingredients": [
+      {
+        "name": "Goslings Rum",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Ginger Beer",
+        "amount": 100.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime wedge or slice.",
+    "steps": [
+      "In a highball glass filled with ice pour the ginger beer and top floating with the Rum."
+    ],
+    "img": "dark-n-stormy.webp",
+    "glass": "хайбол",
+    "description": "Dark ‘N’ Stormy сочетает в себе глубокий, богатый патокой вкус темного Rum с огненной пряностью имбирного пива. Rum добавляет тепла и глубины, а имбирное пиво придает шипучесть и острый вкус. Гарнир из лайма усиливает цитрусовые нотки, балансируя сладость и пряность. Вкус живой и слегка крепкий, с многослойным характером, одновременно освежающим и смелым.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/dark-n-stormy/"
+  },
+  {
+    "id": "dons-special-daiquiri",
+    "title": "Don’s Special Daiquiri",
+    "ingredients": [
+      {
+        "name": "Gold Jamaican Rum",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cuban Rum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Passion Fruit Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Honey Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with 1/2 passion fruit",
+    "steps": [
+      "Blend for a few seconds in a milkshake mixer with crushed ice and pour into a footed copo glass.",
+      "Fill the glass with more crushed ice."
+    ],
+    "img": "dons-special-daiquiri.webp",
+    "glass": "ураган",
+    "description": "Don's Special Daiquiri тропический и многослойный, а Rum обеспечивает богатую и энергичную основу. Сироп маракуйи придает яркую экзотическую сладость, а сок лайма придает острую кислинку. Медовый сироп сглаживает края, придавая напитку округлость и мягкость. Смешанный лед создает охлаждающую текстуру, в результате чего получается сбалансированный коктейль, одновременно фруктовый и освежающий.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/dons-special-daiquiri/"
+  },
+  {
+    "id": "dry-martini",
+    "title": "Dry Martini",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Squeeze oil from lemon peel onto the drink, or garnish with a green olives if requested.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "img": "dry-martini.webp",
+    "glass": "мартини",
+    "description": "Dry Martini чистый и точный, с растительными нотами Gin, образующими острую и ароматную основу. Dry Vermouth добавляет тонкие травяные ноты и нотку сухости, дополняющую алкогольный напиток. Гарнир, будь то цедра лимона или оливка, придаст финальный ароматный или пикантный акцент. Вкус у него гладкий и живой, оставляющий изысканное и продолжительное послевкусие.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/dry-martini/"
+  },
+  {
+    "id": "espresso-martini",
+    "title": "Espresso Martini",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Kahlúa",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "strong Espresso",
+        "amount": 1.0,
+        "unit": "порция"
+      }
+    ],
+    "garnish": "3 coffee beans",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "espresso-martini.webp",
+    "glass": "купе",
+    "description": "Espresso Martini — яркий и бодрящий напиток, а Vodka обеспечивает чистую спиртовую основу. Kahlúa придает кофе насыщенную сладость, а свежий эспрессо придает глубину и интенсивность. Сахарный сироп сглаживает края, балансируя горечь с оттенком сладости. Вкус бархатистый и слегка пенистый, сочетающий в себе многослойность крепкого кофе и тонкую сладость.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/espresso-martini/"
+  },
+  {
+    "id": "fernandito",
+    "title": "Fernandito",
+    "ingredients": [
+      {
+        "name": "Fernet Branca",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cola",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour the Fernet Branca into a double old fashioned glass with ice, fill the glass up with Cola. Gently stir."
+    ],
+    "img": "fernandito.webp",
+    "glass": "скалы",
+    "description": "Fernandito острый и травяной, а Fernet Branca имеет сильную горьковатую основу. Кола добавляет сладости и шипучести, смягчая интенсивность спиртного. Комбинация создает баланс горького и сладкого с освежающей карбонизацией. Вкус живой и свежий, с стойким травяным послевкусием.",
+    "base": "Фернет",
+    "source": "https://iba-world.com/iba-cocktail/fernandito/"
+  },
+  {
+    "id": "french-75",
+    "title": "French 75",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Champagne",
+        "amount": 60.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all the ingredients, except Champagne, into a shaker.",
+      "Shake well and strain into a Champagne flute.",
+      "Top up with Champagne.",
+      "Stir gently."
+    ],
+    "img": "french-75.webp",
+    "glass": "вино",
+    "description": "French 75 – свежий и шипучий, а ботаническая основа – Gin. Лимонный сок добавляет яркую кислинку, а сахарный сироп уравновешивает нежную сладость. Champagne придает напитку сухость и живые пузырьки, усиливая освежающий характер напитка. Вкус легкий и игристый, с чистым послевкусием, в котором сбалансированы цитрусовые, сладость и травяные ноты.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/french-75/"
+  },
+  {
+    "id": "french-connection",
+    "title": "French Connection",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 35.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Amaretto",
+        "amount": 35.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients directly into old fashioned glass filled with ice cubes.",
+      "Stir gently."
+    ],
+    "img": "french-connection.webp",
+    "glass": "скалы",
+    "description": "French Connection мягкий и согревающий, а Cognac придает глубину и богатство. Amaretto добавляет миндальную сладость, создавая мягкий контраст смелому характеру спиртного. Баланс прост, подчеркивает взаимодействие ореховой сладости и крепких ноток Brandy. Вкус шелковистый и насыщенный, оставляющий продолжительное, мягкое послевкусие.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/french-connection/"
+  },
+  {
+    "id": "french-martini",
+    "title": "French Martini",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Raspberry Liqueur",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Squeeze oil from lemon peel onto the drink.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "french-martini.webp",
+    "glass": "купе",
+    "description": "Французский мартини фруктовый и мягкий, а Vodka дает чистую и нейтральную основу. Малиновый ликер придает ягодную сладость, а ананасовый сок придает тропическую кислинку и пенистость. Баланс мягкий и понятный, сладость и терпкость работают вместе. Вкус шелковистый и слегка сливочный, оставляющий освежающее и слегка сладкое послевкусие.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/french-martini/"
+  },
+  {
+    "id": "garibaldi",
+    "title": "Garibaldi",
+    "ingredients": [
+      {
+        "name": "Bitter Campari",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Freshly Squeezed Orange Juice",
+        "amount": 120.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with an orange wedge.",
+    "steps": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "img": "garibaldi.webp",
+    "glass": "хайбол",
+    "description": "Garibaldi яркий и горько-сладкий, а Campari придает острую травяную основу. Свежевыжатый апельсиновый сок смягчает горечь, добавляя естественную сладость и гладкую текстуру. Баланс простой, но эффективный, подчеркивающий взаимодействие цитрусовых и горьких нот. Вкус легкий и освежающий, с чистым и мягким послевкусием.",
+    "base": "Кампари",
+    "source": "https://iba-world.com/iba-cocktail/garibaldi/"
+  },
+  {
+    "id": "gimlet",
+    "title": "Gimlet",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 75.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime wheel.",
+    "steps": [
+      "Add the gin, lime juice and simple syrup to a shaker with ice and shake until well-chilled.",
+      "Strain into a chilled cocktail glass or a rocks glass filled with fresh ice."
+    ],
+    "img": "gimlet.webp",
+    "glass": "купе",
+    "description": "The Gimlet — свежий и элегантный коктейль, демонстрирующий ботаническую сложность Gin. Свежий сок лайма добавляет яркую кислинку, уравновешенную достаточной сладостью. Он простой, изысканный и идеально сбалансированный — настоящая классика, которая никогда не выходит из моды.",
+    "base": "Джин",
+    "source": "https://www.liquor.com/recipes/gimlet/"
+  },
+  {
+    "id": "gin-basil-smash",
+    "title": "Gin Basil Smash",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Freshly Squeezed Lemon Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 10.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Add all ingredients into shaker with ice.",
+      "Shake vigorously and pour into chilled cocktail glass."
+    ],
+    "img": "gin-basil-smash.webp",
+    "glass": "купе",
+    "description": "Gin Basil Smash — травяной и свежий, а растительные компоненты Gin образуют чистую основу. Свежий базилик добавляет ароматные зеленые ноты, которые дополняют остроту лимонного сока. Сахарный сироп дополняет кислотность, создавая сбалансированный и приятный вкус. Вкус мягкий и освежающий, с живым характером, подчеркивающим свежесть.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/gin-basil-smash/"
+  },
+  {
+    "id": "gin-fizz",
+    "title": "Gin Fizz",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda Water",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with lemon slice, optional lemon zest.",
+    "steps": [
+      "Shake all ingredients with ice except soda water.",
+      "Pour into thin tall Tumbler glass , top with a splash soda water.",
+      "NOTE: Serve without ice."
+    ],
+    "img": "gin-fizz.webp",
+    "glass": "скалы",
+    "description": "Gin Fizz легкий и шипучий, а Gin создает свежую ботаническую основу. Лимонный сок добавляет яркую кислинку, уравновешенную нежной сладостью простого сиропа. Газированная вода создает пузырьки, которые усиливают вкус и создают яркую текстуру. Вкус гладкий и игристый, с чистым послевкусием, подчеркивающим свежесть.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/gin-fizz/"
+  },
+  {
+    "id": "godfather",
+    "title": "Godfather",
+    "ingredients": [
+      {
+        "name": "Disaronno",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "The Busker Blended Irish Whiskey",
+        "amount": 50.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with orange twist.",
+    "steps": [
+      "Pour over a large ice ball and stir."
+    ],
+    "img": "godfather.webp",
+    "glass": "скалы",
+    "description": "«Godfather» — простой, но элегантный коктейль для дуэта. Дымные, древесные нотки шотландского Whiskey прекрасно смягчаются сладким, ореховым миндальным вкусом Amaretto. Это медленный напиток с теплым послевкусием.",
+    "base": "Виски",
+    "source": "https://disaronno.com/en/drinks/godfather/"
+  },
+  {
+    "id": "grand-margarita",
+    "title": "Grand Margarita",
+    "ingredients": [
+      {
+        "name": "Tequila 100% agave",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Grand Marnier",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime slice.",
+    "steps": [
+      "Rim the rock glass with good quality sea salt. Pour the ingredients into the shaker.",
+      "Add ice to both glass and shaker.",
+      "Shake hard for 10 seconds. Strain the drink into the glass."
+    ],
+    "img": "grand-margarita.webp",
+    "glass": "скалы",
+    "description": "Grand Margarita смелая и сбалансированная, с Tequila и сильной базой из агавы. Grand Marnier придает апельсиновую сладость и глубину, дополняя острую кислотность сока лайма. Соленый край усиливает пикантность, создавая контраст с цитрусовыми и спиртовыми нотами. Вкус у него гладкий и слегка крепкий, с многослойным характером, в котором сбалансированы сладкие, кислые и соленые элементы.",
+    "base": "Текила",
+    "source": "https://iba-world.com/iba-cocktail/grand-margarita/"
+  },
+  {
+    "id": "grasshopper",
+    "title": "Grasshopper",
+    "ingredients": [
+      {
+        "name": "Crème de Cacao (White)",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Crème de Menthe (Green)",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Cream",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "N/A, optional mint leave.",
+    "steps": [
+      "Pour all ingredients into shaker filled with ice.",
+      "Shake briskly for few seconds. Strain into chilled cocktail glass."
+    ],
+    "img": "grasshopper.webp",
+    "glass": "купе",
+    "description": "Grasshopper имеет сливочный и сладкий вкус с мятным кремом, придающим прохладный мятный вкус. Crème de cacao придает нежные шоколадные ноты, которые плавно сочетаются с мятой. Свежие сливки смягчают вкус, создавая бархатистую текстуру и округлый вкус. Общий характер легкий, десертный и освежающий, с балансом сладости и сливочности.",
+    "base": "Крем де мент",
+    "source": "https://iba-world.com/iba-cocktail/grasshopper/"
+  },
+  {
+    "id": "hanky-panky",
+    "title": "Hanky Panky",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fernet",
+        "amount": 7.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Orange zest.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled cocktail glass."
+    ],
+    "img": "hanky-panky.webp",
+    "glass": "купе",
+    "description": "Hanky Panky ароматный и многослойный, а растительные ноты Gin образуют свежую основу. Sweet Vermouth добавляет насыщенности и травяной сладости, а Fernet привносит отчетливую горечь и ментоловую нотку. Баланс сложный, но гармоничный, каждый элемент вносит свой вклад в тонкий вкусовой профиль. Вкус у него гладкий и слегка крепкий, с стойким травяным послевкусием.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/hanky-panky/"
+  },
+  {
+    "id": "hemingway-special",
+    "title": "Hemingway Special",
+    "ingredients": [
+      {
+        "name": "Rum",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into a shaker with ice.",
+      "Shake well and strain into a large cocktail glass."
+    ],
+    "img": "hemingway-special.webp",
+    "glass": "купе",
+    "description": "Hemingway Special терпкий и освежающий, а Rum обеспечивает мягкую и слегка сладкую основу. Грейпфрутовый сок добавляет горечи и резких цитрусовых ноток, а лайм усиливает кислотность. Ликер Maraschino придает утонченную вишневую сладость, которая уравновешивает острые вкусы. Вкус свежий и чистый, с многослойным характером, подчеркивающим цитрусовые и фрукты.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/hemingway-special/"
+  },
+  {
+    "id": "horses-neck",
+    "title": "Horse’s Neck",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Ginger Ale",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Angostura Bitters (optional)",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with rind of one lemon spiral.",
+    "steps": [
+      "Pour Cognac and ginger ale directly into highball glass with ice cubes.",
+      "Stir gently.",
+      "If preferred, add dashes of Angostura Bitter."
+    ],
+    "img": "horses-neck.webp",
+    "glass": "хайбол",
+    "description": "Шея лошади гладкая и согревающая, а Cognac придает глубину и богатство. Имбирный эль придает игристость и нежную сладость, создавая баланс с духом. Дополнительные биттеры добавляют пикантности и сложности, улучшая общий профиль. Вкус живой, но округлый, с освежающим послевкусием, подчеркнутым цитрусовой цедрой.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/horses-neck/"
+  },
+  {
+    "id": "iba-tiki",
+    "title": "IBA Tiki",
+    "ingredients": [
+      {
+        "name": "Ron Profundo Havana Club",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Ron Smoky Havana Club",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Licor Amaretto",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Licor Frangelico",
+        "amount": 5.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 5.0,
+        "unit": "капли"
+      },
+      {
+        "name": "Passion Fruit Puree",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with citruses and dehydrated pineapple slice.",
+    "steps": [
+      "In a cocktail shaker muddle a thin slice of Gengibre, Pour all other ingredients.",
+      "Shake vigorously with ice.",
+      "Strain into a chilled Tiki glass filled with pebbled ice."
+    ],
+    "img": "iba-tiki.webp",
+    "glass": "тики",
+    "description": "IBA Tiki тропический и сложный, с Rum, обеспечивающим дымную и насыщенную основу. Amaretto и Frangelico придают ореховую сладость, а Maraschino привносит тонкие вишневые нотки. Соки маракуйи и ананаса придают яркий, экзотический фруктовый вкус, сбалансированный кислотностью лайма. Имбирь добавляет согревающую пряность, а вкус получается полным и освежающим, с многослойной сладостью и терпкостью.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/iba-tiki/"
+  },
+  {
+    "id": "illegal",
+    "title": "Illegal",
+    "ingredients": [
+      {
+        "name": "Espadin Mezcal",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Jamaica Overproof White Rum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Falernum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg White (Optional)",
+        "amount": 0.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled cocktail glass, or “on the rocks” in a traditional clay or terracotta mug."
+    ],
+    "img": "illegal.webp",
+    "glass": "купе",
+    "description": "Коктейль Illegal дымный и насыщенный, а Mezcal придает характерную землистую основу. Сверхкрепкий Rum добавляет интенсивности и тепла, а Falernum придает утонченную пряность и сладость. Сок лайма украшает профиль кислотностью, уравновешенной гладкостью простого сиропа. Вкус насыщенный и многослойный, с добавлением яичного белка, придающего шелковистую текстуру и смягчающего края.",
+    "base": "Мескаль",
+    "source": "https://iba-world.com/iba-cocktail/illegal/"
+  },
+  {
+    "id": "irish-coffee",
+    "title": "Irish Coffee",
+    "ingredients": [
+      {
+        "name": "Irish Whiskey",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Hot coffee",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh cream (Chilled)",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ч. л."
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Warm black coffee is poured into a preheated Irish coffee glass.",
+      "Whiskey and at least one teaspoon of sugar is added and stirred until dissolved.",
+      "Fresh thick chilled cream is carefully poured over the back of a spoon held just above the surface of the coffee.",
+      "The layer of cream will float on the coffee without mixing.",
+      "Plain sugar can be replaced with sugar syrup"
+    ],
+    "img": "irish-coffee.webp",
+    "glass": "купе",
+    "description": "Irish Coffee согревающий и мягкий, а Whiskey придает базе глубину и характер. Горячий кофе придает горечь и насыщенность, уравновешиваемые сладостью сахара. Охлажденные сливки плавают сверху, создавая бархатистое ощущение во рту и контраст между горячим и холодным. Общее впечатление успокаивающее, с многослойным балансом спирта, кофе, сладости и сливок.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/irish-coffee/"
+  },
+  {
+    "id": "john-collins",
+    "title": "John Collins",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda Water",
+        "amount": 60.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon slice and maraschino cherry.",
+    "steps": [
+      "Pour all ingredients directly into highball filled with ice. Stir gently.",
+      "NOTE: Use ‘Old Tom’ Gin for Tom Collins."
+    ],
+    "img": "john-collins.webp",
+    "glass": "Коллинз",
+    "description": "John Collins — свежий и освежающий напиток с растительными нотами Gin, образующими чистую и ароматную основу. Лимонный сок придает острую кислотность, уравновешиваемую нежной сладостью простого сиропа. Газированная вода придает газировку, усиливая вкус и создавая живую текстуру. Вкус легкий и игристый, с четким балансом сладких, кислых и травяных ноток.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/john-collins/"
+  },
+  {
+    "id": "jungle-bird",
+    "title": "Jungle Bird",
+    "ingredients": [
+      {
+        "name": "Blackstrap rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Campari",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Pineapple juice",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Freshly Squeezed Lime juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Demerara sugar syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a pineapple wedge.",
+    "steps": [
+      "Pour all ingredients into a shaker with ice and shake.",
+      "Strain into a rocks glass filled with ice."
+    ],
+    "img": "jungle-bird.webp",
+    "glass": "скалы",
+    "description": "Jungle Bird – тропический и горько-сладкий вкус, с насыщенной патокоподобной базой и Rum. Campari придает острую горчинку, контрастирующую со сладостью ананасового сока. Сок лайма придает напитку кислинку, а сироп демерара придает вкусу глубину. Вкус гладкий и насыщенный, с многослойным балансом сладких, кислых и горьких элементов.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/jungle-bird/"
+  },
+  {
+    "id": "kir",
+    "title": "Kir",
+    "ingredients": [
+      {
+        "name": "Dry White Wine",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Crème de Cassis",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour Crème de Cassis into glass, top up with white wine.",
+      "NOTE: Kir Royal – Use Champagne instead of white wine"
+    ],
+    "img": "kir.webp",
+    "glass": "вино",
+    "description": "Kir легкий и фруктовый, с сухим белым вином, создающим свежую и освежающую основу. Крем из черной смородины придает ягодную сладость и нотку насыщенности, плавно смешиваясь с вином. Баланс мягкий, подчеркивающий игру терпкости и сладости. Вкус чистый и легкий, с тонким фруктовым послевкусием, дополняющим сухость вина.",
+    "base": "Вино",
+    "source": "https://iba-world.com/iba-cocktail/kir/"
+  },
+  {
+    "id": "last-word",
+    "title": "Last Word",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Green Chartreuse",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Add all ingredients into a cocktail shaker.",
+      "Shake with ice and strain into a chilled cocktail glass."
+    ],
+    "img": "last-word.webp",
+    "glass": "купе",
+    "description": "The Last Word – сложный и сбалансированный аромат, в основе которого лежат растительные ноты Gin. Зеленый Chartreuse добавляет травяную глубину и нотку пряностей, а ликер Maraschino придает легкую сладость. Сок лайма придает напитку острую кислинку, связывая вкусы воедино. Вкус гладкий и многослойный, с продолжительным травяным и цитрусовым послевкусием.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/last-word/"
+  },
+  {
+    "id": "lemon-drop-martini",
+    "title": "Lemon Drop Martini",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Triple Sec",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Squeezed Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into a shaker with ice.",
+      "Shake well and strain into a chilled cocktail glass."
+    ],
+    "img": "lemon-drop-martini.webp",
+    "glass": "купе",
+    "description": "Lemon Drop Martini яркий и цитрусовый, а Vodka обеспечивает чистую и нейтральную основу. Трипл сек добавляет апельсиновую сладость, которая уравновешивает терпкость лимонного сока. Напиток свежий и освежающий, с гладкой текстурой от взбалтывания. Его общий характер острый, но доступный, с живым цитрусовым послевкусием.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/lemon-drop-martini/"
+  },
+  {
+    "id": "long-island-iced-tea",
+    "title": "Long Island Iced Tea",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Tequila",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "White rum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Gin",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lemon juice",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple syrup",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cola",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "Garnish with lemon slice (Optional).",
+    "steps": [
+      "Add all ingredients into highball glass filled with ice.",
+      "Stir gently."
+    ],
+    "img": "long-island-iced-tea.webp",
+    "glass": "хайбол",
+    "description": "Чай со льдом Лонг-Айленда смелый и многослойный, в его сильной основе сочетаются несколько спиртных напитков. Лимонный сок добавляет кислинки, а простой сироп обеспечивает баланс и сладость. Кола дополняет напиток шипучестью и карамельной ноткой. Вкус живой и крепкий, со сложным характером, в котором сочетаются сладкие, кислые и энергичные элементы.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/long-island-iced-tea/"
+  },
+  {
+    "id": "mai-tai",
+    "title": "Mai-Tai",
+    "ingredients": [
+      {
+        "name": "Amber Jamaican Rum",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Martinique Molasses Rhum*",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Orange Curacao",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Orgeat Syrup (Almond)",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Squeezed Lime Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 7.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with pineapple spear, mint leaves and lime peel.",
+    "steps": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and pour into a double rocks glass or an highball glass.",
+      "* The Martinique molasses rum used by Trader Vic was not an Agricole Rhum but a type of “rummy” from molasses."
+    ],
+    "img": "mai-tai.webp",
+    "glass": "скалы",
+    "description": "Mai-Tai тропический и богатый, а Rum обеспечивает глубокую и ароматную основу. Апельсин Curacao добавляет цитрусовую сладость, а сироп оргеат придает ореховые нотки миндаля. Сок лайма обостряет профиль кислотностью, уравновешенной гладкостью простого сиропа. Вкус полный и освежающий, с многослойным характером, в котором сочетаются сладкие, кислые и ореховые ноты.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/mai-tai/"
+  },
+  {
+    "id": "manhattan",
+    "title": "Manhattan",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with cocktail cherry.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "img": "manhattan.webp",
+    "glass": "купе",
+    "description": "Manhattan — мягкий и энергичный, а ржаной Whiskey придает теплоту и пряность. Sweet Vermouth добавляет травяную сладость и глубину, а горький привносит тонкую сложность. Баланс структурирован и уточнен, каждый элемент дополняет другие. Вкус шелковистый и крепкий, оставляющий продолжительное послевкусие пряностей и сладости.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/manhattan/"
+  },
+  {
+    "id": "margarita",
+    "title": "Margarita",
+    "ingredients": [
+      {
+        "name": "Tequila 100% Agave",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Triple Sec",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Freshly Squeezed Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Half salt rim (Optional).",
+    "steps": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "img": "margarita.webp",
+    "glass": "купе",
+    "description": "Margarita свежая и пикантная, а Tequila создает яркую основу с нотками агавы. Трипл сек добавляет нотку апельсиновой сладости, которая уравновешивает острую кислотность сока лайма. Соленый край усиливает пикантность, создавая контраст с цитрусовыми и спиртовыми нотами. Вкус мягкий и освежающий, с живым балансом сладких, кислых и соленых элементов.",
+    "base": "Текила",
+    "source": "https://iba-world.com/iba-cocktail/margarita/"
+  },
+  {
+    "id": "martinez",
+    "title": "Martinez",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Lemon zest.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "img": "martinez.webp",
+    "glass": "купе",
+    "description": "Martinez богат и ароматен, а растительные ноты Gin образуют свежую основу. Sweet Vermouth придает травяную сладость и глубину, а Maraschino Liqueur привносит тонкие вишневые ноты. Апельсиновый биттер придает нежную пряность, которая завершает профиль. Вкус гладкий и многослойный, с продолжительным послевкусием травяных и цитрусовых элементов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/martinez/"
+  },
+  {
+    "id": "mary-pickford",
+    "title": "Mary Pickford",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Maraschino Luxardo",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Grenadine Syrup",
+        "amount": 5.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "mary-pickford.webp",
+    "glass": "купе",
+    "description": "Mary Pickford тропический и мягкий, с легкой и чистой базой Rum. Ананасовый сок придает яркую сладость, а гренадин придает нежную фруктовую глубину. Ликер Maraschino привносит тонкие вишневые ноты, которые уравновешивают общий профиль. Вкус мягкий и освежающий, с многослойным характером, в котором сочетаются сладкие и фруктовые вкусы.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/mary-pickford/"
+  },
+  {
+    "id": "mimosa",
+    "title": "Mimosa",
+    "ingredients": [
+      {
+        "name": "Freshly Squeezed Orange Juice",
+        "amount": 75.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Prosecco",
+        "amount": 75.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with orange twist (optional).",
+    "steps": [
+      "Pour orange juice into flute glass and gently pour the sparkling wine.",
+      "Stir gently.",
+      "NOTE: Also known as Buck’s Fizz."
+    ],
+    "img": "mimosa.webp",
+    "glass": "вино",
+    "description": "Mimosa легкая и шипучая, а Prosecco создает свежую и игристую основу. Апельсиновый сок добавляет естественную сладость и яркую кислинку, создавая освежающий баланс. Пузырьки усиливают вкус, придавая напитку живую текстуру. Вкус гладкий и воздушный, с чистым послевкусием, подчеркивающим цитрусовые и свежесть.",
+    "base": "Просекко",
+    "source": "https://iba-world.com/iba-cocktail/mimosa/"
+  },
+  {
+    "id": "mint-julep",
+    "title": "Mint Julep",
+    "ingredients": [
+      {
+        "name": "Bourbon Whiskey",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "fresh Mint sprigs",
+        "amount": 4.0,
+        "unit": "шт"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ч. л."
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "ч. л."
+      }
+    ],
+    "garnish": "Garnish with a mint sprig.",
+    "steps": [
+      "In Julep Stainless Steel Cup gently muddle the mint with sugar and water.",
+      "Fill the glass with cracked ice, add the Bourbon and stir well until the cup frosts."
+    ],
+    "img": "mint-julep.webp",
+    "glass": "скалы",
+    "description": "Мятный Джулеп охлаждает и ароматизирует, а бурбон обеспечивает богатую и согревающую основу. Свежая мята добавляет травяную яркость, а сахар и вода смягчают интенсивность напитка. Треснувший лед создает морозную текстуру, которая усиливает освежающий характер. Вкус у него гладкий и прохладный, с многослойным балансом сладости, травяных ноток и глубины Whiskey.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/mint-julep/"
+  },
+  {
+    "id": "missionarys-downfall",
+    "title": "Missionary’s Downfall",
+    "ingredients": [
+      {
+        "name": "White rum",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Peach Brandy",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Honey Mix",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 10.0,
+        "unit": "шт"
+      },
+      {
+        "name": "to 4 pcs Pineapple Chunks",
+        "amount": 3.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with mint sprig and a slice of pineapple.",
+    "steps": [
+      "Blend all the ingredients with half cup of crushed ice.",
+      "Serve it in a Coppa grande."
+    ],
+    "img": "missionarys-downfall.webp",
+    "glass": "ураган",
+    "description": "The Missionary’s Downfall — тропический и освежающий аромат с легкой и гладкой базой из Rum. Peach Brandy придает мягкую фруктовую сладость, а сок лайма – яркую кислинку. Медовая смесь дополняет вкус нежной насыщенностью, а ананас добавляет сочную тропическую нотку. Мята усиливает аромат и обеспечивает охлаждающее послевкусие, придавая напитку многослойный и сбалансированный характер.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/missionarys-downfall/"
+  },
+  {
+    "id": "mojito",
+    "title": "Mojito",
+    "ingredients": [
+      {
+        "name": "White Cuban Ron",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 6.0,
+        "unit": "шт"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "ч. л."
+      },
+      {
+        "name": "Soda Water",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "Garnish with sprigs of mint and slice of lime.",
+    "steps": [
+      "Mix mint springs with sugar and lime juice.",
+      "Add splash of soda water and fill the glass with ice.",
+      "Pour the rum and top with soda water. Light stir to involve all ingredients."
+    ],
+    "img": "mojito.webp",
+    "glass": "хайбол",
+    "description": "Mojito свежий и охлаждающий, а Rum обеспечивает чистую и легкую основу. Сок лайма придает острую кислотность, уравновешенную сладостью тростникового сахара. Свежая мята усиливает аромат и придает освежающие травяные нотки. Газированная вода усиливает вкус шипучестью, создавая живое и бодрящее ощущение во рту.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/mojito/"
+  },
+  {
+    "id": "monkey-gland",
+    "title": "Monkey Gland",
+    "ingredients": [
+      {
+        "name": "Dry Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ст. л."
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ст. л."
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "monkey-gland.webp",
+    "glass": "купе",
+    "description": "Monkey Gland – смелый и самобытный аромат, в острой базе которого формируются растительные ноты Gin. Апельсиновый сок добавляет яркую сладость и кислинку, а гренадин придает утонченную фруктовую глубину. Absinthe привносит слабые травяные и анисовые ноты, добавляя сложности профилю. Вкус гладкий и сбалансированный, с многослойным взаимодействием цитрусовых, травяных и сладких ароматов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/monkey-gland/"
+  },
+  {
+    "id": "moscow-mule",
+    "title": "Moscow Mule",
+    "ingredients": [
+      {
+        "name": "Smirnoff Vodka",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Ginger Beer",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime slice.",
+    "steps": [
+      "In an Mule Cup or rocks glass, combine the vodka and ginger beer.",
+      "Add lime juice and gently stir to involve all ingredients."
+    ],
+    "img": "moscow-mule.webp",
+    "glass": "скалы",
+    "description": "Московский мул живой и освежающий, с Vodka, создающей чистую и нейтральную основу. Ginger Beer придает пикантность и шипучесть, придавая напитку фирменную остроту. Сок лайма обеспечивает яркую кислотность, которая уравновешивает сладость и пряность. Вкус свежий и шипучий, с охлаждающим послевкусием, подчеркивающим цитрусовые и имбирные ноты.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/moscow-mule/"
+  },
+  {
+    "id": "naked-and-famous",
+    "title": "Naked and Famous",
+    "ingredients": [
+      {
+        "name": "Mezcal",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Yellow Chartreuse",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Aperol",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "naked-and-famous.webp",
+    "glass": "купе",
+    "description": "Композиция Naked and Famous дымная и яркая, а Mezcal создает смелую и землистую базу. Yellow Chartreuse добавляет травяную сложность, а Aperol привносит горьковато-сладкую цитрусовую ноту. Сок лайма придает напитку острую кислинку, связывая вкусы воедино. Вкус гладкий и сбалансированный, с многослойным характером, в котором сочетаются дымные, травяные тона и освежающие цитрусовые.",
+    "base": "Мескаль",
+    "source": "https://iba-world.com/iba-cocktail/naked-and-famous/"
+  },
+  {
+    "id": "negroni",
+    "title": "Negroni",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Bitter Campari",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with half orange slice.",
+    "steps": [
+      "Pour all ingredients directly into chilled old fashioned glass filled with ice.",
+      "Stir gently."
+    ],
+    "img": "negroni.webp",
+    "glass": "скалы",
+    "description": "Negroni — смелый и горько-сладкий вкус, а растительные ноты Gin образуют свежую основу. Campari добавляет острую горечь и травяную глубину, а сладкий Vermouth обеспечивает баланс нежной сладости. Вкус сильный, но гармоничный, создающий структурированный профиль. Вкус гладкий и слегка крепкий, с продолжительным послевкусием цитрусовых и травяных ноток.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/negroni/"
+  },
+  {
+    "id": "new-york-sour",
+    "title": "New York Sour",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey or Bourbon",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple syrup",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg White",
+        "amount": 0.0,
+        "unit": "капли"
+      },
+      {
+        "name": "Red wine (Shiraz or Malbech)",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon or orange zest with cherry.",
+    "steps": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled rocks glass filled with ice. Float the wine on top."
+    ],
+    "img": "new-york-sour.webp",
+    "glass": "скалы",
+    "description": "New York Sour богатый и многослойный, а Whiskey обеспечивает теплую и крепкую основу. Лимонный сок придает острую кислинку, уравновешиваемую сладостью простого сиропа. Немного красного вина привносит глубину и фруктовость, создавая контраст с духом. Дополнительный яичный белок добавляет шелковистую текстуру, придавая напитку мягкий вкус с поразительным балансом сладких, кислых и сухих ноток.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/new-york-sour/"
+  },
+  {
+    "id": "old-cuban",
+    "title": "Old Cuban",
+    "ingredients": [
+      {
+        "name": "",
+        "amount": 7.0,
+        "unit": "шт"
+      },
+      {
+        "name": "Aged Rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "Brut Champagne or Prosecco",
+        "amount": 60.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with mint springs.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker except the wine, shake well with ice, strain into chilled elegant cocktail glass.",
+      "Top up with the sparkling wine."
+    ],
+    "img": "old-cuban.webp",
+    "glass": "купе",
+    "description": "Old Cuban изысканный и сбалансированный, с выдержанным Rum, обеспечивающим глубокую и согревающую базу. Сок лайма добавляет яркости и кислинки, а простой сироп сглаживает грани нежной сладостью. Мята усиливает аромат и свежесть, дополненную тонкой пряностью биттера. Champagne или Prosecco придают напитку шипучесть, придавая ему живой и элегантный вкус.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/old-cuban/"
+  },
+  {
+    "id": "old-fashioned",
+    "title": "Old Fashioned",
+    "ingredients": [
+      {
+        "name": "Bourbon or Rye Whiskey",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Cube",
+        "amount": 1.0,
+        "unit": "кубик"
+      },
+      {
+        "name": "Angostura Bitters",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "Plain Water",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with orange slice or zest, and a cocktail cherry.",
+    "steps": [
+      "Place sugar cube in old fashioned glass and saturate with bitter, add few dashes of plain water. Muddle until dissolved. Fill the glass with ice cubes and add whiskey.",
+      "Stir gently."
+    ],
+    "img": "old-fashioned.webp",
+    "glass": "скалы",
+    "description": "Old Fashioned — мягкий и энергичный аромат, в основе которого лежит Whiskey, предлагающий глубину и теплоту. Биттеры придают пикантность и сложность, а сахар обеспечивает баланс и легкую сладость. Разбавление водой и льдом смягчает интенсивность, создавая округлый профиль. Вкус шелковистый и крепкий, оставляющий продолжительное послевкусие пряностей и сладости.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/old-fashioned/"
+  },
+  {
+    "id": "paloma",
+    "title": "Paloma",
+    "ingredients": [
+      {
+        "name": "100% Agave Tequila",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime",
+        "amount": 5.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Salt",
+        "amount": 1.0,
+        "unit": "щепотка"
+      },
+      {
+        "name": "Pink Grapefruit Soda",
+        "amount": 100.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a slice of lime.",
+    "steps": [
+      "Poor the tequila into a highball glass, squeeze the lime juice.",
+      "Add ice and salt, fill up pink grapefruit soda.",
+      "Stir gently."
+    ],
+    "img": "paloma.webp",
+    "glass": "хайбол",
+    "description": "Paloma свежая и освежающая, а Tequila образует яркую основу с нотками агавы. Грейпфрутовая газировка добавляет шипучести и горько-сладких цитрусовых нот, уравновешенных остротой лайма. Щепотка соли усиливает вкус и завершает профиль. Вкус живой и шипучий, с чистым послевкусием с нотками цитрусовых и агавы.",
+    "base": "Текила",
+    "source": "https://iba-world.com/iba-cocktail/paloma/"
+  },
+  {
+    "id": "paper-plane",
+    "title": "Paper Plane",
+    "ingredients": [
+      {
+        "name": "Bourbon Whiskey",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Amaro Nonino",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Aperol",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "paper-plane.webp",
+    "glass": "купе",
+    "description": "Paper Plane сбалансирован и современен, а бурбон обеспечивает теплую и мягкую основу. Amaro Nonino добавляет травяную глубину и тонкую сладость, а Aperol привносит горьковато-сладкую цитрусовую ноту. Лимонный сок обостряет профиль яркой кислинкой, связывая вкусы воедино. Вкус свежий и многослойный, с гармоничным сочетанием сладких, горьких и кислых элементов.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/paper-plane/"
+  },
+  {
+    "id": "paradise",
+    "title": "Paradise",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Apricot Brandy",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "paradise.webp",
+    "glass": "купе",
+    "description": "Paradise легкий и фруктовый, с растительными нотами Gin, образующими свежую и ароматную основу. Apricot Brandy придает сладость косточковых фруктов, а апельсиновый сок – яркие цитрусовые ноты. Вкус нежный и округлый, создающий гладкий и доступный профиль. Вкус освежающий и сбалансированный, с чистым послевкусием, в котором подчеркиваются фруктовые и травяные ноты.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/paradise/"
+  },
+  {
+    "id": "penicillin",
+    "title": "Penicillin",
+    "ingredients": [
+      {
+        "name": "Blended scotch whisky",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lagavulin 16y",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Honey syrup",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "quarter size sliced fresh ginger",
+        "amount": 2.5,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with candied ginger slices.",
+    "steps": [
+      "Muddle fresh ginger in a shaker and add the remaining ingredients except for the Islay single malt whisky.",
+      "Fill the shaker with ice and shake.",
+      "Fine train into a chilled Old Fashioned glass with ice.",
+      "Float the single malt whisky on top."
+    ],
+    "img": "penicillin.webp",
+    "glass": "скалы",
+    "description": "Penicillin насыщенный и многослойный, а купажированный шотландский Whiskey создает гладкую и дымную основу. Лимонный сок придает острую кислинку, уравновешенную нежной сладостью медового сиропа. Fresh ginger придает пикантность и теплоту, усиливая сложность напитка. Торфяной односолодовый Whiskey добавляет глубины, придавая вкусу богатый и продолжительный характер.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/penicillin/"
+  },
+  {
+    "id": "pina-colada",
+    "title": "Pina Colada",
+    "ingredients": [
+      {
+        "name": "White Rum",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Coconut Cream",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 50.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a slice of pineapple with a cocktail cherry.",
+    "steps": [
+      "Blend all the ingredients with ice in a electric blender,",
+      "pour into a large glass and serve with straws.",
+      "Note: Historically a few drops of fresh lime juice was added to taste. 4 slices of fresh pineapple can be used instead of juice"
+    ],
+    "img": "pina-colada.webp",
+    "glass": "ураган",
+    "description": "Пинья Колада имеет сливочный и тропический вкус, а Rum обеспечивает легкую и гладкую основу. Кокосовые сливки придают напитку насыщенность и бархатистость, а ананасовый сок — яркую сладость и кислинку. Вкусы гармонично сочетаются, создавая сбалансированный и приятный профиль. Вкус у него гладкий и пышный, с освежающим послевкусием, подчеркивающим тропические фрукты и сливочную нотку.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/pina-colada/"
+  },
+  {
+    "id": "pisco-punch",
+    "title": "Pisco Punch",
+    "ingredients": [
+      {
+        "name": "Pisco",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Dry White Wine",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 3.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Gentle mash the simple syrup with the cloves, add the remaining ingredients except the wine.",
+      "Shake vigorously and double strain into a large goblet.",
+      "Add the wine on top and gently stir."
+    ],
+    "img": "pisco-punch.webp",
+    "glass": "вино",
+    "description": "Pisco Punch яркий и многослойный, с Pisco, создающим чистую, слегка цветочную основу. Ананасовый сок добавляет тропическую сладость, а лимонный сок усиливает кислотность. Гвоздика придает аромату тонкую пряность, дополняющую фруктовые ноты, а белое вино привносит сухость и сложность. Вкус мягкий и освежающий, с балансом сладких, терпких и ароматических элементов.",
+    "base": "Писко",
+    "source": "https://iba-world.com/iba-cocktail/pisco-punch/"
+  },
+  {
+    "id": "pisco-sour",
+    "title": "Pisco Sour",
+    "ingredients": [
+      {
+        "name": "Pisco",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple Syrup",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Raw whole Egg White",
+        "amount": 1.0,
+        "unit": "белок"
+      }
+    ],
+    "garnish": "Few dashes of Amargo bitters on top as an aromatic garnish.",
+    "steps": [
+      "Add all ingredients into a shaker with ice.",
+      "Shake and strain into a chilled goblet glass."
+    ],
+    "img": "pisco-sour.webp",
+    "glass": "купе",
+    "description": "Pisco Sour гладкий и сбалансированный, а Pisco обеспечивает свежую и ароматную основу. Лимонный сок добавляет острую кислотность, а простой сироп дополняет вкус нежной сладостью. Яичный белок создает шелковистую текстуру и пенистый верх, смягчая острые ноты. Вкус сливочный, но освежающий, с многослойным характером, в котором сочетаются цитрусовые, сладость и тонкая горчинка.",
+    "base": "Писко",
+    "source": "https://iba-world.com/iba-cocktail/pisco-sour/"
+  },
+  {
+    "id": "planters-punch",
+    "title": "Planters Punch",
+    "ingredients": [
+      {
+        "name": "Jamaican Rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Cane Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with orange zest.",
+    "steps": [
+      "Pour all ingredients directly in a small tumbler or a typical terracotta glass.",
+      "NOTE: Add dilution up to taste, it can be given by water, ice or fresh juices."
+    ],
+    "img": "planters-punch.webp",
+    "glass": "скалы",
+    "description": "Planters Punch смелый и простой, а Rum обеспечивает богатую и насыщенную основу. Сок лайма добавляет терпкость, которая уравновешивает сладость сока сахарного тростника. Ароматы просты, но эффективны, создают освежающий и энергичный профиль. Вкус у него гладкий и слегка крепкий, с чистым послевкусием, подчеркивающим ноты цитрусовых и патоки.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/planters-punch/"
+  },
+  {
+    "id": "porn-star-martini",
+    "title": "Porn Star Martini",
+    "ingredients": [
+      {
+        "name": "Vanilla Vodka",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Passion Fruit Liqueur",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Passion Fruit Puree",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "Champagne to serve on the side",
+        "amount": 50.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with passion fruit cup and sugar.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, double strain into a large chilled cocktail glass.",
+      "Accompany with a shot of champagne."
+    ],
+    "img": "porn-star-martini.webp",
+    "glass": "купе",
+    "description": "The Porn Star Martini – яркий и насыщенный вкус, а ванильная Vodka образует мягкую и ароматную основу. Ликер и пюре из маракуйи придают тропическую сладость и терпкость, создавая живой вкусовой профиль. Ванильный сахар усиливает насыщенность, а Champagne создает четкий контраст. Вкус шелковистый и освежающий, с многослойным балансом сладких, терпких и игристых элементов.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/porn-star-martini/"
+  },
+  {
+    "id": "porto-flip",
+    "title": "Porto Flip",
+    "ingredients": [
+      {
+        "name": "Brandy",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Red Tawny Port Wine",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg Yolk",
+        "amount": 10.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Sprinkle with fresh ground nutmeg.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "porto-flip.webp",
+    "glass": "купе",
+    "description": "Porto Flip богатый и бархатистый, а портвейн придает глубокую фруктовую сладость. Brandy добавляет теплоты и структуры, дополняя округлость портвейна. Яичный желток создает кремовую текстуру, придавая напитку роскошный вкус. Украшение из мускатного ореха придает блюду тонкую пикантность, подчеркивая многослойный и нежный характер.",
+    "base": "Портвейн",
+    "source": "https://iba-world.com/iba-cocktail/porto-flip/"
+  },
+  {
+    "id": "rabo-de-galo",
+    "title": "Rabo de Galo",
+    "ingredients": [
+      {
+        "name": "Cachaca",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Vermouth Cinzano Rosso",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cynar",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Garnish with a orange twist.",
+    "steps": [
+      "Combine all the ingredients into a rocks glass, add ice and stir briefly."
+    ],
+    "img": "rabo-de-galo.webp",
+    "glass": "скалы",
+    "description": "Rabo de Galo – смелый и землистый вкус, а кашаса создает сильную и деревенскую основу. Sweet Vermouth добавляет травяную сладость, а цинар придает горьковатую растительную глубину. Дополнительные биттеры усиливают сложность за счет тонкой пряности. Вкус гладкий, но крепкий, с многослойным балансом сладких, горьких и травяных ноток.",
+    "base": "Кашаса",
+    "source": "https://iba-world.com/iba-cocktail/rabo-de-galo/"
+  },
+  {
+    "id": "ramos-fizz",
+    "title": "Ramos Fizz",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cream",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg white",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 3.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "капли"
+      },
+      {
+        "name": "Soda Water",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients except soda water in a cocktail shaker with ice.",
+      "Shake for two minutes, double strain in a glass, pour the drink back in the shaker and hard shake without ice for one minute.",
+      "Strain into a highball glass, top up with soda.",
+      "NOTE: The drink was invented by Henry Ramos in 1888, at his bar Meyer’s Table d’Hôtel Internationale in New Orleans. The Ramos Fizz was originally shaken for 12 minutes by a crew of 30 bartenders who passed the shaker from one to another."
+    ],
+    "img": "ramos-fizz.webp",
+    "glass": "хайбол",
+    "description": "Ramos Fizz имеет сливочный и освежающий вкус, а Gin создает свежую ботаническую основу. Соки лимона и лайма придают яркую кислинку, уравновешенную сладостью сахарного сиропа. Сливки и яичный белок создают шелковистую пенистую текстуру, смягчающую острые ноты. Вода из цветов апельсина и ванили придают аромату глубину, а газированная вода придает напитку шипучесть.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/ramos-fizz/"
+  },
+  {
+    "id": "remember-the-maine",
+    "title": "Remember the Maine",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Cherry Brandy Luxardo",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Absinthe",
+        "amount": 7.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon zest.",
+    "steps": [
+      "Pour the absinthe into a coupe glass and swirl to completely coat the inside.",
+      "Discard the absinthe and set the glass aside. Add the other ingredients to a mixing glass and fill it 3/4 full with ice. Stir until chilled, then strain into the glass rinsed with the absinthe."
+    ],
+    "img": "remember-the-maine.webp",
+    "glass": "мартини",
+    "description": "Remember the Maine – смелый и сложный напиток, а ржаной Whiskey обеспечивает крепкую и пряную основу. Sweet Vermouth добавляет травяную сладость, а вишневый Brandy привносит насыщенные фруктовые ноты. Absinthe придает тонкий анисовый характер, усиливая глубину напитка. Вкус гладкий и многослойный, с продолжительным послевкусием, которое уравновешивает пряности, сладость и травяные тона.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/remember-the-maine/"
+  },
+  {
+    "id": "russian-spring-punch",
+    "title": "Russian Spring Punch",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Creme de Cassis",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sparkling Wine",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "Garnish with blackberries and optionally a lemon slice as well.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker except the sparkling wine, shake well with ice, strain into chilled tall tumbler glass filled with ice",
+      "and top up with sparkling wine."
+    ],
+    "img": "russian-spring-punch.webp",
+    "glass": "скалы",
+    "description": "Russian Spring Punch живой и освежающий, а Vodka создает чистую и нейтральную основу. Лимонный сок придает острую кислинку, уравновешиваемую сладостью сахарного сиропа. Крем де кассис придает ягодную насыщенность, а игристое вино придает напитку шипучесть. Вкус свежий и яркий, с многослойным балансом сладких, терпких и фруктовых нот.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/russian-spring-punch/"
+  },
+  {
+    "id": "rusty-nail",
+    "title": "Rusty Nail",
+    "ingredients": [
+      {
+        "name": "Scotch Whisky",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Drambuie",
+        "amount": 25.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon zest.",
+    "steps": [
+      "Pour all ingredients directly into an old fashioned glass filled with ice.",
+      "Stir gently."
+    ],
+    "img": "rusty-nail.webp",
+    "glass": "скалы",
+    "description": "The Rusty Nail — гладкий и согревающий аромат, а шотландский Whiskey создает дымную и крепкую базу. Drambuie придает Whiskey медовую сладость и травяную глубину, дополняя крепость Whiskey. Вкус простой, но богатый, создающий сбалансированный и мягкий профиль. Вкус шелковистый и насыщенный, с продолжительным послевкусием сладости и дыма.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/rusty-nail/"
+  },
+  {
+    "id": "sazerac",
+    "title": "Sazerac",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Absinthe",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Cube",
+        "amount": 1.0,
+        "unit": "кубик"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with lemon zest.",
+    "steps": [
+      "Rinse a chilled old-fashioned glass with the absinthe, add crushed ice and set it aside. Stir the remaining ingredients over ice in a mixing glass.",
+      "Discard the ice and any excess absinthe from the prepared glass, strain the mixed drink into the glass.",
+      "NOTE: The original recipe changed after the American Civil War, Rye Whiskey substituted Cognac as it became hard to obtain."
+    ],
+    "img": "sazerac.webp",
+    "glass": "мартини",
+    "description": "Sazerac ароматный и энергичный, а Cognac обеспечивает богатую и согревающую основу. Absinthe добавляет тонкие травяные и анисовые нотки, а горький привносит пряность и сложность. Кубик сахара уравновешивает острые края нежной сладостью. Вкус у него гладкий и крепкий, с многослойным послевкусием, в котором подчеркиваются травяные, сладкие и спиртовые нотки.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/sazerac/"
+  },
+  {
+    "id": "sea-breeze",
+    "title": "Sea Breeze",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cranberry Juice",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Grapefruit Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with an orange zest and cherry.",
+    "steps": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "img": "sea-breeze.webp",
+    "glass": "хайбол",
+    "description": "Sea Breeze свежий и освежающий, а Vodka создает чистую и нейтральную основу. Клюквенный сок придает терпкий фруктовый оттенок, а грейпфрутовый сок придает горьковато-сладкую цитрусовую нотку. Вкус легкий и сбалансированный, создает простой и бодрящий профиль. Вкус гладкий и охлаждающий, с ярким послевкусием, подчеркивающим фруктовые и цитрусовые.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/sea-breeze/"
+  },
+  {
+    "id": "sex-on-the-beach",
+    "title": "Sex on the Beach",
+    "ingredients": [
+      {
+        "name": "Vodka",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Peach Schnapps",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cranberry Juice",
+        "amount": 40.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with half orange slice.",
+    "steps": [
+      "Build all ingredients in a highball glass filled with ice."
+    ],
+    "img": "sex-on-the-beach.webp",
+    "glass": "хайбол",
+    "description": "Sex on the Beach фруктовый и освежающий, а Vodka обеспечивает чистую и нейтральную основу. Персиковый шнапс придает мягкую сладость, а апельсиновый сок — яркие цитрусовые ноты. Клюквенный сок уравновешивает напиток терпкостью, создавая многослойную игру кисло-сладкого. Вкус гладкий и легкий, с хрустящим послевкусием, подчеркивающим фруктовые ноты.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/sex-on-the-beach/"
+  },
+  {
+    "id": "sherry-cobbler",
+    "title": "Sherry Cobbler",
+    "ingredients": [
+      {
+        "name": "Amontillado sherry",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Palo Cortado",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ч. л."
+      },
+      {
+        "name": "Orange Wheel",
+        "amount": 0.5,
+        "unit": "шт"
+      },
+      {
+        "name": "Lemon Wheel",
+        "amount": 0.5,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with fresh berries, ¼ wheel each orange and lemon. Serve with straws.",
+    "steps": [
+      "Combine sherry, sugar and 2 quarter wheels each of orange and lemon in a shaker with ice, shake briskly, strain into a Julep cocktail cup filled with crushed ice."
+    ],
+    "img": "sherry-cobbler.webp",
+    "glass": "вино",
+    "description": "Sherry Cobbler легкий и ароматный, с Sherry, имеющим ореховую и слегка окислительную основу. Цитрусовые ноты апельсина и лимона добавляют яркости и кислинки, а сахар балансирует нежной сладостью. Свежие ягоды усиливают фруктовый характер, придавая напитку освежающую сложность. Вкус гладкий и охлаждающий, с хрустящим послевкусием, подчеркивающим глубину хереса.",
+    "base": "Херес",
+    "source": "https://iba-world.com/iba-cocktail/sherry-cobbler/"
+  },
+  {
+    "id": "sidecar",
+    "title": "Sidecar",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Triple Sec",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "sidecar.webp",
+    "glass": "купе",
+    "description": "Sidecar – свежий и энергичный, с Cognac, создающим богатую и согревающую базу. Трипл сек добавляет апельсиновой сладости, а лимонный сок усиливает кислотность. Баланс структурирован, гармонично сочетая сладкие, кислые и спиртовые ноты. Вкус гладкий и живой, с чистым послевкусием, подчеркивающим цитрусовые и глубину.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/sidecar/"
+  },
+  {
+    "id": "singapore-sling",
+    "title": "Singapore Sling",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cherry Sangue Morlacco",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cointreau",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "DOM Bénédictine",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Pineapple Juice",
+        "amount": 120.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Grenadine Syrup",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Angostura bitters",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with pineapple and maraschino cherry.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake well.",
+      "Strain into Hurricane glass."
+    ],
+    "img": "singapore-sling.webp",
+    "glass": "ураган",
+    "description": "Singapore Sling яркий и многослойный, с Gin, создающим свежую ботаническую основу. Вишневый ликер и гренадин придают фруктовую сладость, а соки ананаса и лайма придают тропическую яркость и кислинку. Bénédictine и биттер придают травяную глубину, дополняя сложность. Вкус мягкий и освежающий, с живым балансом сладких, кислых и травяных ноток.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/singapore-sling/"
+  },
+  {
+    "id": "south-side",
+    "title": "South Side",
+    "ingredients": [
+      {
+        "name": "London dry Gin",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Simple syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Mint leaves",
+        "amount": 5.5,
+        "unit": "шт"
+      },
+      {
+        "name": "Egg white (Optional)",
+        "amount": 0.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Garnish with mint springs.",
+    "steps": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass.",
+      "Note: If egg white is used shake vigorously."
+    ],
+    "img": "south-side.webp",
+    "glass": "купе",
+    "description": "South Side свежая и освежающая, с чистой ботанической базой Gin. Лимонный сок добавляет яркую кислинку, а простой сироп уравновешивает терпкость нежной сладостью. Листья мяты придают травяную свежесть, усиливая общий характер напитка. Вкус гладкий и живой, с добавлением яичного белка, придающего шелковистую текстуру.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/south-side/"
+  },
+  {
+    "id": "spicy-fifty",
+    "title": "Spicy Fifty",
+    "ingredients": [
+      {
+        "name": "Vodka Vanilla",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Elderflower Cordial",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Monin Honey Syrup",
+        "amount": 10.0,
+        "unit": "мл"
+      },
+      {
+        "name": "thin Slices Red Chili Pepper",
+        "amount": 2.0,
+        "unit": "шт"
+      }
+    ],
+    "garnish": "Garnish with a red chili pepper.",
+    "steps": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, double-strain into chilled cocktail glass."
+    ],
+    "img": "spicy-fifty.webp",
+    "glass": "купе",
+    "description": "Spicy Fifty ароматен и интригует, а ванильная Vodka образует гладкую и слегка сладкую основу. Кордиал из бузины придает цветочные ноты, а сок лайма придает острую кислотность. Медовый сироп дополняет вкус нежной сладостью, а перец чили привносит легкую остроту. Вкус сбалансированный и живой, с многослойным взаимодействием сладких, кислых, цветочных и пряных нот.",
+    "base": "Водка",
+    "source": "https://iba-world.com/iba-cocktail/spicy-fifty/"
+  },
+  {
+    "id": "spritz",
+    "title": "Spritz",
+    "ingredients": [
+      {
+        "name": "Prosecco",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Aperol",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda water",
+        "amount": 0.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with a slice of orange.",
+    "steps": [
+      "Build all ingredients into a wine glass filled with ice.",
+      "Stir gently.",
+      "NOTE: There are other versions of the Spritz that use Campari, Cynar or Select instead of Aperol."
+    ],
+    "img": "spritz.webp",
+    "glass": "вино",
+    "description": "Spritz легкий и шипучий, а Prosecco создает свежую игристую основу. Aperol добавляет горько-сладкие цитрусовые ноты, уравновешенные свежестью газированной воды. Вкусы простые, но яркие, создают освежающий и доступный профиль. Вкус гладкий и игристый, с чистым послевкусием, подчеркивающим цитрусовые и травяные тона.",
+    "base": "Просекко",
+    "source": "https://iba-world.com/iba-cocktail/spritz/"
+  },
+  {
+    "id": "stinger",
+    "title": "Stinger",
+    "ingredients": [
+      {
+        "name": "Cognac",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "White Crème de Menthe",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Optional mint leave.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "img": "stinger.webp",
+    "glass": "мартини",
+    "description": "Stinger мягкий и ароматный, а Cognac обеспечивает богатую и согревающую основу. Белый крем-де-мент добавляет мятную сладость, создавая контраст с глубиной спиртного. Вкус простой, но сбалансированный, предлагающий освежающую нотку бодрящего напитка. Вкус шелковистый и охлаждающий, с продолжительным послевкусием мяты и дуба.",
+    "base": "Коньяк",
+    "source": "https://iba-world.com/iba-cocktail/stinger/"
+  },
+  {
+    "id": "suffering-bastard",
+    "title": "Suffering Bastard",
+    "ingredients": [
+      {
+        "name": "Cognac or Brandy",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "Ginger beer",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "Garnish with mint spring and optionally an orange slice as well.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker except the ginger beer, shake well with ice.",
+      "Pour unstrained into a Collins glass or in the original.",
+      "S. Bastard mug and top up with ginger beer."
+    ],
+    "img": "suffering-bastard.webp",
+    "glass": "хайбол",
+    "description": "Suffering Bastard – смелый и освежающий аромат, в котором Cognac или Brandy придают глубину наряду с свежестью Gin. Сок лайма добавляет кислинки, а биттер придает пикантность и сложность. Ginger Beer придает напитку шипучесть и согревающую нотку имбиря. Вкус живой и крепкий, с многослойным балансом спирта, цитрусовых, специй и шипения.",
+    "base": "Бренди",
+    "source": "https://iba-world.com/iba-cocktail/suffering-bastard/"
+  },
+  {
+    "id": "tequila-sunrise",
+    "title": "Tequila Sunrise",
+    "ingredients": [
+      {
+        "name": "Tequila",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange Juice",
+        "amount": 90.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Grenadine Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with half orange slice or an orange zest.",
+    "steps": [
+      "Pour tequila and orange juice directly into highball glass filled with ice cubes.",
+      "Add the grenadine syrup to create chromatic effect (sunrise), do not stir."
+    ],
+    "img": "tequila-sunrise.webp",
+    "glass": "хайбол",
+    "description": "Tequila Sunrise гладкая и яркая, а Tequila обеспечивает яркую и землистую основу. Апельсиновый сок добавляет яркую цитрусовую сладость, уравновешивая силу духа. Гренадин оседает внизу, придавая насыщенную фруктовую ноту и визуальный контраст. Вкус освежающий и легкий, с многослойным характером, в котором сочетаются сладкие, терпкие и бодрящие элементы.",
+    "base": "Текила",
+    "source": "https://iba-world.com/iba-cocktail/tequila-sunrise/"
+  },
+  {
+    "id": "three-dots-and-a-dash",
+    "title": "Three Dots and a Dash",
+    "ingredients": [
+      {
+        "name": "Rhum Martinique Agricole",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Blended Aged Rum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Falernum",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Allspice Saint Elizabeth15 ml Fresh Lime Juice",
+        "amount": 7.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Orange juice",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Honey Syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with three cherries and a rectangular chunk of pineapple.",
+    "steps": [
+      "Pour all ingredients in a Blender with 12 ounces of crushed ice, flash blend, pour the drink into a footed copo glass.",
+      "Fill the glass with more crushed ice."
+    ],
+    "img": "three-dots-and-a-dash.webp",
+    "glass": "ураган",
+    "description": "Аромат Three Dots and a Dash тропический и пряный, с Rum агриколь и выдержанным Rum, образующими крепкую основу. Falernum и ликер из душистого перца добавляют сладости и теплой пряности, а соки лайма и апельсина придают кислотность и яркость. Медовый сироп сглаживает вкус, создавая баланс между сладким и терпким. Вкус насыщенный и охлаждающий, а колотый лед усиливает его освежающий характер.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/three-dots-and-a-dash/"
+  },
+  {
+    "id": "tipperary",
+    "title": "Tipperary",
+    "ingredients": [
+      {
+        "name": "Irish Whiskey",
+        "amount": 50.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Red Vermouth",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Green Chartreuse",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with a slice of orange.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled martini cocktail glass."
+    ],
+    "img": "tipperary.webp",
+    "glass": "мартини",
+    "description": "Tipperary – смелый и травяной аромат, а ирландский Whiskey создает мягкую и согревающую основу. Sweet Vermouth придает глубину и нежную сладость, а зеленый зеленовато-зеленый цвет привносит сложные травяные ноты. Биттеры усиливают структуру тонкой пряностью. Вкус шелковистый и многослойный, с длительным послевкусием, которое уравновешивает крепость, сладость и травяные тона.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/tipperary/"
+  },
+  {
+    "id": "tom-collins",
+    "title": "Tom Collins",
+    "ingredients": [
+      {
+        "name": "London Dry Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lemon juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar syrup",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Soda water",
+        "amount": 0.0,
+        "unit": "долить"
+      }
+    ],
+    "garnish": "Garnish with a lemon wheel.",
+    "steps": [
+      "Shake all the liquid ingredients, except the soda water, with ice.",
+      "Strain into an ice-filled highball glass.",
+      "Top with soda water."
+    ],
+    "img": "tom-collins.webp",
+    "glass": "хайбол",
+    "description": "Tom Collins — освежающий хайбол на основе Gin с идеальным балансом цитрусовых и сладости. Сочетание Gin, лимона и газированной воды создает легкий шипучий напиток, одновременно изысканный и легко пьющийся. Это вневременная классика на любой случай.",
+    "base": "Джин",
+    "source": "https://www.diageobaracademy.com/en-us/home/explore-all-recipes/tanqueray-tom-collins"
+  },
+  {
+    "id": "tommys-margarita",
+    "title": "Tommy’s Margarita",
+    "ingredients": [
+      {
+        "name": "Tequila 100% agave",
+        "amount": 60.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lime Juice",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Agave Nectar",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with a lime slice.",
+    "steps": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice, strain into chilled rocks glass filled with ice."
+    ],
+    "img": "tommys-margarita.webp",
+    "glass": "скалы",
+    "description": "Tommy’s Margarita чистый и сбалансированный, с Tequila и яркой нотой агавы. Сок лайма добавляет острую кислотность, а нектар агавы придает естественную сладость, которая сглаживает профиль. Вкус простой, но гармоничный, подчеркивающий взаимодействие цитрусовых и спирта. Вкус свежий и освежающий, с ярким послевкусием, подчеркивающим ноты агавы и лайма.",
+    "base": "Текила",
+    "source": "https://iba-world.com/iba-cocktail/tommys-margarita/"
+  },
+  {
+    "id": "trinidad-sour",
+    "title": "Trinidad Sour",
+    "ingredients": [
+      {
+        "name": "Angostura Bitters",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Orgeat Syrup",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Rye Whiskey",
+        "amount": 15.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into a cocktail shaker, shake well with ice.",
+      "Strain into chilled cocktail glass."
+    ],
+    "img": "trinidad-sour.webp",
+    "glass": "купе",
+    "description": "Trinidad Sour смелый и самобытный, с Angostura Bitters, формирующим доминирующую вкусовую основу. Сироп Orgeat придает ореховую сладость, которая уравновешивает интенсивность горечи. Лимонный сок придает кислотность, осветляя общий профиль, а ржаной Whiskey придает тонкую глубину. Вкус гладкий, но сложный, с продолжительным горько-сладким послевкусием.",
+    "base": "Биттер",
+    "source": "https://iba-world.com/iba-cocktail/trinidad-sour/"
+  },
+  {
+    "id": "tuxedo",
+    "title": "Tuxedo",
+    "ingredients": [
+      {
+        "name": "Old Tom Gin",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Dry Vermouth",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 0.5,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "",
+        "amount": 0.25,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "",
+        "amount": 3.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with cherry and lemon zest.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes. Stir well.",
+      "Strain into chilled martini cocktail glass."
+    ],
+    "img": "tuxedo.webp",
+    "glass": "мартини",
+    "description": "Tuxedo свежий и ароматный, с чистой ботанической базой Gin. Dry Vermouth придает травяную сухость, а Maraschino Liqueur – тонкую вишневую сладость. Absinthe придает слабую анисовую нотку, а апельсиновый биттер усиливает сложность пряностей. Вкус гладкий и многослойный, с изысканным балансом травяных, сладких и цитрусовых элементов.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/tuxedo/"
+  },
+  {
+    "id": "ve.n.to",
+    "title": "Ve.N.To",
+    "ingredients": [
+      {
+        "name": "White Smooth Grappa",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lemon Juice",
+        "amount": 22.5,
+        "unit": "мл"
+      },
+      {
+        "name": "Honey mix (replace water with chamomile)*",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Chamomile cordial",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg White (Optional)",
+        "amount": 0.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Garnish with lemon zest and white grapes.",
+    "steps": [
+      "Pour all ingredients into the shaker. Shake vigorously with ice.",
+      "Strain into a chilled small tumbler glass filled with ice.",
+      "NOTE: *If desired water can be replaced by chamomile infusion in the honey mix."
+    ],
+    "img": "ve.n.to.webp",
+    "glass": "скалы",
+    "description": "Ve.N.To нежный и ароматный, а Grappa создает гладкую, слегка цветочную основу. Лимонный сок добавляет яркости и кислинки, а мед и ромашка создают нежную сладость и травяную глубину. Дополнительный яичный белок смягчает текстуру, придавая ощущение шелковистости. В целом напиток сбалансированный и освежающий, с многослойным переплетением цитрусовых, цветочных и сладких нот.",
+    "base": "Граппа",
+    "source": "https://iba-world.com/iba-cocktail/ve-n-to/"
+  },
+  {
+    "id": "vesper",
+    "title": "Vesper",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Vodka",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Lillet Blanc",
+        "amount": 7.5,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "Garnish with lemon zest.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker filled with ice cubes.",
+      "Shake and strain into a chilled cocktail glass."
+    ],
+    "img": "vesper.webp",
+    "glass": "купе",
+    "description": "Vesper крепкий и изысканный, с Gin, создающим свежую ботаническую основу. Vodka добавляет мягкости и осветляет профиль, а Lillet Blanc привносит тонкие цветочные и цитрусовые ноты. Вкус чистый и энергичный, со структурированным балансом сухости и ароматики. Вкус шелковистый и крепкий, с продолжительным послевкусием цитрусовых и трав.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/vesper/"
+  },
+  {
+    "id": "vieux-carre",
+    "title": "Vieux Carré",
+    "ingredients": [
+      {
+        "name": "Rye Whiskey",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Cognac",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sweet Vermouth",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "барная ложка"
+      },
+      {
+        "name": "",
+        "amount": 2.0,
+        "unit": "по вкусу"
+      }
+    ],
+    "garnish": "Garnish with orange zest and maraschino cherry.",
+    "steps": [
+      "Pour all ingredients into mixing glass with ice cubes.",
+      "Stir well. Strain into chilled cocktail glass."
+    ],
+    "img": "vieux-carre.webp",
+    "glass": "купе",
+    "description": "Vieux Carré богат и сложен, его ржаной Whiskey и Cognac составляют смелую спиртовую основу. Sweet Vermouth добавляет травяную сладость, а Bénédictine придает пряную глубину. Биттеры усиливают структуру тонкими ароматическими нотами, связывая вкусы воедино. Вкус гладкий и насыщенный, с многослойным послевкусием, в котором сбалансированы сладость, пряность и бодрящие ноты.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/vieux-carre/"
+  },
+  {
+    "id": "whiskey-sour",
+    "title": "Whiskey Sour",
+    "ingredients": [
+      {
+        "name": "Bourbon Whiskey",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 25.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Sugar Syrup",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Egg White (Optional)",
+        "amount": 0.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Garnish with half orange slice and maraschino cherry, optionally use orange zest.",
+    "steps": [
+      "Pour all ingredients into cocktail shaker filled with ice. Shake well.",
+      "Strain into cobbler glass. If served “On the rocks”, strain ingredients",
+      "into old fashioned glass filled with ice.",
+      "NOTE: If egg white is used shake little harder to release and incorporate the foam from the egg white."
+    ],
+    "img": "whiskey-sour.webp",
+    "glass": "скалы",
+    "description": "Whisky Sour сбалансирован и освежает, а бурбон обеспечивает теплую и крепкую основу. Лимонный сок придает острую кислинку, а сахарный сироп сглаживает грани нежной сладости. Дополнительный яичный белок создает шелковистую текстуру и пенистый верх, смягчая острые ноты. Вкус живой, но гладкий, с послевкусием, подчеркивающим игру цитрусовых и Whiskey.",
+    "base": "Виски",
+    "source": "https://iba-world.com/iba-cocktail/whiskey-sour/"
+  },
+  {
+    "id": "white-lady",
+    "title": "White Lady",
+    "ingredients": [
+      {
+        "name": "Gin",
+        "amount": 40.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Triple Sec",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh Lemon Juice",
+        "amount": 20.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Pour all ingredients into cocktail shaker, shake well with ice, strain into chilled cocktail glass."
+    ],
+    "img": "white-lady.webp",
+    "glass": "купе",
+    "description": "White Lady свежий и элегантный, с растительными нотами Gin, образующими чистую и ароматную основу. Трипл сек добавляет апельсиновую сладость, уравновешивая острую кислотность лимонного сока. Вкус простой, но изысканный, создающий плавный и гармоничный профиль. Вкус легкий и освежающий, с послевкусием, подчеркивающим цитрусовые и травяные нотки.",
+    "base": "Джин",
+    "source": "https://iba-world.com/iba-cocktail/white-lady/"
+  },
+  {
+    "id": "white-russian",
+    "title": "White Russian",
+    "ingredients": [
+      {
+        "name": "Kahlúa Coffee Liqueur",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Vodka",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Heavy cream",
+        "amount": 30.0,
+        "unit": "мл"
+      }
+    ],
+    "garnish": "",
+    "steps": [
+      "Fill a rocks glass with ice cubes.",
+      "Pour in the coffee liqueur and vodka.",
+      "Finish with a layer of heavy cream."
+    ],
+    "img": "white-russian.webp",
+    "glass": "скалы",
+    "description": "White Russian — декадентский сливочный коктейль. Хрустящая Vodka пронизывает насыщенный кофейный ликер, а свежие сливки добавляют бархатистую текстуру. Это десертный напиток, одновременно успокаивающий и изысканный.",
+    "base": "Водка",
+    "source": "https://www.kahlua.com/en-us/drinks/white-russian/"
+  },
+  {
+    "id": "zombie",
+    "title": "Zombie",
+    "ingredients": [
+      {
+        "name": "Jamaican dark rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Gold Puerto Rican rum",
+        "amount": 45.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Demerara Rum",
+        "amount": 30.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Fresh lime juice",
+        "amount": 20.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Falernum",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "Donn’s Mix*",
+        "amount": 15.0,
+        "unit": "мл"
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "ч. л."
+      },
+      {
+        "name": "",
+        "amount": 1.0,
+        "unit": "по вкусу"
+      },
+      {
+        "name": "",
+        "amount": 6.0,
+        "unit": "капли"
+      }
+    ],
+    "garnish": "Garnish with mint leaves.",
+    "steps": [
+      "Add all ingredients into an electric blender with 170 grams of cracked ice.",
+      "With pulse bottom blend for a few seconds. Serve in a tall tumbler glass.",
+      "Note: *Donn’s Mix: 2 parts of fresh yellow grapefruit and 1 part of cinnamon syrup"
+    ],
+    "img": "zombie.webp",
+    "glass": "скалы",
+    "description": "Zombie богатый и многослойный, с множеством сортов Rum, создающих смелую и сложную основу. Сок лайма добавляет кислинки, а Falernum и гренадин придают сладость и пряность. Donn’s Mix и биттеры усиливают глубину вкуса тонкими ароматами, а Pernod привносит слабую травяную нотку. Вкус насыщенный и охлаждающий, а колотый лед усиливает его освежающий характер.",
+    "base": "Ром",
+    "source": "https://iba-world.com/iba-cocktail/zombie/"
+  }
+]

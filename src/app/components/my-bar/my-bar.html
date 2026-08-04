@@ -1,0 +1,471 @@
+<div class="relative min-h-screen">
+    <div
+        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl opacity-50 animate-pulse pointer-events-none">
+    </div>
+    <div
+        class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-surface-500/10 rounded-full blur-3xl opacity-50 pointer-events-none">
+    </div>
+
+    <div class="relative z-10 flex min-w-0 flex-col gap-6 pb-28">
+        <div class="flex flex-col gap-3 animate-slide-up">
+            <h1 class="text-4xl sm:text-5xl font-bold text-surface-900 dark:text-surface-0 leading-tight">
+                Мой <span class="text-primary">бар</span>
+            </h1>
+            <p class="text-lg text-surface-600 dark:text-surface-400 max-w-2xl">
+                Подбор открывается сразу, а список бутылок хранится на сервере и одинаков для всех устройств.
+            </p>
+        </div>
+
+        <div
+            class="min-w-0 rounded-3xl border border-surface-200 dark:border-surface-700 bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-md overflow-hidden">
+            <p-tabs [value]="activeTab()" (valueChange)="setActiveTab($event)" class="my-bar-tabs animate-slide-up delay-100">
+                <p-tablist>
+                    <p-tab value="match" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
+                        Подбор по бару
+                    </p-tab>
+                    <p-tab value="saved" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
+                        Избранное
+                    </p-tab>
+                    <p-tab value="inventory" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
+                        Мои бутылки
+                    </p-tab>
+                </p-tablist>
+
+                <p-tabpanels styleClass="!bg-transparent !p-0">
+                    <p-tabpanel value="match">
+                        <div class="flex flex-col gap-10 p-5 sm:p-8">
+                            @if (selectedIngredients().length > 0) {
+                            <section class="flex flex-col gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-0">
+                                        Можно приготовить сейчас
+                                    </h2>
+                                    <p class="text-surface-600 dark:text-surface-400">
+                                        Все важные ингредиенты и расходники уже есть.
+                                    </p>
+                                </div>
+
+                                @if (readyCocktails().length > 0) {
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+                                    @for (item of readyCocktails(); track item.id) {
+                                    <div class="flex min-w-0 flex-col gap-2">
+                                        <app-cocktail [cocktail]="item" (onOpen)="goToDetails(item.id)"
+                                            [saved]="saved().has(item.id)" (onSave)="save(item.id)">
+                                        </app-cocktail>
+                                        @if (item.substitutions.length > 0) {
+                                        <div
+                                            class="min-w-0 rounded-2xl border border-green-200 bg-green-50 px-3 py-2 text-green-800 dark:border-green-500/20 dark:bg-green-500/15 dark:text-green-200">
+                                            <div class="text-xs font-bold uppercase leading-tight">Замены</div>
+                                            @for (replacement of item.substitutions; track replacement.required) {
+                                            <div class="text-xs font-medium leading-snug break-words">
+                                                {{replacement.required}} -> {{replacement.substitute}}
+                                            </div>
+                                            }
+                                        </div>
+                                        }
+                                    </div>
+                                    }
+                                </div>
+                                } @else {
+                                <div
+                                    class="rounded-2xl border border-surface-200 dark:border-surface-700 bg-surface-0/50 dark:bg-surface-800/40 p-5 text-surface-600 dark:text-surface-300">
+                                    Полных совпадений пока нет.
+                                </div>
+                                }
+                            </section>
+
+                            <section class="flex flex-col gap-4">
+                                <div class="flex flex-col gap-1">
+                                    <h2 class="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-0">
+                                        Нужно докупить простое
+                                    </h2>
+                                    <p class="text-surface-600 dark:text-surface-400">
+                                        Алкоголь и редкие ингредиенты есть, не хватает только простых вещей.
+                                    </p>
+                                </div>
+
+                                @if (nearCocktails().length > 0) {
+                                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6">
+                                    @for (item of nearCocktails(); track item.id) {
+                                    @let opensUp = $index >= nearCocktails().length - 2;
+                                    <div class="relative flex min-w-0 flex-col gap-3">
+                                        <app-cocktail [cocktail]="item" (onOpen)="goToDetails(item.id)"
+                                            [saved]="saved().has(item.id)" (onSave)="save(item.id)">
+                                        </app-cocktail>
+                                        <button type="button" (click)="toggleBuyDetails(item.id)"
+                                            class="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-2xl border border-orange-200 bg-orange-50 px-2 py-2 text-xs font-bold leading-tight text-orange-800 dark:border-orange-500/20 dark:bg-orange-500/15 dark:text-orange-200 sm:justify-between sm:text-sm">
+                                            <span class="inline-flex min-w-0 items-center gap-1">
+                                                <span class="material-symbols-rounded hidden text-base shrink-0 sm:inline">shopping_basket</span>
+                                                <span>Докупить</span>
+                                            </span>
+                                            <span class="shrink-0 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] dark:bg-orange-500/20">
+                                                {{item.shoppingIngredients.length}}
+                                            </span>
+                                        </button>
+                                        @if (openBuyDetails() === item.id) {
+                                        <div
+                                            class="absolute z-30 flex w-[min(17rem,calc(100vw-2rem))] min-w-0 flex-col gap-2 rounded-2xl border border-orange-200 bg-orange-50 p-3 text-orange-800 shadow-xl dark:border-orange-500/20 dark:bg-surface-900 dark:text-orange-200"
+                                            [class.top-full]="!opensUp" [class.mt-2]="!opensUp"
+                                            [class.bottom-0]="opensUp" [class.mb-12]="opensUp"
+                                            [class.left-0]="!$odd" [class.right-0]="$odd">
+                                                <div>
+                                                    <div class="text-xs font-bold uppercase leading-tight">Докупить</div>
+                                                    <div class="text-[13px] font-medium leading-snug break-words opacity-90">
+                                                        {{item.shoppingIngredients.join(', ')}}
+                                                    </div>
+                                                </div>
+                                                @if (item.substitutions.length > 0) {
+                                                <div class="border-t border-orange-200 pt-2 dark:border-orange-500/20">
+                                                    <div class="text-xs font-bold uppercase leading-tight">Замены</div>
+                                                    @for (replacement of item.substitutions; track replacement.required) {
+                                                    <div class="text-[13px] font-medium leading-snug break-words">
+                                                        {{replacement.required}} -> {{replacement.substitute}}
+                                                    </div>
+                                                    }
+                                                </div>
+                                                }
+                                        </div>
+                                        }
+                                    </div>
+                                    }
+                                </div>
+                                } @else {
+                                <div
+                                    class="rounded-2xl border border-surface-200 dark:border-surface-700 bg-surface-0/50 dark:bg-surface-800/40 p-5 text-surface-600 dark:text-surface-300">
+                                    Нет рецептов, где не хватает только простых расходников.
+                                </div>
+                                }
+                            </section>
+                            } @else {
+                            <div class="flex flex-col items-center justify-center py-20 px-4 text-center">
+                                <span
+                                    class="material-symbols-rounded text-7xl text-surface-300 dark:text-surface-600 mb-4">local_bar</span>
+                                <h3 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
+                                    Сначала заполните бар
+                                </h3>
+                                <p class="text-base text-surface-600 dark:text-surface-400 max-w-md mb-6">
+                                    Перейдите во вкладку «Мои бутылки» и отметьте, что есть дома.
+                                </p>
+                                <p-button label="Мои бутылки" [rounded]="true" (click)="setActiveTab('inventory')">
+                                </p-button>
+                            </div>
+                            }
+                        </div>
+                    </p-tabpanel>
+
+                    <p-tabpanel value="saved">
+                        <div class="p-5 sm:p-8">
+                            @if (savedCocktailsList().length > 0) {
+                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 animate-fade-in">
+                                @for (item of savedCocktailsList(); track item.id) {
+                                <app-cocktail [cocktail]="item" (onOpen)="goToDetails(item.id)" [saved]="true"
+                                    (onSave)="save(item.id)">
+                                </app-cocktail>
+                                }
+                            </div>
+                            } @else {
+                            <div class="flex flex-col items-center justify-center py-20 px-4 text-center">
+                                <span
+                                    class="material-symbols-rounded text-7xl text-surface-300 dark:text-surface-600 mb-4">favorite_border</span>
+                                <h3 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
+                                    В избранном пока пусто
+                                </h3>
+                                <p class="text-base text-surface-600 dark:text-surface-400 max-w-md mb-6">
+                                    Сохраняйте любимые коктейли из рецептов или подбора.
+                                </p>
+                                <p-button label="Открыть рецепты" routerLink="/browse" [rounded]="true"></p-button>
+                            </div>
+                            }
+                        </div>
+                    </p-tabpanel>
+
+                    <p-tabpanel value="inventory">
+                        <div class="flex flex-col gap-5 p-4 sm:p-8">
+                            <div
+                                class="rounded-3xl border border-surface-200 bg-surface-0/55 p-4 shadow-sm dark:border-surface-700 dark:bg-surface-800/30 sm:p-5">
+                                <div class="mb-4 flex items-start justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <h2 class="text-2xl font-bold leading-tight text-surface-900 dark:text-surface-0">
+                                            Мои бутылки
+                                        </h2>
+                                        <p class="mt-1 text-sm font-semibold text-surface-500 dark:text-surface-400">
+                                            @if (inventorySaving()) {
+                                            Сохраняю...
+                                            } @else {
+                                            Сохранено: {{selectedIngredients().length}}
+                                            }
+                                        </p>
+                                    </div>
+                                    <button type="button" (click)="openCatalogDrawer()"
+                                        class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl border border-primary-200 bg-primary-50 px-3 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary-100 dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-200">
+                                        <span class="material-symbols-rounded text-lg">tune</span>
+                                        Каталог
+                                    </button>
+                                </div>
+
+                                <div class="relative mb-3">
+                                    <span
+                                        class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400">search</span>
+                                    <input type="text" pInputText [ngModel]="inventorySearch()"
+                                        (ngModelChange)="setInventorySearch($event)"
+                                        placeholder="Поиск бутылки"
+                                        class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! py-4! pl-12! pr-12! text-base! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                    @if (inventorySearch()) {
+                                    <button (click)="setInventorySearch('')"
+                                        class="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-none bg-transparent p-0 text-surface-400 hover:bg-surface-100 hover:text-surface-700 dark:hover:bg-surface-800 dark:hover:text-surface-100">
+                                        <span class="material-symbols-rounded text-lg">close</span>
+                                    </button>
+                                    }
+                                </div>
+
+                                <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                                    @for (category of categoryOptions(); track category.key) {
+                                    <button type="button" (click)="setInventoryCategory(category.key)"
+                                        class="inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-sm font-bold transition-colors"
+                                        [class.border-primary-200]="inventoryCategory() === category.key"
+                                        [class.bg-primary]="inventoryCategory() === category.key"
+                                        [class.text-white]="inventoryCategory() === category.key"
+                                        [class.border-surface-200]="inventoryCategory() !== category.key"
+                                        [class.bg-surface-0]="inventoryCategory() !== category.key"
+                                        [class.text-surface-700]="inventoryCategory() !== category.key"
+                                        [class.dark:border-surface-700]="inventoryCategory() !== category.key"
+                                        [class.dark:bg-surface-900]="inventoryCategory() !== category.key"
+                                        [class.dark:text-surface-100]="inventoryCategory() !== category.key">
+                                        {{category.label}}
+                                    </button>
+                                    }
+                                </div>
+
+                                @if (inventoryError()) {
+                                <div
+                                    class="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
+                                    {{inventoryError()}}
+                                </div>
+                                }
+                            </div>
+
+                            @if (selectedIngredients().length > 0) {
+                            <section class="flex flex-col gap-3">
+                                <div class="flex items-center justify-between gap-3">
+                                    <div class="min-w-0">
+                                        <h3 class="text-lg font-bold text-surface-900 dark:text-surface-0">
+                                            Уже есть
+                                        </h3>
+                                        <p class="text-sm font-semibold text-surface-500 dark:text-surface-400">
+                                            {{selectedIngredients().length}} в наличии
+                                        </p>
+                                    </div>
+                                    <button (click)="clearInventory()"
+                                        class="inline-flex min-h-11 items-center gap-1 rounded-xl border-none bg-transparent px-2 py-1 text-sm font-bold text-surface-500 transition-colors hover:bg-surface-0/70 hover:text-red-500 dark:hover:bg-surface-900/40">
+                                        <span class="material-symbols-rounded text-lg">close</span>
+                                        Очистить
+                                    </button>
+                                </div>
+                                <div
+                                    class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                                    @for (ingredient of selectedIngredients(); track ingredient) {
+                                    <button (click)="removeIngredient(ingredient)"
+                                        class="inline-flex min-h-11 max-w-[16rem] shrink-0 items-center gap-2 rounded-full border border-primary-200 bg-surface-0/80 px-4 py-2 text-sm font-semibold text-primary-800 shadow-sm transition-colors hover:bg-primary-100 dark:border-primary-500/30 dark:bg-surface-900/70 dark:text-primary-200">
+                                        <span class="truncate">{{ingredient}}</span>
+                                        <span class="material-symbols-rounded shrink-0 text-base leading-none">close</span>
+                                    </button>
+                                    }
+                                </div>
+                            </section>
+                            }
+
+                            <section class="flex flex-col gap-3">
+                                <div class="flex items-end justify-between gap-3">
+                                    <h3 class="text-lg font-bold text-surface-900 dark:text-surface-0">
+                                        Добавить
+                                    </h3>
+                                    <span class="text-sm font-semibold text-surface-500 dark:text-surface-400">
+                                        {{filteredIngredients().length}}
+                                    </span>
+                                </div>
+
+                                @if (filteredIngredients().length > 0) {
+                                <div class="flex flex-col gap-4">
+                                    @for (group of filteredIngredientGroups(); track group.key) {
+                                    <div class="flex flex-col gap-2">
+                                        <div
+                                            class="sticky top-0 z-10 rounded-xl bg-surface-0/90 px-2 py-1 text-sm font-bold text-surface-500 backdrop-blur dark:bg-surface-900/90 dark:text-surface-400">
+                                            {{group.label}}
+                                        </div>
+                                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                                            @for (ingredient of group.ingredients; track ingredient) {
+                                            <button type="button" (click)="toggleIngredient(ingredient)"
+                                                class="flex min-h-14 min-w-0 items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-left transition-colors"
+                                                [class.border-primary-200]="isIngredientSelected(ingredient)"
+                                                [class.bg-primary-50]="isIngredientSelected(ingredient)"
+                                                [class.text-primary-900]="isIngredientSelected(ingredient)"
+                                                [class.dark:border-primary-500/30]="isIngredientSelected(ingredient)"
+                                                [class.dark:bg-primary-500/15]="isIngredientSelected(ingredient)"
+                                                [class.dark:text-primary-100]="isIngredientSelected(ingredient)"
+                                                [class.border-surface-200]="!isIngredientSelected(ingredient)"
+                                                [class.bg-surface-0/70]="!isIngredientSelected(ingredient)"
+                                                [class.text-surface-800]="!isIngredientSelected(ingredient)"
+                                                [class.dark:border-surface-700]="!isIngredientSelected(ingredient)"
+                                                [class.dark:bg-surface-900/50]="!isIngredientSelected(ingredient)"
+                                                [class.dark:text-surface-100]="!isIngredientSelected(ingredient)">
+                                                <span class="min-w-0">
+                                                    <span class="block truncate font-semibold">{{ingredient}}</span>
+                                                    <span class="block truncate text-xs font-bold text-surface-500 dark:text-surface-400">
+                                                        {{group.label}}
+                                                    </span>
+                                                </span>
+                                                <span
+                                                    class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
+                                                    [class.bg-primary]="isIngredientSelected(ingredient)"
+                                                    [class.text-white]="isIngredientSelected(ingredient)"
+                                                    [class.bg-primary-50]="!isIngredientSelected(ingredient)"
+                                                    [class.text-primary]="!isIngredientSelected(ingredient)"
+                                                    [class.dark:bg-primary-500/20]="!isIngredientSelected(ingredient)">
+                                                    <span class="material-symbols-rounded text-2xl leading-none">
+                                                        {{isIngredientSelected(ingredient) ? 'check' : 'add'}}
+                                                    </span>
+                                                </span>
+                                            </button>
+                                            }
+                                        </div>
+                                    </div>
+                                    }
+                                </div>
+                                } @else {
+                                <div
+                                    class="rounded-2xl border border-dashed border-surface-300 dark:border-surface-700 p-6 text-center text-surface-500 dark:text-surface-400">
+                                    Ничего не найдено или все найденные ингредиенты уже добавлены.
+                                </div>
+                                }
+                            </section>
+
+                            <p-drawer [(visible)]="catalogDrawerVisible" position="bottom" appendTo="body"
+                                styleClass="!h-[min(82vh,46rem)] !rounded-t-3xl" [modal]="true">
+                                <div class="flex flex-col gap-5 pb-6">
+                                    <div class="flex flex-col gap-2">
+                                        <h3 class="text-xl font-bold text-surface-900 dark:text-surface-0">
+                                            Каталог бутылок
+                                        </h3>
+                                        <p class="text-sm leading-relaxed text-surface-500 dark:text-surface-400">
+                                            Каталог определяет, что можно выбрать в баре и какие замены допустимы в рецептах.
+                                        </p>
+                                        @if (bottleCatalogSaving()) {
+                                        <p class="text-sm font-semibold text-primary">Сохраняю каталог...</p>
+                                        }
+                                        @if (bottleCatalogError()) {
+                                        <div
+                                            class="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
+                                            {{bottleCatalogError()}}
+                                        </div>
+                                        }
+                                    </div>
+
+                                    @if (catalogReviewItems().length > 0) {
+                                    <div
+                                        class="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-100">
+                                        <div class="mb-2 flex items-center gap-2 text-sm font-bold">
+                                            <span class="material-symbols-rounded text-lg leading-none">rule_settings</span>
+                                            Нужно разобрать
+                                        </div>
+                                        <div class="flex flex-col gap-2">
+                                            @for (review of catalogReviewItems(); track review.id) {
+                                            <div class="rounded-xl bg-surface-0/70 px-3 py-2 text-sm dark:bg-surface-900/50">
+                                                <div class="font-bold">{{review.displayName}}</div>
+                                                @if (review.originals.length > 0) {
+                                                <div class="mt-1 break-words text-xs font-semibold opacity-80">
+                                                    Было: {{review.originals.join(', ')}}
+                                                </div>
+                                                }
+                                                @if (review.aliases.length > 0) {
+                                                <div class="mt-1 break-words text-xs opacity-75">
+                                                    Алиасы: {{review.aliases.join(', ')}}
+                                                </div>
+                                                }
+                                            </div>
+                                            }
+                                        </div>
+                                    </div>
+                                    }
+
+                                    <div class="flex flex-col gap-3">
+                                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
+                                            <input type="text" pInputText [ngModel]="newBottleName()"
+                                                (ngModelChange)="newBottleName.set($event)" placeholder="Новая бутылка"
+                                                class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! px-4! py-3! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                            <select [ngModel]="newBottleType()" (ngModelChange)="newBottleType.set($event)"
+                                                class="rounded-2xl border border-surface-200 bg-surface-0/80 px-4 py-3 font-semibold text-surface-800 dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
+                                                @for (type of bottleTypeOptions; track type.key) {
+                                                <option [value]="type.key">{{type.label}}</option>
+                                                }
+                                            </select>
+                                        </div>
+                                        <input type="text" pInputText [ngModel]="newBottleAliases()"
+                                            (ngModelChange)="newBottleAliases.set($event)"
+                                            placeholder="Алиасы через запятую, например: Goslings Rum, Jamaican Rum"
+                                            class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! px-4! py-3! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                        <button type="button" (click)="addCatalogBottle()"
+                                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 font-bold text-white">
+                                            <span class="material-symbols-rounded leading-none">add</span>
+                                            Добавить в каталог
+                                        </button>
+                                    </div>
+
+                                    <div class="relative">
+                                        <span
+                                            class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400">search</span>
+                                        <input type="text" pInputText [ngModel]="catalogSearch()"
+                                            (ngModelChange)="setCatalogSearch($event)"
+                                            placeholder="Найти бутылку в каталоге"
+                                            class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! py-3! pl-12! pr-4! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                    </div>
+
+                                    <div class="flex flex-col gap-4">
+                                        @for (item of filteredCatalog(); track item.id) {
+                                        <div
+                                            class="grid grid-cols-1 gap-3 rounded-2xl border border-surface-200 bg-surface-0/70 p-4 dark:border-surface-700 dark:bg-surface-900/50">
+                                            <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
+                                                <input type="text" pInputText [ngModel]="item.displayName"
+                                                    (change)="updateCatalogBottle(item.id, { displayName: $any($event.target).value })"
+                                                    class="w-full! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! font-semibold dark:border-surface-700! dark:bg-surface-900/70!" />
+                                                <select [ngModel]="item.type"
+                                                    (change)="updateCatalogBottle(item.id, { type: $any($event.target).value })"
+                                                    class="rounded-xl border border-surface-200 bg-surface-0/80 px-3 py-2 font-semibold text-surface-800 dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
+                                                    @for (type of bottleTypeOptions; track type.key) {
+                                                    <option [value]="type.key">{{type.label}}</option>
+                                                    }
+                                                </select>
+                                            </div>
+                                            @if (item.originalNames.length > 0) {
+                                            <div class="break-words text-xs font-semibold text-surface-500 dark:text-surface-400">
+                                                Оригинал: {{item.originalNames.join(', ')}}
+                                            </div>
+                                            }
+                                            <input type="text" pInputText [ngModel]="item.aliases.join(', ')"
+                                                (change)="updateCatalogAliases(item.id, $any($event.target).value)"
+                                                placeholder="Алиасы"
+                                                class="w-full! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! text-sm! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                                <label
+                                                    class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-surface-700 dark:text-surface-200">
+                                                    <input type="checkbox" [ngModel]="item.enabled"
+                                                        (change)="updateCatalogBottle(item.id, { enabled: $any($event.target).checked })" />
+                                                    Доступна для выбора
+                                                </label>
+                                                <button (click)="deleteCatalogBottle(item.id)"
+                                                    class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
+                                                    <span class="material-symbols-rounded text-base leading-none">delete</span>
+                                                    Удалить
+                                                </button>
+                                            </div>
+                                        </div>
+                                        }
+                                    </div>
+                                </div>
+                            </p-drawer>
+                        </div>
+                    </p-tabpanel>
+                </p-tabpanels>
+            </p-tabs>
+        </div>
+    </div>
+</div>

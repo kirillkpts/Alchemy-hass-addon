@@ -1,0 +1,15 @@
+<p-toast />
+<router-outlet></router-outlet>
+
+<nav class="fixed left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-surface-200/80 bg-surface-0/90 px-2 py-2 shadow-2xl shadow-black/15 backdrop-blur-xl dark:border-surface-700/80 dark:bg-surface-900/90 bottom-[calc(env(safe-area-inset-bottom)+1rem)]">
+    <a routerLink="/browse" routerLinkActive="bg-primary-500 text-white shadow-lg shadow-primary-500/25"
+        class="flex min-w-32 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-800">
+        <span class="material-symbols-rounded text-xl">explore</span>
+        <span>Рецепты</span>
+    </a>
+    <a routerLink="/my-bar" routerLinkActive="bg-primary-500 text-white shadow-lg shadow-primary-500/25"
+        class="flex min-w-32 items-center justify-center gap-2 rounded-full px-4 py-3 text-sm font-bold text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-800">
+        <span class="material-symbols-rounded text-xl">inventory_2</span>
+        <span>Мой бар</span>
+    </a>
+</nav>
