@@ -1,8 +1,8 @@
-import { Component, inject, input, output } from '@angular/core';
+import { Component, computed, inject, input, output } from '@angular/core';
 import { TagModule } from 'primeng/tag';
 import { ButtonModule } from 'primeng/button';
 import { CocktailModel } from '../../models/cocktail.model';
-import { CocktailService } from '../../services/cocktail.service';
+import { CocktailAvailability, CocktailService } from '../../services/cocktail.service';
 
 @Component({
   selector: 'app-cocktail',
@@ -16,4 +16,8 @@ export class Cocktail {
   saved = input<boolean>(false)
   onOpen = output<void>()
   onSave = output<void>()
+  availability = computed<CocktailAvailability | undefined>(() => {
+    const item = this.cocktail();
+    return item ? this.cocktailService.getCocktailAvailability(item) : undefined;
+  });
 }

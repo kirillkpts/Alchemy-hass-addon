@@ -1,6 +1,6 @@
-<div class="relative min-h-screen">
+<div class="relative min-h-dvh">
     <div
-        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl opacity-50 animate-pulse pointer-events-none">
+        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl opacity-50 pointer-events-none">
     </div>
     <div
         class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-surface-500/10 rounded-full blur-3xl opacity-50 pointer-events-none">
@@ -8,33 +8,44 @@
 
     <div class="relative z-10 flex min-w-0 flex-col gap-6 pb-28">
         <div class="flex flex-col gap-3 animate-slide-up">
-            <h1 class="text-4xl sm:text-5xl font-bold text-surface-900 dark:text-surface-0 leading-tight">
+            <h1 class="text-3xl font-bold leading-tight text-surface-900 dark:text-surface-0 sm:text-5xl">
                 Мой <span class="text-primary">бар</span>
             </h1>
-            <p class="text-lg text-surface-600 dark:text-surface-400 max-w-2xl">
-                Подбор открывается сразу, а список бутылок хранится на сервере и одинаков для всех устройств.
+            <p class="max-w-2xl text-base text-surface-600 dark:text-surface-400 sm:text-lg">
+                Что можно приготовить сейчас и чего не хватает для следующего напитка.
             </p>
         </div>
 
         <div
             class="min-w-0 rounded-3xl border border-surface-200 dark:border-surface-700 bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-md overflow-hidden">
             <p-tabs [value]="activeTab()" (valueChange)="setActiveTab($event)" class="my-bar-tabs animate-slide-up delay-100">
-                <p-tablist>
-                    <p-tab value="match" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
-                        Подбор по бару
+                    <p-tablist>
+                    <p-tab value="match" class="text-xs font-semibold px-2 py-5 sm:text-lg sm:px-8">
+                        Подбор
                     </p-tab>
-                    <p-tab value="saved" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
-                        Избранное
+                    <p-tab value="shopping" class="text-xs font-semibold px-2 py-5 sm:text-lg sm:px-8">
+                        Докупить
                     </p-tab>
-                    <p-tab value="inventory" class="text-sm sm:text-lg font-semibold px-3 sm:px-8 py-5">
-                        Мои бутылки
+                    <p-tab value="inventory" class="text-xs font-semibold px-2 py-5 sm:text-lg sm:px-8">
+                        В наличии
                     </p-tab>
                 </p-tablist>
 
                 <p-tabpanels styleClass="!bg-transparent !p-0">
                     <p-tabpanel value="match">
-                        <div class="flex flex-col gap-10 p-5 sm:p-8">
+                        <div class="flex flex-col gap-6 p-5 sm:p-8">
                             @if (selectedIngredients().length > 0) {
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 dark:border-green-500/20 dark:bg-green-500/15">
+                                    <div class="text-2xl font-bold text-green-800 dark:text-green-100">{{readyCocktails().length}}</div>
+                                    <div class="text-xs font-bold uppercase tracking-wide text-green-700 dark:text-green-200">готово сейчас</div>
+                                </div>
+                                <div class="rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 dark:border-orange-500/20 dark:bg-orange-500/15">
+                                    <div class="text-2xl font-bold text-orange-800 dark:text-orange-100">{{nearCocktails().length}}</div>
+                                    <div class="text-xs font-bold uppercase tracking-wide text-orange-700 dark:text-orange-200">с докупкой</div>
+                                </div>
+                            </div>
+
                             <section class="flex flex-col gap-4">
                                 <div class="flex flex-col gap-1">
                                     <h2 class="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-0">
@@ -93,9 +104,9 @@
                                             [saved]="saved().has(item.id)" (onSave)="save(item.id)">
                                         </app-cocktail>
                                         <button type="button" (click)="toggleBuyDetails(item.id)"
-                                            class="flex min-w-0 cursor-pointer items-center justify-center gap-1 rounded-2xl border border-orange-200 bg-orange-50 px-2 py-2 text-xs font-bold leading-tight text-orange-800 dark:border-orange-500/20 dark:bg-orange-500/15 dark:text-orange-200 sm:justify-between sm:text-sm">
+                                            class="flex min-h-11 min-w-0 cursor-pointer items-center justify-center gap-1 rounded-2xl border border-orange-200 bg-orange-50 px-2 py-2 text-xs font-bold leading-tight text-orange-800 dark:border-orange-500/20 dark:bg-orange-500/15 dark:text-orange-200 sm:justify-between sm:text-sm">
                                             <span class="inline-flex min-w-0 items-center gap-1">
-                                                <span class="material-symbols-rounded hidden text-base shrink-0 sm:inline">shopping_basket</span>
+                                                <span class="material-symbols-rounded hidden text-base shrink-0 sm:inline" aria-hidden="true">shopping_basket</span>
                                                 <span>Докупить</span>
                                             </span>
                                             <span class="shrink-0 rounded-full bg-orange-100 px-2 py-0.5 text-[11px] dark:bg-orange-500/20">
@@ -139,41 +150,89 @@
                             } @else {
                             <div class="flex flex-col items-center justify-center py-20 px-4 text-center">
                                 <span
-                                    class="material-symbols-rounded text-7xl text-surface-300 dark:text-surface-600 mb-4">local_bar</span>
+                                    class="material-symbols-rounded text-7xl text-surface-300 dark:text-surface-600 mb-4" aria-hidden="true">local_bar</span>
                                 <h3 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
                                     Сначала заполните бар
                                 </h3>
                                 <p class="text-base text-surface-600 dark:text-surface-400 max-w-md mb-6">
-                                    Перейдите во вкладку «Мои бутылки» и отметьте, что есть дома.
+                                    Перейдите во вкладку «В баре» и отметьте, что есть дома.
                                 </p>
-                                <p-button label="Мои бутылки" [rounded]="true" (click)="setActiveTab('inventory')">
+                                <p-button label="Открыть бар" styleClass="alchemy-primary-button" [rounded]="true" size="large" (click)="setActiveTab('inventory')">
                                 </p-button>
                             </div>
                             }
                         </div>
                     </p-tabpanel>
 
-                    <p-tabpanel value="saved">
-                        <div class="p-5 sm:p-8">
-                            @if (savedCocktailsList().length > 0) {
-                            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6 animate-fade-in">
-                                @for (item of savedCocktailsList(); track item.id) {
-                                <app-cocktail [cocktail]="item" (onOpen)="goToDetails(item.id)" [saved]="true"
-                                    (onSave)="save(item.id)">
-                                </app-cocktail>
+                    <p-tabpanel value="shopping">
+                        <div class="flex flex-col gap-5 p-5 sm:p-8">
+                            <div class="flex flex-col gap-1">
+                                <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Список покупок</h2>
+                                <p class="text-sm leading-relaxed text-surface-600 dark:text-surface-400">
+                                    Простые ингредиенты, которые откроют новые рецепты из вашего бара.
+                                </p>
+                            </div>
+
+                            @if (shoppingItems().length > 0) {
+                            <div class="flex flex-wrap gap-2">
+                                <button type="button" (click)="copyShoppingList()"
+                                    class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-surface-200 px-3 py-2 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:text-surface-100">
+                                    <span class="material-symbols-rounded text-lg" aria-hidden="true">content_copy</span>
+                                    Скопировать
+                                </button>
+                                <button type="button" (click)="shareShoppingList()"
+                                    class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-surface-200 px-3 py-2 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:text-surface-100">
+                                    <span class="material-symbols-rounded text-lg" aria-hidden="true">ios_share</span>
+                                    Поделиться
+                                </button>
+                            </div>
+                            @if (shoppingNotice(); as notice) {
+                            <p class="text-sm font-bold text-primary" role="status" aria-live="polite">{{notice}}</p>
+                            }
+
+                            <div class="flex flex-col gap-2">
+                                @for (item of shoppingItems(); track item.name) {
+                                <div class="flex min-w-0 items-center gap-3 rounded-2xl border border-surface-200 bg-surface-0/70 p-3 dark:border-surface-700 dark:bg-surface-900/50"
+                                    [class.opacity-60]="item.checked">
+                                    <button type="button" (click)="toggleShoppingItem(item.name)"
+                                        [attr.aria-pressed]="item.checked"
+                                        [attr.aria-label]="(item.checked ? 'Снять отметку: ' : 'Отметить купленным: ') + item.name"
+                                        class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-colors"
+                                        [class.border-primary]="item.checked"
+                                        [class.bg-primary]="item.checked"
+                                        [class.text-surface-950]="item.checked"
+                                        [class.border-surface-300]="!item.checked"
+                                        [class.dark:border-surface-600]="!item.checked">
+                                        <span class="material-symbols-rounded text-xl" aria-hidden="true">{{item.checked ? 'check' : 'radio_button_unchecked'}}</span>
+                                    </button>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="font-bold text-surface-900 dark:text-surface-0" [class.line-through]="item.checked">{{item.name}}</p>
+                                        <p class="mt-1 text-xs font-semibold text-surface-500 dark:text-surface-400">
+                                            Для {{item.recipes.length}} {{recipeCountLabel(item.recipes.length)}}: {{item.recipes.slice(0, 2).join(', ')}}
+                                        </p>
+                                    </div>
+                                    @if (!item.checked) {
+                                    <button type="button" (click)="addShoppingItemToBar(item.name)"
+                                        class="inline-flex min-h-11 shrink-0 items-center gap-1 rounded-xl bg-primary-50 px-3 py-2 text-xs font-bold text-primary dark:bg-primary-500/15 dark:text-primary-200">
+                                        <span class="material-symbols-rounded text-base" aria-hidden="true">add</span>
+                                        В бар
+                                    </button>
+                                    }
+                                </div>
                                 }
                             </div>
                             } @else {
-                            <div class="flex flex-col items-center justify-center py-20 px-4 text-center">
-                                <span
-                                    class="material-symbols-rounded text-7xl text-surface-300 dark:text-surface-600 mb-4">favorite_border</span>
-                                <h3 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-2">
-                                    В избранном пока пусто
-                                </h3>
-                                <p class="text-base text-surface-600 dark:text-surface-400 max-w-md mb-6">
-                                    Сохраняйте любимые коктейли из рецептов или подбора.
+                            <div class="flex flex-col items-center justify-center rounded-3xl border border-dashed border-surface-300 px-5 py-16 text-center dark:border-surface-700">
+                                <span class="material-symbols-rounded mb-4 text-6xl text-green-500" aria-hidden="true">celebration</span>
+                                <h3 class="text-xl font-bold text-surface-900 dark:text-surface-0">Покупать нечего</h3>
+                                <p class="mt-2 max-w-sm text-sm leading-relaxed text-surface-600 dark:text-surface-400">
+                                    Добавьте больше ингредиентов или откройте подбор рецептов, чтобы увидеть следующие шаги.
                                 </p>
-                                <p-button label="Открыть рецепты" routerLink="/browse" [rounded]="true"></p-button>
+                                <button type="button" (click)="setActiveTab('inventory')"
+                                    class="mt-5 inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 py-3 font-bold text-surface-950">
+                                    <span class="material-symbols-rounded text-lg" aria-hidden="true">add</span>
+                                    Открыть «В наличии»
+                                </button>
                             </div>
                             }
                         </div>
@@ -186,7 +245,7 @@
                                 <div class="mb-4 flex items-start justify-between gap-3">
                                     <div class="min-w-0">
                                         <h2 class="text-2xl font-bold leading-tight text-surface-900 dark:text-surface-0">
-                                            Мои бутылки
+                                            В наличии
                                         </h2>
                                         <p class="mt-1 text-sm font-semibold text-surface-500 dark:text-surface-400">
                                             @if (inventorySaving()) {
@@ -198,33 +257,34 @@
                                     </div>
                                     <button type="button" (click)="openCatalogDrawer()"
                                         class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-2xl border border-primary-200 bg-primary-50 px-3 py-2 text-sm font-bold text-primary transition-colors hover:bg-primary-100 dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-200">
-                                        <span class="material-symbols-rounded text-lg">tune</span>
+                                        <span class="material-symbols-rounded text-lg" aria-hidden="true">tune</span>
                                         Каталог
                                     </button>
                                 </div>
 
                                 <div class="relative mb-3">
                                     <span
-                                        class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400">search</span>
+                                        class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400" aria-hidden="true">search</span>
                                     <input type="text" pInputText [ngModel]="inventorySearch()"
                                         (ngModelChange)="setInventorySearch($event)"
                                         placeholder="Поиск бутылки"
+                                        aria-label="Поиск бутылки в инвентаре"
                                         class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! py-4! pl-12! pr-12! text-base! dark:border-surface-700! dark:bg-surface-900/70!" />
                                     @if (inventorySearch()) {
-                                    <button (click)="setInventorySearch('')"
-                                        class="absolute right-3 top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border-none bg-transparent p-0 text-surface-400 hover:bg-surface-100 hover:text-surface-700 dark:hover:bg-surface-800 dark:hover:text-surface-100">
-                                        <span class="material-symbols-rounded text-lg">close</span>
+                                    <button type="button" (click)="setInventorySearch('')" aria-label="Очистить поиск бутылки"
+                                        class="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border-none bg-transparent p-0 text-surface-400 hover:bg-surface-100 hover:text-surface-700 dark:hover:bg-surface-800 dark:hover:text-surface-100">
+                                        <span class="material-symbols-rounded text-lg" aria-hidden="true">close</span>
                                     </button>
                                     }
                                 </div>
 
-                                <div class="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
+                                <div class="flex flex-wrap gap-2">
                                     @for (category of categoryOptions(); track category.key) {
                                     <button type="button" (click)="setInventoryCategory(category.key)"
                                         class="inline-flex min-h-11 shrink-0 items-center rounded-full border px-4 py-2 text-sm font-bold transition-colors"
                                         [class.border-primary-200]="inventoryCategory() === category.key"
                                         [class.bg-primary]="inventoryCategory() === category.key"
-                                        [class.text-white]="inventoryCategory() === category.key"
+                                        [class.text-surface-950]="inventoryCategory() === category.key"
                                         [class.border-surface-200]="inventoryCategory() !== category.key"
                                         [class.bg-surface-0]="inventoryCategory() !== category.key"
                                         [class.text-surface-700]="inventoryCategory() !== category.key"
@@ -242,6 +302,16 @@
                                     {{inventoryError()}}
                                 </div>
                                 }
+                                @if (inventoryUndo(); as undo) {
+                                <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-primary-200 bg-primary-50 px-3 py-2 text-sm text-primary-900 dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-100"
+                                    role="status" aria-live="polite">
+                                    <span class="min-w-0 truncate font-semibold">{{undo.label}}</span>
+                                    <button type="button" (click)="undoInventoryChange()"
+                                        class="inline-flex min-h-11 shrink-0 items-center rounded-xl px-3 font-bold text-primary hover:bg-primary-100 dark:hover:bg-primary-500/20">
+                                        Отменить
+                                    </button>
+                                </div>
+                                }
                             </div>
 
                             @if (selectedIngredients().length > 0) {
@@ -255,19 +325,19 @@
                                             {{selectedIngredients().length}} в наличии
                                         </p>
                                     </div>
-                                    <button (click)="clearInventory()"
+                                    <button type="button" (click)="clearInventory()"
                                         class="inline-flex min-h-11 items-center gap-1 rounded-xl border-none bg-transparent px-2 py-1 text-sm font-bold text-surface-500 transition-colors hover:bg-surface-0/70 hover:text-red-500 dark:hover:bg-surface-900/40">
-                                        <span class="material-symbols-rounded text-lg">close</span>
+                                        <span class="material-symbols-rounded text-lg" aria-hidden="true">close</span>
                                         Очистить
                                     </button>
                                 </div>
-                                <div
-                                    class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+                                <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                                     @for (ingredient of selectedIngredients(); track ingredient) {
-                                    <button (click)="removeIngredient(ingredient)"
-                                        class="inline-flex min-h-11 max-w-[16rem] shrink-0 items-center gap-2 rounded-full border border-primary-200 bg-surface-0/80 px-4 py-2 text-sm font-semibold text-primary-800 shadow-sm transition-colors hover:bg-primary-100 dark:border-primary-500/30 dark:bg-surface-900/70 dark:text-primary-200">
+                                    <button type="button" (click)="removeIngredient(ingredient)"
+                                        [attr.aria-label]="'Убрать из бара: ' + ingredient"
+                                        class="inline-flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-2xl border border-primary-200 bg-surface-0/80 px-4 py-2 text-left text-sm font-semibold text-primary-800 shadow-sm transition-colors hover:bg-primary-100 dark:border-primary-500/30 dark:bg-surface-900/70 dark:text-primary-200">
                                         <span class="truncate">{{ingredient}}</span>
-                                        <span class="material-symbols-rounded shrink-0 text-base leading-none">close</span>
+                                        <span class="material-symbols-rounded shrink-0 text-base leading-none" aria-hidden="true">close</span>
                                     </button>
                                     }
                                 </div>
@@ -277,7 +347,7 @@
                             <section class="flex flex-col gap-3">
                                 <div class="flex items-end justify-between gap-3">
                                     <h3 class="text-lg font-bold text-surface-900 dark:text-surface-0">
-                                        Добавить
+                                        Добавить в бар
                                     </h3>
                                     <span class="text-sm font-semibold text-surface-500 dark:text-surface-400">
                                         {{filteredIngredients().length}}
@@ -317,11 +387,11 @@
                                                 <span
                                                     class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full"
                                                     [class.bg-primary]="isIngredientSelected(ingredient)"
-                                                    [class.text-white]="isIngredientSelected(ingredient)"
+                                                    [class.text-surface-950]="isIngredientSelected(ingredient)"
                                                     [class.bg-primary-50]="!isIngredientSelected(ingredient)"
                                                     [class.text-primary]="!isIngredientSelected(ingredient)"
                                                     [class.dark:bg-primary-500/20]="!isIngredientSelected(ingredient)">
-                                                    <span class="material-symbols-rounded text-2xl leading-none">
+                                                    <span class="material-symbols-rounded text-2xl leading-none" aria-hidden="true">
                                                         {{isIngredientSelected(ingredient) ? 'check' : 'add'}}
                                                     </span>
                                                 </span>
@@ -340,7 +410,7 @@
                             </section>
 
                             <p-drawer [(visible)]="catalogDrawerVisible" position="bottom" appendTo="body"
-                                styleClass="!h-[min(82vh,46rem)] !rounded-t-3xl" [modal]="true">
+                                styleClass="!h-[min(82dvh,46rem)] !rounded-t-3xl" [modal]="true">
                                 <div class="flex flex-col gap-5 pb-6">
                                     <div class="flex flex-col gap-2">
                                         <h3 class="text-xl font-bold text-surface-900 dark:text-surface-0">
@@ -364,7 +434,7 @@
                                     <div
                                         class="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-amber-900 dark:border-amber-500/25 dark:bg-amber-500/10 dark:text-amber-100">
                                         <div class="mb-2 flex items-center gap-2 text-sm font-bold">
-                                            <span class="material-symbols-rounded text-lg leading-none">rule_settings</span>
+                                            <span class="material-symbols-rounded text-lg leading-none" aria-hidden="true">rule_settings</span>
                                             Нужно разобрать
                                         </div>
                                         <div class="flex flex-col gap-2">
@@ -391,8 +461,10 @@
                                         <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
                                             <input type="text" pInputText [ngModel]="newBottleName()"
                                                 (ngModelChange)="newBottleName.set($event)" placeholder="Новая бутылка"
+                                                aria-label="Название новой бутылки"
                                                 class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! px-4! py-3! dark:border-surface-700! dark:bg-surface-900/70!" />
                                             <select [ngModel]="newBottleType()" (ngModelChange)="newBottleType.set($event)"
+                                                aria-label="Тип новой бутылки"
                                                 class="rounded-2xl border border-surface-200 bg-surface-0/80 px-4 py-3 font-semibold text-surface-800 dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
                                                 @for (type of bottleTypeOptions; track type.key) {
                                                 <option [value]="type.key">{{type.label}}</option>
@@ -402,20 +474,22 @@
                                         <input type="text" pInputText [ngModel]="newBottleAliases()"
                                             (ngModelChange)="newBottleAliases.set($event)"
                                             placeholder="Алиасы через запятую, например: Goslings Rum, Jamaican Rum"
+                                            aria-label="Алиасы новой бутылки"
                                             class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! px-4! py-3! dark:border-surface-700! dark:bg-surface-900/70!" />
                                         <button type="button" (click)="addCatalogBottle()"
-                                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 font-bold text-white">
-                                            <span class="material-symbols-rounded leading-none">add</span>
+                                            class="inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl bg-primary px-4 py-3 font-bold text-surface-950">
+                                            <span class="material-symbols-rounded leading-none" aria-hidden="true">add</span>
                                             Добавить в каталог
                                         </button>
                                     </div>
 
                                     <div class="relative">
                                         <span
-                                            class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400">search</span>
+                                            class="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-surface-400" aria-hidden="true">search</span>
                                         <input type="text" pInputText [ngModel]="catalogSearch()"
                                             (ngModelChange)="setCatalogSearch($event)"
                                             placeholder="Найти бутылку в каталоге"
+                                            aria-label="Поиск бутылки в каталоге"
                                             class="w-full! rounded-2xl! border-surface-200! bg-surface-0/80! py-3! pl-12! pr-4! dark:border-surface-700! dark:bg-surface-900/70!" />
                                     </div>
 
@@ -426,10 +500,12 @@
                                             <div class="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto]">
                                                 <input type="text" pInputText [ngModel]="item.displayName"
                                                     (change)="updateCatalogBottle(item.id, { displayName: $any($event.target).value })"
-                                                    class="w-full! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! font-semibold dark:border-surface-700! dark:bg-surface-900/70!" />
+                                                    [attr.aria-label]="'Название бутылки в каталоге: ' + item.displayName"
+                                                    class="w-full! min-h-11! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! font-semibold dark:border-surface-700! dark:bg-surface-900/70!" />
                                                 <select [ngModel]="item.type"
                                                     (change)="updateCatalogBottle(item.id, { type: $any($event.target).value })"
-                                                    class="rounded-xl border border-surface-200 bg-surface-0/80 px-3 py-2 font-semibold text-surface-800 dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
+                                                    [attr.aria-label]="'Тип бутылки в каталоге: ' + item.displayName"
+                                                    class="min-h-11 rounded-xl border border-surface-200 bg-surface-0/80 px-3 py-2 font-semibold text-surface-800 dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
                                                     @for (type of bottleTypeOptions; track type.key) {
                                                     <option [value]="type.key">{{type.label}}</option>
                                                     }
@@ -443,7 +519,8 @@
                                             <input type="text" pInputText [ngModel]="item.aliases.join(', ')"
                                                 (change)="updateCatalogAliases(item.id, $any($event.target).value)"
                                                 placeholder="Алиасы"
-                                                class="w-full! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! text-sm! dark:border-surface-700! dark:bg-surface-900/70!" />
+                                                [attr.aria-label]="'Алиасы бутылки: ' + item.displayName"
+                                                class="w-full! min-h-11! rounded-xl! border-surface-200! bg-surface-0/80! px-3! py-2! text-sm! dark:border-surface-700! dark:bg-surface-900/70!" />
                                             <div class="flex flex-wrap items-center justify-between gap-3">
                                                 <label
                                                     class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-surface-700 dark:text-surface-200">
@@ -453,7 +530,7 @@
                                                 </label>
                                                 <button (click)="deleteCatalogBottle(item.id)"
                                                     class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm font-bold text-red-700 dark:border-red-500/30 dark:bg-red-500/15 dark:text-red-200">
-                                                    <span class="material-symbols-rounded text-base leading-none">delete</span>
+                                                    <span class="material-symbols-rounded text-base leading-none" aria-hidden="true">delete</span>
                                                     Удалить
                                                 </button>
                                             </div>

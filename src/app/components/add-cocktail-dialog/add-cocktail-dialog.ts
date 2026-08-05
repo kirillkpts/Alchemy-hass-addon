@@ -7,6 +7,7 @@ import { CocktailModel } from '../../models/cocktail.model';
 import { CocktailService } from '../../services/cocktail.service';
 
 type AddMode = 'manual' | 'link-manual' | 'link-ai';
+type FlowStep = 1 | 2 | 3;
 
 const emptyDraft = (): CocktailModel => ({
   id: '',
@@ -32,6 +33,8 @@ export class AddCocktailDialog {
   visible = model(false);
   editCocktail = input<CocktailModel | undefined>(undefined);
   mode = signal<AddMode>('manual');
+  flowStep = signal<FlowStep>(1);
+  flowSteps: FlowStep[] = [1, 2, 3];
   draft = signal<CocktailModel>(emptyDraft());
   importUrl = signal('');
   importText = signal('');
@@ -39,10 +42,19 @@ export class AddCocktailDialog {
   busy = signal(false);
   error = signal<string | undefined>(undefined);
   ingredientSuggestions = computed(() => this.cocktailService.getIngredientSuggestions(this.draft().ingredients));
+  private opener?: HTMLElement;
 
   constructor() {
     effect(() => {
-      if (!this.visible()) return;
+      if (!this.visible()) {
+        this.restoreFocus();
+        return;
+      }
+
+      if (!this.opener && typeof document !== 'undefined' && document.activeElement instanceof HTMLElement) {
+        this.opener = document.activeElement;
+      }
+
       void this.cocktailService.loadBottleCatalog();
       const cocktail = this.editCocktail();
       if (cocktail) {
@@ -50,6 +62,21 @@ export class AddCocktailDialog {
       } else {
         this.reset();
       }
+    });
+  }
+
+  private restoreFocus(): void {
+    const opener = this.opener;
+    if (!opener) return;
+
+    this.opener = undefined;
+    queueMicrotask(() => {
+      if (opener.isConnected) {
+        opener.focus();
+        return;
+      }
+
+      document.querySelector<HTMLElement>('button[aria-label="Добавить коктейль"]')?.focus();
     });
   }
 
@@ -63,6 +90,7 @@ export class AddCocktailDialog {
 
   reset(): void {
     this.mode.set('manual');
+    this.flowStep.set(1);
     this.draft.set(emptyDraft());
     this.importUrl.set('');
     this.importText.set('');
@@ -77,10 +105,12 @@ export class AddCocktailDialog {
     this.draft.set(emptyDraft());
     this.imageDataUrl.set(undefined);
     this.error.set(undefined);
+    this.flowStep.set(1);
   }
 
   private loadDraft(cocktail: CocktailModel): void {
     this.mode.set('manual');
+    this.flowStep.set(2);
     this.draft.set({
       ...emptyDraft(),
       ...cocktail,
@@ -187,6 +217,7 @@ export class AddCocktailDialog {
         ingredients: result.cocktail.ingredients.length ? result.cocktail.ingredients : emptyDraft().ingredients,
         steps: result.cocktail.steps.length ? result.cocktail.steps : emptyDraft().steps,
       });
+      this.flowStep.set(2);
       
       // Set image from import if available
       if (result.imageDataUrl) {
@@ -196,6 +227,31 @@ export class AddCocktailDialog {
       this.error.set(error instanceof Error ? error.message : 'Не удалось разобрать рецепт.');
     } finally {
       this.busy.set(false);
+    }
+  }
+
+  stepTitle(step: FlowStep): string {
+    return step === 1 ? 'Источник' : step === 2 ? 'Проверка' : 'Сохранение';
+  }
+
+  nextStep(): void {
+    if (this.flowStep() === 1) {
+      if (this.mode() === 'manual') {
+        this.flowStep.set(2);
+      } else {
+        void this.parseImport();
+      }
+      return;
+    }
+
+    if (this.flowStep() === 2) this.flowStep.set(3);
+  }
+
+  previousStep(): void {
+    if (this.flowStep() === 3) {
+      this.flowStep.set(2);
+    } else if (this.flowStep() === 2) {
+      this.flowStep.set(1);
     }
   }
 

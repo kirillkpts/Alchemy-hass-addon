@@ -1,0 +1,20 @@
+{
+  "name": "Alchemy — домашний коктейльный бар",
+  "short_name": "Alchemy",
+  "description": "Личное меню коктейлей и инвентаризация домашнего бара.",
+  "lang": "ru",
+  "start_url": "./#/dashboard",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0d0d0c",
+  "background_color": "#0d0d0c",
+  "icons": [
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,50 +1,128 @@
-<div class="flex flex-col gap-6 sm:gap-8">
+<div class="flex flex-col gap-5 sm:gap-7">
     <!-- Header -->
     <div class="flex flex-col gap-2">
-        <h1 class="text-3xl sm:text-4xl font-bold text-surface-900 dark:text-surface-0">
+        <h1 class="text-2xl font-bold text-surface-900 dark:text-surface-0 sm:text-4xl">
             {{greeting()}}
         </h1>
-        <p class="text-lg text-surface-600 dark:text-surface-400">
+        <p class="text-base text-surface-600 dark:text-surface-400 sm:text-lg">
             Что будем смешивать сегодня?
         </p>
     </div>
 
     <!-- Drink of the Day -->
+    @if (drinkofTheDay(); as drink) {
     <div
         class="bg-surface-card rounded-xl border border-surface overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-0">
-            <div class="relative aspect-square md:aspect-auto md:h-full min-h-[300px]">
-                <div [style.backgroundImage]="'url(imgs/' + drinkofTheDay().img + ')'"
-                    class="bg-cover bg-center w-full h-full">
-                </div>
+            <div class="relative aspect-[4/5] sm:aspect-[3/4] md:aspect-auto md:h-full min-h-[280px] md:min-h-[300px] bg-surface-950">
+                <img [src]="cocktailService.imageUrl(drink.img)" [alt]="drink.title" loading="eager" fetchpriority="high" decoding="async"
+                    class="h-full w-full object-cover" width="640" height="800" />
                 <div class="absolute top-4 left-4">
-                    <span class="bg-primary-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                        Коктейль дня
+                    <span class="rounded-full bg-primary-500 px-3 py-1 text-sm font-semibold text-surface-950">
+                        {{heroStatus()}}
                     </span>
                 </div>
             </div>
-            <div class="flex flex-col gap-4 p-6 lg:p-8">
+            <div class="flex flex-col gap-3 p-4 sm:p-5 lg:p-7">
                 <div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-0 mb-2">
-                        {{drinkofTheDay().title}}
+                    <h2 class="mb-1 text-2xl font-bold text-surface-900 dark:text-surface-0 sm:text-3xl">
+                        {{drink.title}}
                     </h2>
-                    <p class="text-surface-600 dark:text-surface-400 leading-relaxed">
-                        {{drinkofTheDay().description}}
+                    <p class="line-clamp-3 text-base leading-relaxed text-surface-600 dark:text-surface-400">
+                        {{drink.description}}
                     </p>
                 </div>
-                <div class="flex flex-wrap items-center gap-3 mt-auto">
-                    <p-tag [value]="'Основа: ' + drinkofTheDay().base" />
-                    <span class="text-surface-400 dark:text-surface-500">•</span>
-                    <span class="text-sm text-surface-600 dark:text-surface-400">{{drinkofTheDay().glass}}</span>
+                <div class="flex flex-wrap items-center gap-2 text-sm text-surface-600 dark:text-surface-400">
+                    <span class="inline-flex min-h-11 items-center rounded-full border border-surface-200 px-3 dark:border-surface-700">
+                        Основа: {{drink.base}}
+                    </span>
+                    <span class="inline-flex min-h-11 items-center rounded-full border border-surface-200 px-3 dark:border-surface-700">
+                        {{drink.glass}}
+                    </span>
+                    @if (!canMakeDrink() && missingDrinkIngredients() > 0) {
+                    <span class="inline-flex min-h-11 items-center rounded-full border border-primary-300/50 px-3 text-primary-700 dark:border-primary-500/40 dark:text-primary-300">
+                        Нужно: {{missingDrinkIngredients()}}
+                    </span>
+                    }
                 </div>
-                <div class="pt-2">
-                    <p-button label="Открыть рецепт" [routerLink]="'/browse/' + drinkofTheDay().id" [rounded]="true"
-                        class="w-full sm:w-auto">
-                    </p-button>
+                <div class="pt-1">
+                    <a [routerLink]="'/browse/' + drink.id"
+                        class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-primary px-5 py-3 font-bold text-surface-950 shadow-sm transition-colors hover:bg-primary-600 sm:w-auto">
+                        Приготовить
+                    </a>
                 </div>
             </div>
         </div>
     </div>
+    } @else {
+    <div class="rounded-xl border border-surface bg-surface-card p-8 text-center">
+        <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0">Рецепты пока недоступны</h2>
+        <p class="mt-2 text-surface-600 dark:text-surface-400">Попробуйте обновить страницу позже.</p>
+    </div>
+    }
+
+    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <a routerLink="/browse"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border border-surface-200 bg-surface-0/60 px-2 text-center text-xs font-bold text-surface-800 transition-colors hover:border-primary-300 hover:text-primary sm:flex-row sm:gap-2 sm:px-3 sm:text-sm dark:border-surface-700 dark:bg-surface-900/60 dark:text-surface-100">
+            <span class="material-symbols-rounded text-xl" aria-hidden="true">search</span>
+            Найти рецепт
+        </a>
+        <button type="button" (click)="openInventory()"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border border-surface-200 bg-surface-0/60 px-2 text-center text-xs font-bold text-surface-800 transition-colors hover:border-primary-300 hover:text-primary sm:flex-row sm:gap-2 sm:px-3 sm:text-sm dark:border-surface-700 dark:bg-surface-900/60 dark:text-surface-100">
+            <span class="material-symbols-rounded text-xl" aria-hidden="true">inventory_2</span>
+            Добавить в бар
+        </button>
+        <button type="button" (click)="openAddDialog()"
+            class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl border border-primary-200 bg-primary-50 px-2 text-center text-xs font-bold text-primary transition-colors hover:bg-primary-100 sm:flex-row sm:gap-2 sm:px-3 sm:text-sm dark:border-primary-500/30 dark:bg-primary-500/15 dark:text-primary-200">
+            <span class="material-symbols-rounded text-xl" aria-hidden="true">add_circle</span>
+            Добавить рецепт
+        </button>
+    </div>
+
+    @if (shoppingSuggestion(); as suggestion) {
+    <section class="flex flex-col gap-3 rounded-3xl border border-orange-200 bg-orange-50/80 p-4 dark:border-orange-500/25 dark:bg-orange-500/10 sm:p-5">
+        <div class="flex items-start gap-3">
+            <span class="material-symbols-rounded mt-0.5 text-2xl text-orange-700 dark:text-orange-300" aria-hidden="true">shopping_cart</span>
+            <div class="min-w-0 flex-1">
+                <h2 class="text-lg font-bold text-orange-950 dark:text-orange-100">Докупить одну вещь</h2>
+                <p class="mt-1 text-sm text-orange-900/75 dark:text-orange-100/75">И коктейль сразу станет доступен.</p>
+            </div>
+        </div>
+        <div class="flex flex-col gap-3 rounded-2xl border border-orange-200/80 bg-surface-0/60 p-3 dark:border-orange-500/20 dark:bg-surface-900/40 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0">
+                <p class="truncate font-bold text-surface-900 dark:text-surface-0">{{suggestion.cocktail.title}}</p>
+                <p class="mt-1 text-sm font-semibold text-orange-800 dark:text-orange-200">
+                    Не хватает: {{suggestion.availability.missingIngredients[0]}}
+                </p>
+            </div>
+            <a [routerLink]="'/browse/' + suggestion.cocktail.id"
+                class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-orange-600 px-4 py-2 text-sm font-bold text-surface-950 transition-colors hover:bg-orange-700">
+                Открыть рецепт
+                <span class="material-symbols-rounded text-lg" aria-hidden="true">arrow_forward</span>
+            </a>
+        </div>
+    </section>
+    }
+
+    @if (savedList().length > 0) {
+    <section class="flex flex-col gap-4">
+        <div class="flex items-end justify-between gap-3">
+            <div>
+                <h2 class="text-xl font-bold text-surface-900 dark:text-surface-0">Ваши сохранённые</h2>
+                <p class="mt-1 text-sm text-surface-600 dark:text-surface-400">Вернуться к любимому за один тап.</p>
+            </div>
+            <a routerLink="/favourite" class="inline-flex min-h-11 items-center gap-1 rounded-xl px-2 text-sm font-bold text-primary hover:bg-primary-50 dark:hover:bg-primary-500/15">
+                Все
+                <span class="material-symbols-rounded text-base" aria-hidden="true">arrow_forward</span>
+            </a>
+        </div>
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            @for (item of savedList(); track item.id) {
+            <app-cocktail [cocktail]="item" [saved]="true" (onOpen)="goToDetails(item.id)" (onSave)="toggleSave(item.id)"></app-cocktail>
+            }
+        </div>
+    </section>
+    }
 
     <!-- Random Picks Section -->
     <div class="flex flex-col gap-6">
@@ -53,11 +131,11 @@
                 <h2 class="text-2xl sm:text-3xl font-bold text-surface-900 dark:text-surface-0">Случайная подборка</h2>
                 <p class="text-surface-600 dark:text-surface-400 mt-1">Попробуйте что-то новое</p>
             </div>
-            <p-button (click)="shuffle()" label="Перемешать" severity="secondary" size="small">
-                <ng-template #icon>
-                    <span class="material-symbols-rounded text-lg">redo</span>
-                </ng-template>
-            </p-button>
+            <button type="button" (click)="shuffle()"
+                class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-surface-200 px-3 py-2 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:text-surface-100">
+                <span class="material-symbols-rounded text-lg" aria-hidden="true">redo</span>
+                Перемешать
+            </button>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
@@ -69,3 +147,5 @@
         </div>
     </div>
 </div>
+
+<app-add-cocktail-dialog [(visible)]="addDialogVisible"></app-add-cocktail-dialog>

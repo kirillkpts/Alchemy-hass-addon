@@ -10,5 +10,6 @@ export interface CocktailModel {
     steps: string[],
     img: string,
     glass: string,
+    incompleteIngredients?: number,
     source?: string
 }

@@ -1,24 +1,48 @@
-<div class="relative min-h-screen">
+@if (missing()) {
+<div class="flex min-h-[60dvh] flex-col items-center justify-center gap-4 px-4 py-16 text-center">
+    <span class="material-symbols-rounded text-6xl text-surface-400" aria-hidden="true">search_off</span>
+    <h1 class="text-3xl font-bold text-surface-900 dark:text-surface-0">Рецепт не найден</h1>
+    <p class="max-w-md text-surface-600 dark:text-surface-400">
+        Возможно, ссылка устарела или коктейль был удалён.
+    </p>
+    <a routerLink="/browse"
+        class="inline-flex min-h-11 items-center justify-center rounded-full bg-primary px-5 py-3 font-bold text-surface-950">
+        Вернуться к рецептам
+    </a>
+</div>
+} @else {
+<div class="relative min-h-dvh">
+    <div class="relative z-10 flex items-center justify-between gap-3 pb-2">
+        <button type="button" (click)="goBack()"
+            class="inline-flex min-h-11 items-center gap-2 rounded-full border border-surface-200 bg-surface-0/70 px-4 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
+            <span class="material-symbols-rounded text-xl" aria-hidden="true">arrow_back</span>
+            Назад к рецептам
+        </button>
+        <button type="button" (click)="toggleSaved()" [attr.aria-label]="saved().has(cocktail().id) ? 'Убрать из избранного' : 'Сохранить в избранное'"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-surface-200 bg-surface-0/70 text-surface-600 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:bg-surface-900/70 dark:text-surface-100">
+            <span class="material-symbols-rounded text-xl" [class.filled]="saved().has(cocktail().id)" aria-hidden="true">favorite</span>
+        </button>
+    </div>
     <!-- Background Decor -->
     <div
-        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl opacity-50 animate-pulse pointer-events-none">
+        class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-primary-500/10 rounded-full blur-3xl opacity-50 pointer-events-none">
     </div>
     <div
         class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-surface-500/10 rounded-full blur-3xl opacity-50 pointer-events-none">
     </div>
 
     <!-- Content -->
-    <div class="relative z-10 flex flex-col gap-10 pb-20 animate-fade-in">
+    <div class="relative z-10 flex flex-col gap-5 pb-20 animate-fade-in">
         <!-- Header Section -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
             <!-- Content -->
-            <div class="flex flex-col gap-6 order-2 lg:order-1">
+            <div class="flex flex-col gap-4 order-1 lg:order-1">
                 <div>
                     <h1
-                        class="text-4xl sm:text-5xl lg:text-7xl font-bold text-surface-900 dark:text-surface-0 mb-6 leading-tight">
+                        class="mb-3 text-3xl font-bold leading-tight text-surface-900 dark:text-surface-0 sm:text-4xl lg:text-6xl">
                         {{cocktail().title}}
                     </h1>
-                    <p class="text-xl text-surface-600 dark:text-surface-300 leading-relaxed font-light">
+                    <p class="line-clamp-3 text-base font-light leading-relaxed text-surface-600 dark:text-surface-300 sm:text-lg">
                         {{cocktail().description}}
                     </p>
                 </div>
@@ -27,35 +51,50 @@
                 <div class="flex flex-wrap items-center gap-3">
                     <div
                         class="bg-surface-0/50 dark:bg-surface-800/50 backdrop-blur-sm border border-surface-200 dark:border-surface-700 px-4 py-2 rounded-full inline-flex items-center gap-2">
-                        <span class="material-symbols-rounded text-primary">liquor</span>
+                        <span class="material-symbols-rounded text-primary" aria-hidden="true">liquor</span>
                         <span class="font-semibold">Основа: {{cocktail().base}}</span>
                     </div>
                     <div
                         class="bg-surface-0/50 dark:bg-surface-800/50 backdrop-blur-sm border border-surface-200 dark:border-surface-700 px-4 py-2 rounded-full inline-flex items-center gap-2">
-                        <span class="material-symbols-rounded text-primary">wine_bar</span>
+                        <span class="material-symbols-rounded text-primary" aria-hidden="true">wine_bar</span>
                         <span class="font-semibold">{{cocktail().glass}}</span>
                     </div>
                 </div>
 
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap gap-4 mt-2">
-                    <p-button (click)="openCalculateDialog()" label="Рассчитать" [rounded]="true" size="large"
-                        icon="pi pi-calculator">
-                    </p-button>
+                <div role="status"
+                    class="inline-flex min-h-11 w-fit items-center gap-2 rounded-full border px-4 text-sm font-bold"
+                    [class.border-green-300]="readyToMake() && !hasSubstitutions()"
+                    [class.bg-green-50]="readyToMake() && !hasSubstitutions()"
+                    [class.text-green-700]="readyToMake() && !hasSubstitutions()"
+                    [class.dark:border-green-500/40]="readyToMake() && !hasSubstitutions()"
+                    [class.dark:bg-green-500/15]="readyToMake() && !hasSubstitutions()"
+                    [class.dark:text-green-200]="readyToMake() && !hasSubstitutions()"
+                    [class.border-amber-300]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.bg-amber-50]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.text-amber-800]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.dark:border-amber-500/40]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.dark:bg-amber-500/15]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.dark:text-amber-200]="hasSubstitutions() || hasIncompleteIngredients()"
+                    [class.border-primary-300]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()"
+                    [class.bg-primary-50]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()"
+                    [class.text-primary-700]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()"
+                    [class.dark:border-primary-500/40]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()"
+                    [class.dark:bg-primary-500/15]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()"
+                    [class.dark:text-primary-200]="!readyToMake() && !hasSubstitutions() && !hasIncompleteIngredients()">
+                    <span class="material-symbols-rounded text-lg" aria-hidden="true">{{hasIncompleteIngredients() ? 'rule' : hasSubstitutions() ? 'swap_horiz' : readyToMake() ? 'check_circle' : 'shopping_cart'}}</span>
+                    {{hasIncompleteIngredients() ? 'Состав требует проверки' : hasSubstitutions() ? 'Можно готовить с заменой' : readyToMake() ? 'Всё есть — можно готовить' : 'Проверьте ингредиенты ниже'}}
+                </div>
 
-                    <p-button (click)="toggleSaved()" [label]="saved().has(cocktail().id) ? 'В избранном' : 'Сохранить'"
-                        [severity]="saved().has(cocktail().id) ? 'primary' : 'secondary'"
-                        [outlined]="!saved().has(cocktail().id)" [rounded]="true" size="large">
-                        <ng-template #icon>
-                            <span class="material-symbols-rounded mr-2"
-                                [class.filled]="saved().has(cocktail().id)">favorite</span>
-                        </ng-template>
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap gap-3 mt-1">
+                    <p-button (click)="openCalculateDialog()" label="Приготовить" styleClass="alchemy-primary-button" [rounded]="true" size="large"
+                        icon="pi pi-calculator">
                     </p-button>
 
                     <p-button (click)="openEditDialog()" label="Редактировать" severity="secondary" [outlined]="true"
                         [rounded]="true" size="large">
                         <ng-template #icon>
-                            <span class="material-symbols-rounded mr-2">edit</span>
+                            <span class="material-symbols-rounded mr-2" aria-hidden="true">edit</span>
                         </ng-template>
                     </p-button>
 
@@ -63,11 +102,11 @@
             </div>
 
             <!-- Image -->
-            <div class="order-1 lg:order-2 perspective-1000">
+            <div class="order-2 lg:order-2 perspective-1000">
                 <div class="relative transform hover:rotate-y-12 transition-transform duration-700">
-                    <div [style.backgroundImage]="'url(' + cocktailService.imageUrl(cocktail().img) + ')'"
-                        class="bg-cover bg-center rounded-3xl aspect-[3/4] w-full shadow-2xl border-4 border-surface-0 dark:border-surface-800">
-                    </div>
+                    <img [src]="cocktailService.imageUrl(cocktail().img)" [alt]="cocktail().title"
+                        loading="eager" fetchpriority="high" decoding="async" width="480" height="640"
+                        class="block aspect-[4/5] w-full rounded-3xl border-4 border-surface-0 bg-surface-950 object-cover shadow-xl dark:border-surface-800 lg:aspect-[3/4]" />
                     <!-- Glow effect -->
                     <div class="absolute -inset-4 bg-primary-500/20 blur-3xl -z-10 rounded-full opacity-60"></div>
                 </div>
@@ -79,28 +118,35 @@
             <!-- Ingredients Card -->
             <div class="lg:col-span-4 h-full">
                 <div
-                    class="bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-xl rounded-3xl p-8 border border-surface-200 dark:border-surface-700 h-full shadow-sm hover:shadow-lg transition-shadow">
+                    class="bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-xl rounded-3xl p-5 sm:p-6 lg:p-8 border border-surface-200 dark:border-surface-700 h-full shadow-sm hover:shadow-lg transition-shadow">
                     <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-6 flex items-center gap-3">
                         <div
                             class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary">
-                            <span class="material-symbols-rounded">local_bar</span>
+                            <span class="material-symbols-rounded" aria-hidden="true">local_bar</span>
                         </div>
-                        Ингредиенты
+                        <span>Ингредиенты</span>
                     </h2>
                     <ul class="space-y-3">
-                        @for (item of cocktail().ingredients; track $index) {
+                    @if (cocktail().incompleteIngredients; as incomplete) {
+                    <li role="alert"
+                        class="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm font-semibold leading-relaxed text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/15 dark:text-amber-100">
+                        В исходном рецепте не указано ингредиентов: {{incomplete}}. Не отмечайте коктейль готовым,
+                        пока состав не проверен по источнику.
+                    </li>
+                    }
+                    @for (item of cocktail().ingredients; track $index) {
                         <li
                             class="flex min-w-0 items-start gap-3 rounded-2xl border border-surface-200 bg-surface-0/50 p-3 transition-colors hover:bg-surface-100 dark:border-surface-700 dark:bg-surface-800/40 dark:hover:bg-surface-800">
                             @let status = ingredientStatuses().get(item.name)!;
                             @if (status.status === 'exact') {
                             <span
-                                class="material-symbols-rounded text-green-500 mt-1 text-xl filled shrink-0">check_circle</span>
+                                class="material-symbols-rounded text-green-500 mt-1 text-xl filled shrink-0" aria-hidden="true">check_circle</span>
                             } @else if (status.status === 'substitute') {
                             <span
-                                class="material-symbols-rounded text-amber-500 mt-1 text-xl shrink-0">swap_horiz</span>
+                                class="material-symbols-rounded text-amber-500 mt-1 text-xl shrink-0" aria-hidden="true">swap_horiz</span>
                             } @else {
                             <span
-                                class="material-symbols-rounded text-surface-300 dark:text-surface-600 mt-1 text-xl shrink-0">radio_button_unchecked</span>
+                                class="material-symbols-rounded text-surface-300 dark:text-surface-600 mt-1 text-xl shrink-0" aria-hidden="true">radio_button_unchecked</span>
                             }
                             <span class="flex min-w-0 flex-1 flex-col">
                                 <span
@@ -112,7 +158,8 @@
                                 }
                             </span>
                             <button type="button" (click)="toggleIngredient(item.name)" [disabled]="inventorySaving()"
-                                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-surface-600 transition-colors disabled:cursor-wait disabled:opacity-60 dark:text-surface-200"
+                                [attr.aria-label]="status.status === 'exact' ? 'Убрать из бара: ' + item.name : 'Добавить в бар: ' + item.name"
+                                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border text-surface-600 transition-colors disabled:cursor-wait disabled:opacity-60 dark:text-surface-200"
                                 [class.border-green-200]="status.status === 'exact'"
                                 [class.bg-green-50]="status.status === 'exact'"
                                 [class.text-green-700]="status.status === 'exact'"
@@ -124,7 +171,7 @@
                                 [class.text-primary]="status.status !== 'exact'"
                                 [class.dark:border-primary-500/30]="status.status !== 'exact'"
                                 [class.dark:bg-primary-500/15]="status.status !== 'exact'">
-                                <span class="material-symbols-rounded text-xl">
+                            <span class="material-symbols-rounded text-xl" aria-hidden="true">
                                     @if (status.status === 'exact') {
                                     remove
                                     } @else {
@@ -147,31 +194,70 @@
             <!-- Instructions Card -->
             <div class="lg:col-span-8 h-full">
                 <div
-                    class="bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-xl rounded-3xl p-8 border border-surface-200 dark:border-surface-700 h-full shadow-sm hover:shadow-lg transition-shadow">
-                    <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0 mb-6 flex items-center gap-3">
+                    class="bg-surface-0/60 dark:bg-surface-900/60 backdrop-blur-xl rounded-3xl p-5 sm:p-6 lg:p-8 border border-surface-200 dark:border-surface-700 h-full shadow-sm hover:shadow-lg transition-shadow">
+                    <div class="mb-6 flex items-center justify-between gap-3">
+                    <h2 class="text-2xl font-bold text-surface-900 dark:text-surface-0 flex items-center gap-3">
                         <div
                             class="w-10 h-10 rounded-xl bg-primary-100 dark:bg-primary-900/30 flex items-center justify-center text-primary">
-                            <span class="material-symbols-rounded">menu_book</span>
+                            <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
                         </div>
                         Инструкция
                     </h2>
+                    @if (stepsProgress().total > 0) {
+                    <span class="shrink-0 text-sm font-bold text-surface-500 dark:text-surface-400">
+                        {{stepsProgress().done}}/{{stepsProgress().total}}
+                    </span>
+                    }
+                    </div>
                     <div class="space-y-6">
                         @for (item of cocktail().steps; track $index) {
                         <div class="flex gap-4 group">
-                            <div
-                                class="flex-shrink-0 w-10 h-10 rounded-full bg-surface-100 dark:bg-surface-800 group-hover:bg-primary-500 group-hover:text-white transition-colors text-surface-600 dark:text-surface-400 flex items-center justify-center font-bold text-base shadow-inner">
+                            <button type="button" (click)="toggleStep($index)" [attr.aria-pressed]="isStepComplete($index)"
+                                [attr.aria-label]="(isStepComplete($index) ? 'Отметить шаг невыполненным: ' : 'Отметить шаг выполненным: ') + ($index + 1)"
+                                class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border font-bold text-base shadow-inner transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                                [class.border-primary]="isStepComplete($index)"
+                                [class.bg-primary]="isStepComplete($index)"
+                                [class.text-surface-950]="isStepComplete($index)"
+                                [class.border-surface-200]="!isStepComplete($index)"
+                                [class.bg-surface-100]="!isStepComplete($index)"
+                                [class.text-surface-600]="!isStepComplete($index)"
+                                [class.dark:border-surface-700]="!isStepComplete($index)"
+                                [class.dark:bg-surface-800]="!isStepComplete($index)"
+                                [class.dark:text-surface-400]="!isStepComplete($index)">
+                                @if (isStepComplete($index)) {
+                                <span class="material-symbols-rounded text-xl" aria-hidden="true">check</span>
+                                } @else {
                                 {{$index + 1}}
-                            </div>
+                                }
+                            </button>
                             <div class="flex-1 pt-1.5">
-                                <p class="text-lg text-surface-700 dark:text-surface-200 leading-relaxed">{{item}}</p>
+                                <p class="text-lg leading-relaxed text-surface-700 dark:text-surface-200"
+                                    [class.line-through]="isStepComplete($index)"
+                                    [class.text-surface-400]="isStepComplete($index)"
+                                    [class.dark:text-surface-500]="isStepComplete($index)">{{item}}</p>
                             </div>
                         </div>
+                        }
+                        <div class="flex flex-wrap gap-2 border-t border-surface-200 pt-5 dark:border-surface-700">
+                            <button type="button" (click)="copyIngredients()"
+                                class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-surface-200 px-3 py-2 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:text-surface-100">
+                                <span class="material-symbols-rounded text-lg" aria-hidden="true">content_copy</span>
+                                Скопировать ингредиенты
+                            </button>
+                            <button type="button" (click)="shareRecipe()"
+                                class="inline-flex min-h-11 items-center gap-2 rounded-xl border border-surface-200 px-3 py-2 text-sm font-bold text-surface-700 transition-colors hover:border-primary-300 hover:text-primary dark:border-surface-700 dark:text-surface-100">
+                                <span class="material-symbols-rounded text-lg" aria-hidden="true">ios_share</span>
+                                Поделиться
+                            </button>
+                        </div>
+                        @if (shareNotice(); as notice) {
+                        <p class="text-sm font-bold text-primary" role="status" aria-live="polite">{{notice}}</p>
                         }
                         @if(cocktail().garnish) {
                         <div class="flex gap-4 pt-6 mt-2 border-t border-surface-200 dark:border-surface-700">
                             <div
                                 class="flex-shrink-0 w-10 h-10 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 flex items-center justify-center shadow-sm">
-                                <span class="material-symbols-rounded text-xl">eco</span>
+                                <span class="material-symbols-rounded text-xl" aria-hidden="true">eco</span>
                             </div>
                             <div class="flex-1 pt-1">
                                 <p class="font-bold text-surface-900 dark:text-surface-0 mb-1 text-lg">Украшение</p>
@@ -183,7 +269,7 @@
                         <div class="flex gap-4 pt-6 mt-2 border-t border-surface-200 dark:border-surface-700">
                             <div
                                 class="flex-shrink-0 w-10 h-10 rounded-full bg-primary-100 dark:bg-primary-900/30 text-primary flex items-center justify-center shadow-sm">
-                                <span class="material-symbols-rounded text-xl">link</span>
+                                <span class="material-symbols-rounded text-xl" aria-hidden="true">link</span>
                             </div>
                             <div class="flex-1 pt-1 min-w-0">
                                 <p class="font-bold text-surface-900 dark:text-surface-0 mb-1 text-lg">Источник</p>
@@ -200,14 +286,15 @@
 </div>
 
 <!-- Calculate Dialog -->
-<p-dialog header="Расчет ингредиентов" [modal]="true" [(visible)]="calculate().visible"
+<p-dialog header="Расчет ингредиентов" closeAriaLabel="Закрыть" [modal]="true" [(visible)]="calculate().visible"
     [style]="{ width: '90vw', maxWidth: '28rem' }" [closable]="true">
     <div class="flex flex-col gap-6">
         <!-- Serving Counter -->
         <div class="flex items-center justify-between bg-surface-ground rounded-lg p-4">
-            <p-button (click)="decrementCount()" size="small" severity="secondary" [text]="true" [rounded]="true">
+            <p-button (click)="decrementCount()" size="small" severity="secondary" [text]="true" [rounded]="true"
+                ariaLabel="Уменьшить количество порций" styleClass="!min-h-11 !min-w-11">
                 <ng-template #icon>
-                    <span class="material-symbols-rounded">remove</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">remove</span>
                 </ng-template>
             </p-button>
             <div class="text-center">
@@ -215,9 +302,10 @@
                 <div class="text-sm text-surface-600 dark:text-surface-400">порций: {{calculate().count}}
                 </div>
             </div>
-            <p-button (click)="incrementCount()" size="small" severity="secondary" [text]="true" [rounded]="true">
+            <p-button (click)="incrementCount()" size="small" severity="secondary" [text]="true" [rounded]="true"
+                ariaLabel="Увеличить количество порций" styleClass="!min-h-11 !min-w-11">
                 <ng-template #icon>
-                    <span class="material-symbols-rounded">add</span>
+                    <span class="material-symbols-rounded" aria-hidden="true">add</span>
                 </ng-template>
             </p-button>
         </div>
@@ -238,3 +326,4 @@
 </p-dialog>
 
 <app-add-cocktail-dialog [(visible)]="editDialogVisible" [editCocktail]="cocktail()"></app-add-cocktail-dialog>
+}

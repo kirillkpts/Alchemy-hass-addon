@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { InputTextModule } from 'primeng/inputtext';
 import { TabsModule } from 'primeng/tabs';
@@ -6,16 +6,28 @@ import { ButtonModule } from 'primeng/button';
 import { DrawerModule } from 'primeng/drawer';
 import { BottleCatalogItem, CocktailService } from '../../services/cocktail.service';
 import { Cocktail } from '../../common/cocktail/cocktail';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { RouteStateService } from '../../services/route-state.service';
+
+interface ShoppingItem {
+    name: string;
+    recipes: string[];
+    checked: boolean;
+}
+
+interface InventoryUndo {
+    ingredients: string[];
+    label: string;
+}
 
 @Component({
     selector: 'app-my-bar',
     standalone: true,
-    imports: [FormsModule, InputTextModule, Cocktail, TabsModule, ButtonModule, DrawerModule, RouterLink],
+    imports: [FormsModule, InputTextModule, Cocktail, TabsModule, ButtonModule, DrawerModule],
     templateUrl: './my-bar.html',
 })
-export class MyBar implements OnInit {
+export class MyBar implements OnInit, OnDestroy {
+    private readonly shoppingStorageKey = 'alchemy-shopping-checked';
     private cocktailService = inject(CocktailService);
     private router = inject(Router);
     private routeState = inject(RouteStateService);
@@ -31,7 +43,9 @@ export class MyBar implements OnInit {
     bottleCatalogSaving = this.cocktailService.bottleCatalogSaving;
     bottleTypeOptions = this.cocktailService.bottleTypeOptions;
     saved = this.cocktailService.savedCocktails;
-    activeTab = signal(this.savedState.activeTab);
+    activeTab = signal(['match', 'inventory', 'shopping'].includes(this.savedState.activeTab)
+        ? this.savedState.activeTab
+        : 'match');
     openBuyDetails = signal<string | undefined>(undefined);
     inventorySearch = signal(this.savedState.inventorySearch);
     inventoryCategory = signal(this.savedState.inventoryCategory);
@@ -41,17 +55,36 @@ export class MyBar implements OnInit {
     newBottleType = signal('rum');
     newBottleAliases = signal('');
     catalogReviewItems = computed(() => this.cocktailService.getCatalogReviewItems());
-
-    savedCocktailsList = computed(() => {
-        const savedIds = this.saved();
-        if (savedIds.size === 0) return [];
-        return this.cocktailService.cocktails().filter(c => savedIds.has(c.id));
-    });
+    shoppingChecked = signal<Set<string>>(this.loadShoppingChecked());
+    shoppingNotice = signal<string | undefined>(undefined);
+    inventoryUndo = signal<InventoryUndo | undefined>(undefined);
+    private inventoryUndoTimer?: ReturnType<typeof setTimeout>;
 
     // Cache matchByInventory result to avoid calling it twice
     cachedMatchedCocktails = computed(() => this.matchByInventory());
     readyCocktails = computed(() => this.cachedMatchedCocktails().filter(item => item.shoppingIngredients.length === 0));
     nearCocktails = computed(() => this.cachedMatchedCocktails().filter(item => item.shoppingIngredients.length > 0));
+    shoppingItems = computed<ShoppingItem[]>(() => {
+        const recipesByIngredient = new Map<string, Set<string>>();
+
+        for (const cocktail of this.nearCocktails()) {
+            for (const ingredient of cocktail.shoppingIngredients) {
+                const name = this.cocktailService.getDisplayIngredientName(ingredient);
+                const recipes = recipesByIngredient.get(name) || new Set<string>();
+                recipes.add(cocktail.title);
+                recipesByIngredient.set(name, recipes);
+            }
+        }
+
+        return [...recipesByIngredient.entries()]
+            .map(([name, recipes]) => ({
+                name,
+                recipes: [...recipes].sort((a, b) => a.localeCompare(b, 'ru')),
+                checked: this.shoppingChecked().has(name),
+            }))
+            .sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+    });
+    uncheckedShoppingItems = computed(() => this.shoppingItems().filter(item => !item.checked));
     filteredIngredients = computed(() => {
         const search = this.inventorySearch().trim().toLowerCase();
         const category = this.inventoryCategory();
@@ -82,6 +115,10 @@ export class MyBar implements OnInit {
     async ngOnInit(): Promise<void> {
         await this.cocktailService.loadBottleCatalog();
         await this.cocktailService.loadBarInventory();
+    }
+
+    ngOnDestroy(): void {
+        if (this.inventoryUndoTimer) clearTimeout(this.inventoryUndoTimer);
     }
 
     private matchByInventory() {
@@ -117,7 +154,7 @@ export class MyBar implements OnInit {
                 substitutions
             };
         })
-            .filter(item => item.missingCount === 0)
+            .filter(item => !item.incompleteIngredients && item.missingCount === 0)
             .sort((a, b) => a.shoppingIngredients.length - b.shoppingIngredients.length);
     }
 
@@ -138,13 +175,24 @@ export class MyBar implements OnInit {
     }
 
     clearInventory() {
+        this.offerInventoryUndo(this.selectedIngredients(), 'Бар очищен');
         void this.cocktailService.setBarInventory([]);
     }
 
     removeIngredient(ingredient: string) {
+        this.offerInventoryUndo(this.selectedIngredients(), `${ingredient} убран из бара`);
         void this.cocktailService.setBarInventory(
             this.selectedIngredients().filter(item => item !== ingredient)
         );
+    }
+
+    undoInventoryChange(): void {
+        const undo = this.inventoryUndo();
+        if (!undo) return;
+
+        this.inventoryUndo.set(undefined);
+        if (this.inventoryUndoTimer) clearTimeout(this.inventoryUndoTimer);
+        void this.cocktailService.setBarInventory(undo.ingredients);
     }
 
     isIngredientSelected(ingredient: string): boolean {
@@ -187,6 +235,65 @@ export class MyBar implements OnInit {
 
     toggleBuyDetails(id: string) {
         this.openBuyDetails.update(current => current === id ? undefined : id);
+    }
+
+    toggleShoppingItem(name: string): void {
+        const next = new Set(this.shoppingChecked());
+        if (next.has(name)) next.delete(name);
+        else next.add(name);
+        this.shoppingChecked.set(next);
+        this.persistShoppingChecked(next);
+    }
+
+    async addShoppingItemToBar(name: string): Promise<void> {
+        await this.cocktailService.addIngredientToInventory(name);
+        const next = new Set(this.shoppingChecked());
+        next.add(name);
+        this.shoppingChecked.set(next);
+        this.persistShoppingChecked(next);
+    }
+
+    async copyShoppingList(): Promise<void> {
+        const lines = this.uncheckedShoppingItems().map(item => `- ${item.name}`);
+        if (lines.length === 0) {
+            this.shoppingNotice.set('Список покупок уже отмечен');
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(`Купить для домашнего бара:\n${lines.join('\n')}`);
+            this.shoppingNotice.set('Список скопирован');
+        } catch {
+            this.shoppingNotice.set('Не удалось скопировать список');
+        }
+    }
+
+    async shareShoppingList(): Promise<void> {
+        const text = this.uncheckedShoppingItems().map(item => `- ${item.name}`).join('\n');
+        if (!text) {
+            this.shoppingNotice.set('Список покупок уже отмечен');
+            return;
+        }
+
+        if (navigator.share) {
+            try {
+                await navigator.share({ title: 'Покупки для домашнего бара', text });
+                this.shoppingNotice.set('Список готов к отправке');
+                return;
+            } catch (error) {
+                if (error instanceof DOMException && error.name === 'AbortError') return;
+            }
+        }
+
+        await this.copyShoppingList();
+    }
+
+    recipeCountLabel(count: number): string {
+        const mod10 = count % 10;
+        const mod100 = count % 100;
+        if (mod10 === 1 && mod100 !== 11) return 'рецепта';
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return 'рецепта';
+        return 'рецептов';
     }
 
     addCatalogBottle() {
@@ -248,6 +355,28 @@ export class MyBar implements OnInit {
             .split(',')
             .map(item => item.trim())
             .filter(Boolean))];
+    }
+
+    private loadShoppingChecked(): Set<string> {
+        if (typeof localStorage === 'undefined') return new Set();
+
+        try {
+            const saved = JSON.parse(localStorage.getItem(this.shoppingStorageKey) || '[]');
+            return new Set(Array.isArray(saved) ? saved.filter((item): item is string => typeof item === 'string') : []);
+        } catch {
+            return new Set();
+        }
+    }
+
+    private persistShoppingChecked(items: Set<string>): void {
+        if (typeof localStorage === 'undefined') return;
+        localStorage.setItem(this.shoppingStorageKey, JSON.stringify([...items]));
+    }
+
+    private offerInventoryUndo(ingredients: string[], label: string): void {
+        if (this.inventoryUndoTimer) clearTimeout(this.inventoryUndoTimer);
+        this.inventoryUndo.set({ ingredients: [...ingredients], label });
+        this.inventoryUndoTimer = setTimeout(() => this.inventoryUndo.set(undefined), 6000);
     }
 
     private getBottleType(ingredient: string): string {

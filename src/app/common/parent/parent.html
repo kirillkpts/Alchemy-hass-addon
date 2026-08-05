@@ -1,10 +1,13 @@
-<div class="flex h-screen overflow-hidden bg-surface-ground max-w-full">
+<a class="skip-link" href="#main-content" (click)="skipToContent($event)">Перейти к содержимому</a>
+
+<div class="flex h-dvh min-h-dvh overflow-hidden bg-surface-ground max-w-full">
     <!-- Desktop Sidebar -->
     @if (!isMobile()) {
     <aside class="w-64 bg-surface-section border-r border-surface flex flex-col shrink-0">
         <!-- Sidebar Header -->
         <div class="flex items-center gap-3 px-6 py-6 border-b border-surface">
-            <div class="flex min-w-0 flex-1 items-center gap-4 cursor-pointer" routerLink="/">
+            <a class="flex min-w-0 flex-1 items-center gap-4 cursor-pointer" routerLink="/"
+                aria-label="Alchemy — главная">
                 <div
                     class="bg-[url('/logo.png')] bg-cover bg-center rounded-xl aspect-square h-14 w-14 shadow-lg ring-2 ring-primary-500/20">
                 </div>
@@ -14,19 +17,19 @@
                         Alchemy</div>
                     <div class="text-xs text-surface-500 font-medium tracking-wide">Магия смешивания</div>
                 </div>
-            </div>
+            </a>
             <button type="button" (click)="openAddDialog()" aria-label="Добавить коктейль"
-                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 text-primary shadow-sm transition-colors hover:bg-primary hover:text-white dark:border-primary-500/30 dark:bg-primary-500/15">
-                <span class="material-symbols-rounded text-2xl">add</span>
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 text-primary shadow-sm transition-colors hover:bg-primary hover:text-surface-950 dark:border-primary-500/30 dark:bg-primary-500/15">
+                <span class="material-symbols-rounded text-2xl" aria-hidden="true">add</span>
             </button>
         </div>
 
         <!-- Navigation Links -->
-        <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto">
+        <nav class="flex-1 px-4 py-4 space-y-1 overflow-y-auto" aria-label="Основная навигация">
             @for (item of routes; track item.route) {
             <a [routerLink]="item.route" routerLinkActive="bg-primary-500/10 text-primary font-medium"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg text-surface-600 dark:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors duration-150 cursor-pointer">
-                <span class="material-symbols-rounded text-xl">{{item.icon}}</span>
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">{{item.icon}}</span>
                 <span class="text-sm">{{item.label}}</span>
             </a>
             }
@@ -36,10 +39,15 @@
         <div class="px-4 py-4 border-t border-surface">
             <button (click)="themeService.toggleTheme()"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg text-surface-600 dark:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors duration-150 cursor-pointer w-full">
-                <span class="material-symbols-rounded text-xl">
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">
                     {{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}
                 </span>
                 <span class="text-sm">{{ themeService.isDarkMode() ? 'Светлая тема' : 'Темная тема' }}</span>
+            </button>
+            <button type="button" (click)="openInstallHelp()"
+                class="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-surface-600 transition-colors hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800">
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">mobile</span>
+                <span class="text-sm">Как установить на iPhone</span>
             </button>
         </div>
     </aside>
@@ -47,9 +55,10 @@
 
     <!-- Mobile Drawer -->
     @if (isMobile()) {
-    <p-drawer [(visible)]="drawerVisible" styleClass="w-80">
+    <p-drawer [(visible)]="drawerVisible" ariaCloseLabel="Закрыть меню" styleClass="w-80">
         <ng-template pTemplate="header">
-            <div class="flex items-center gap-4 px-2 py-2 cursor-pointer" routerLink="/">
+            <a class="flex items-center gap-4 px-2 py-2 cursor-pointer" routerLink="/"
+                aria-label="Alchemy — главная">
                 <div
                     class="bg-[url('/logo.png')] bg-cover bg-center rounded-xl aspect-square h-14 w-14 shadow-lg ring-2 ring-primary-500/20">
                 </div>
@@ -59,14 +68,14 @@
                         Alchemy</div>
                     <div class="text-xs text-surface-500 font-medium tracking-wide">Магия смешивания</div>
                 </div>
-            </div>
+            </a>
         </ng-template>
-        <nav class="flex flex-col px-4 py-2 space-y-1 flex-1">
+        <nav id="mobile-navigation" class="flex flex-col px-4 py-2 space-y-1 flex-1" aria-label="Основная навигация">
             @for (item of routes; track item.route) {
             <a [routerLink]="item.route" routerLinkActive="bg-primary-500/10 text-primary font-medium"
                 (click)="closeDrawerOnMobile()"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg text-surface-600 dark:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors duration-150 cursor-pointer">
-                <span class="material-symbols-rounded text-xl">{{item.icon}}</span>
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">{{item.icon}}</span>
                 <span class="text-sm">{{item.label}}</span>
             </a>
             }
@@ -76,10 +85,15 @@
         <div class="px-4 py-4 border-t border-surface">
             <button (click)="themeService.toggleTheme()"
                 class="flex items-center gap-3 px-4 py-3 rounded-lg text-surface-600 dark:text-surface-200 hover:bg-surface-100 dark:hover:bg-surface-800 transition-colors duration-150 cursor-pointer w-full">
-                <span class="material-symbols-rounded text-xl">
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">
                     {{ themeService.isDarkMode() ? 'light_mode' : 'dark_mode' }}
                 </span>
                 <span class="text-sm">{{ themeService.isDarkMode() ? 'Светлая тема' : 'Темная тема' }}</span>
+            </button>
+            <button type="button" (click)="openInstallHelp()"
+                class="mt-1 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-surface-600 transition-colors hover:bg-surface-100 dark:text-surface-200 dark:hover:bg-surface-800">
+                <span class="material-symbols-rounded text-xl" aria-hidden="true">mobile</span>
+                <span class="text-sm">Как установить на iPhone</span>
             </button>
         </div>
     </p-drawer>
@@ -90,30 +104,69 @@
         <!-- Mobile Header -->
         @if (isMobile()) {
         <header class="bg-surface-section border-b border-surface px-4 py-3 flex items-center gap-3 shrink-0">
-            <span (click)="toggleDrawer()"
-                class="material-symbols-rounded text-surface-600 dark:text-surface-200 text-2xl cursor-pointer">menu</span>
-            <div class="flex items-center gap-3 flex-1 cursor-pointer" routerLink="/">
+            <button type="button" (click)="toggleDrawer()" [attr.aria-expanded]="drawerVisible()"
+                aria-controls="mobile-navigation" aria-label="Открыть меню"
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-surface-600 transition-colors hover:bg-surface-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary dark:text-surface-200 dark:hover:bg-surface-800">
+                <span class="material-symbols-rounded text-2xl" aria-hidden="true">menu</span>
+            </button>
+            <a class="flex min-h-11 flex-1 items-center gap-3 cursor-pointer" routerLink="/"
+                aria-label="Alchemy — главная">
                 <div
                     class="bg-[url('/logo.png')] bg-cover bg-center rounded-lg aspect-square h-10 w-10 shadow-md ring-2 ring-primary-500/20">
                 </div>
                 <div
                     class="font-bold text-xl bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
                     Alchemy</div>
-            </div>
+            </a>
             <button type="button" (click)="openAddDialog()" aria-label="Добавить коктейль"
-                class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 text-primary shadow-sm dark:border-primary-500/30 dark:bg-primary-500/15">
-                <span class="material-symbols-rounded text-2xl">add</span>
+                class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-primary-200 bg-primary-50 text-primary shadow-sm dark:border-primary-500/30 dark:bg-primary-500/15">
+                <span class="material-symbols-rounded text-2xl" aria-hidden="true">add</span>
             </button>
         </header>
         }
 
         <!-- Content -->
-        <main #contentScroller class="flex-1 overflow-y-auto overflow-x-hidden">
-            <div class="max-w-4xl mx-auto p-4 md:p-6 lg:p-8 pb-28 min-w-0">
+        <main id="main-content" #contentScroller tabindex="-1" class="flex-1 overflow-y-auto overflow-x-hidden">
+            <div class="max-w-4xl mx-auto min-w-0 p-4 pb-8 md:p-6 md:pb-8 lg:p-8 lg:pb-8">
                 <router-outlet></router-outlet>
             </div>
         </main>
+        <nav aria-label="Основная навигация" class="mobile-bottom-nav shrink-0 px-2 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] pt-2">
+            <div class="mx-auto flex w-full max-w-sm items-center gap-1 rounded-full border border-surface-200/80 bg-surface-0/90 px-1 py-1 shadow-2xl shadow-black/15 backdrop-blur-xl dark:border-surface-700/80 dark:bg-surface-900/90">
+                <a routerLink="/dashboard" routerLinkActive="bg-primary-500 text-surface-950 shadow-lg shadow-primary-500/25"
+                    ariaCurrentWhenActive="page" aria-label="Сегодня"
+                    class="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2 py-3 text-sm font-bold text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-800">
+                    <span class="material-symbols-rounded text-xl" aria-hidden="true">today</span>
+                    <span>Сегодня</span>
+                </a>
+                <a routerLink="/browse" routerLinkActive="bg-primary-500 text-surface-950 shadow-lg shadow-primary-500/25"
+                    ariaCurrentWhenActive="page" aria-label="Рецепты"
+                    class="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2 py-3 text-sm font-bold text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-800">
+                    <span class="material-symbols-rounded text-xl" aria-hidden="true">explore</span>
+                    <span>Рецепты</span>
+                </a>
+                <a routerLink="/my-bar" routerLinkActive="bg-primary-500 text-surface-950 shadow-lg shadow-primary-500/25"
+                    ariaCurrentWhenActive="page" aria-label="Мой бар"
+                    class="flex min-h-11 min-w-0 flex-1 items-center justify-center gap-1 rounded-full px-2 py-3 text-sm font-bold text-surface-700 transition-colors hover:bg-surface-100 dark:text-surface-100 dark:hover:bg-surface-800">
+                    <span class="material-symbols-rounded text-xl" aria-hidden="true">inventory_2</span>
+                    <span>Мой бар</span>
+                </a>
+            </div>
+        </nav>
     </div>
 </div>
 
-<app-add-cocktail-dialog [(visible)]="addDialogVisible"></app-add-cocktail-dialog>
+<p-dialog [visible]="installHelpVisible()" (visibleChange)="closeInstallHelp($event)"
+    [modal]="true" [dismissableMask]="true" [closeOnEscape]="true" closeAriaLabel="Закрыть"
+    header="Установка на iPhone" [style]="{ width: 'min(92vw, 28rem)' }" styleClass="install-help-dialog">
+    <div class="flex flex-col gap-4 text-base leading-relaxed text-surface-700 dark:text-surface-200">
+        <p class="-mt-2 text-sm text-surface-500 dark:text-surface-400">Нативный режим Alchemy за минуту.</p>
+        <p>Откройте Alchemy в Safari, нажмите «Поделиться», затем выберите «На экран Домой».</p>
+        <ol class="list-decimal space-y-2 pl-5">
+            <li>Подтвердите название Alchemy.</li>
+            <li>Откройте приложение с нового значка.</li>
+            <li>При доступной версии нажмите «Обновить сейчас» в верхнем уведомлении.</li>
+        </ol>
+        <p class="text-sm text-surface-500 dark:text-surface-400">Данные бара синхронизируются через ваш Home Assistant.</p>
+    </div>
+</p-dialog>

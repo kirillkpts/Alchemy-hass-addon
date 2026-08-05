@@ -1,32 +1,57 @@
-<div class="group flex flex-col w-full h-full bg-surface-card dark:bg-surface-900 rounded-xl overflow-hidden cursor-pointer relative border border-surface dark:border-surface-700 hover:border-surface-400 dark:hover:border-surface-600 hover:shadow-lg transition-all duration-300"
-    (click)="onOpen.emit()">
+<article
+    class="relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-surface bg-surface-card transition-all duration-300 hover:border-surface-400 hover:shadow-lg dark:border-surface-700 dark:bg-surface-900 dark:hover:border-surface-600">
     <!-- Favorite Button -->
     <p-button (click)="$event.stopPropagation(); onSave.emit()" class="absolute top-3 right-3 z-10" [rounded]="true"
-        [severity]="saved() ? 'primary' : 'secondary'" [text]="!saved()" [size]="'small'" aria-label="Переключить избранное">
+        [severity]="saved() ? 'primary' : 'secondary'" [text]="!saved()" [size]="'small'"
+        [ariaLabel]="saved() ? 'Убрать из избранного' : 'Добавить в избранное'"
+        styleClass="!min-h-11 !min-w-11">
         <ng-template #icon>
-            <span class="material-symbols-rounded text-2xl" [class.filled]="saved()">favorite</span>
+            <span class="material-symbols-rounded text-2xl" [class.filled]="saved()" aria-hidden="true">favorite</span>
         </ng-template>
     </p-button>
 
-    <!-- Image -->
-    <div class="relative aspect-[3/4] overflow-hidden bg-surface-100 dark:bg-surface-800">
-        <div [style.backgroundImage]="'url(' + cocktailService.imageUrl(cocktail()?.img) + ')'"
-            class="bg-cover bg-center w-full h-full group-hover:scale-105 transition-transform duration-300">
-        </div>
-        <div
-            class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-        </div>
-    </div>
-
-    <!-- Content -->
-    <div class="flex flex-col gap-2 p-4">
-        <h3
-            class="text-lg font-semibold text-surface-900 dark:text-surface-0 line-clamp-2 group-hover:text-primary transition-colors">
-            {{cocktail()?.title}}
-        </h3>
-        <div class="flex items-center gap-2">
-            <p-tag [value]="'Основа: ' + cocktail()?.base" />
+    <button type="button" (click)="onOpen.emit()"
+        [attr.aria-label]="'Открыть рецепт: ' + (cocktail()?.title || 'коктейль')"
+        class="group flex h-full w-full flex-col border-0 bg-transparent p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+        <!-- Image -->
+        <div class="relative aspect-[3/4] w-full overflow-hidden bg-surface-100 dark:bg-surface-800">
+            <img [src]="cocktailService.imageUrl(cocktail()?.img)" [alt]="cocktail()?.title || 'Коктейль'"
+                loading="lazy" decoding="async" width="480" height="640"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105" />
+            <div
+                class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            </div>
         </div>
 
-    </div>
-</div>
+        <!-- Content -->
+        <div class="flex w-full flex-col gap-2 p-4">
+            <h3
+                class="line-clamp-1 text-lg font-semibold text-surface-900 transition-colors group-hover:text-primary dark:text-surface-0">
+                {{cocktail()?.title}}
+            </h3>
+            <div class="flex min-w-0 items-center gap-2">
+                <p-tag [value]="'Основа: ' + cocktail()?.base" />
+            </div>
+            @if (availability(); as state) {
+            <div role="status" class="flex min-h-6 items-center gap-1 text-xs font-bold"
+                [class.text-green-700]="state.status === 'ready'"
+                [class.text-amber-700]="state.status === 'substitute' || state.status === 'incomplete'"
+                [class.text-surface-500]="state.status === 'missing'"
+                [class.dark:text-green-300]="state.status === 'ready'"
+                [class.dark:text-amber-300]="state.status === 'substitute' || state.status === 'incomplete'"
+                [class.dark:text-surface-400]="state.status === 'missing'">
+                <span class="material-symbols-rounded text-base" aria-hidden="true">
+                    {{state.status === 'ready' ? 'check_circle' : state.status === 'substitute' ? 'swap_horiz' : state.status === 'incomplete' ? 'rule' : 'shopping_cart'}}
+                </span>
+                <span>
+                    @if (state.status === 'ready') { Всё есть }
+                    @else if (state.status === 'substitute') { Есть замена }
+                    @else if (state.status === 'incomplete') { Состав проверить }
+                    @else { Нужно {{state.missingCount}} }
+                </span>
+            </div>
+            }
+        </div>
+    </button>
+
+</article>

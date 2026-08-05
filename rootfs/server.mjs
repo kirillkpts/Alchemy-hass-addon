@@ -8,8 +8,10 @@ const dataDir = process.env.DATA_DIR || '/data';
 const barPath = join(dataDir, 'bar.json');
 const bottlesPath = join(dataDir, 'bottles.json');
 const customCocktailsPath = join(dataDir, 'cocktails.json');
+const favoritesPath = join(dataDir, 'favorites.json');
 const optionsPath = join(dataDir, 'options.json');
 const imageDir = join(dataDir, 'cocktail-images');
+const writeQueues = new Map();
 
 const mimeTypes = {
   '.css': 'text/css; charset=utf-8',
@@ -58,6 +60,33 @@ async function readJsonBody(req) {
   const raw = Buffer.concat(chunks).toString('utf8');
   if (!raw) return {};
   return JSON.parse(raw);
+}
+
+async function withWriteLock(filePath, operation) {
+  const previous = writeQueues.get(filePath) || Promise.resolve();
+  let release;
+  const current = new Promise(resolve => { release = resolve; });
+  writeQueues.set(filePath, current);
+
+  await previous;
+  try {
+    return await operation();
+  } finally {
+    release();
+    if (writeQueues.get(filePath) === current) writeQueues.delete(filePath);
+  }
+}
+
+export async function writeJsonAtomic(filePath, payload) {
+  const temporaryPath = `${filePath}.tmp-${process.pid}-${Date.now()}`;
+  const content = JSON.stringify(payload, null, 2);
+
+  try {
+    await fs.writeFile(temporaryPath, content, 'utf8');
+    await fs.rename(temporaryPath, filePath);
+  } finally {
+    await fs.rm(temporaryPath, { force: true }).catch(() => undefined);
+  }
 }
 
 async function readOptions() {
@@ -135,9 +164,13 @@ function normalizeCocktail(raw) {
   const title = typeof raw?.title === 'string' ? raw.title.trim() : '';
   if (!title) throw new Error('Cocktail title is required');
 
-  const ingredients = Array.isArray(raw.ingredients)
-    ? raw.ingredients.map(normalizeIngredient).filter(Boolean)
-    : [];
+  const rawIngredients = Array.isArray(raw.ingredients) ? raw.ingredients : [];
+  const ingredients = rawIngredients.map(normalizeIngredient).filter(Boolean);
+  const declaredIncomplete = Number(raw.incompleteIngredients);
+  const incompleteIngredients = Math.max(
+    Number.isFinite(declaredIncomplete) ? declaredIncomplete : 0,
+    rawIngredients.length - ingredients.length,
+  );
 
   const steps = Array.isArray(raw.steps)
     ? raw.steps.filter(item => typeof item === 'string').map(item => item.trim()).filter(Boolean)
@@ -153,6 +186,7 @@ function normalizeCocktail(raw) {
     steps,
     img: typeof raw.img === 'string' ? raw.img.trim() : '',
     glass: typeof raw.glass === 'string' ? raw.glass.trim() : '',
+    incompleteIngredients: incompleteIngredients || undefined,
     source: typeof raw.source === 'string' ? raw.source.trim() : undefined,
   };
 }
@@ -168,10 +202,36 @@ async function readCustomCocktails() {
 
 async function writeCustomCocktails(cocktails) {
   await fs.mkdir(dataDir, { recursive: true });
-  await fs.writeFile(customCocktailsPath, JSON.stringify({
+  await writeJsonAtomic(customCocktailsPath, {
     cocktails,
     updatedAt: new Date().toISOString(),
-  }, null, 2), 'utf8');
+  });
+}
+
+function normalizeFavoriteIds(value) {
+  return Array.isArray(value)
+    ? [...new Set(value
+      .filter(item => typeof item === 'string')
+      .map(item => item.trim())
+      .filter(Boolean))].sort()
+    : [];
+}
+
+async function readFavorites() {
+  try {
+    const payload = JSON.parse(await fs.readFile(favoritesPath, 'utf8'));
+    return normalizeFavoriteIds(payload.favorites);
+  } catch {
+    return [];
+  }
+}
+
+async function writeFavorites(favorites) {
+  await fs.mkdir(dataDir, { recursive: true });
+  await writeJsonAtomic(favoritesPath, {
+    favorites,
+    updatedAt: new Date().toISOString(),
+  });
 }
 
 async function readBundledCocktails() {
@@ -786,13 +846,15 @@ async function handleCocktailsApi(req, res, cocktailId) {
         cocktail.description = await generateDescription(cocktail);
       }
 
-      const custom = await readCustomCocktails();
-      const next = [
-        ...custom.filter(item => item.id !== requestedId),
-        cocktail,
-      ].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+      await withWriteLock(customCocktailsPath, async () => {
+        const custom = await readCustomCocktails();
+        const next = [
+          ...custom.filter(item => item.id !== requestedId),
+          cocktail,
+        ].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
 
-      await writeCustomCocktails(next);
+        await writeCustomCocktails(next);
+      });
       sendJson(res, 200, { cocktail });
     } catch (error) {
       sendJson(res, 400, { error: error.message || 'Invalid cocktail payload' });
@@ -811,14 +873,16 @@ async function handleCocktailsApi(req, res, cocktailId) {
         cocktail.description = await generateDescription(cocktail);
       }
 
-      const custom = await readCustomCocktails();
-      const ids = new Set([...(await readBundledCocktails()).map(item => item.id), ...custom.map(item => item.id)]);
-      const baseId = cocktail.id;
-      let suffix = 2;
-      while (ids.has(cocktail.id)) cocktail.id = `${baseId}-${suffix++}`;
+      await withWriteLock(customCocktailsPath, async () => {
+        const custom = await readCustomCocktails();
+        const ids = new Set([...(await readBundledCocktails()).map(item => item.id), ...custom.map(item => item.id)]);
+        const baseId = cocktail.id;
+        let suffix = 2;
+        while (ids.has(cocktail.id)) cocktail.id = `${baseId}-${suffix++}`;
 
-      const next = [...custom, cocktail].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
-      await writeCustomCocktails(next);
+        const next = [...custom, cocktail].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+        await writeCustomCocktails(next);
+      });
       sendJson(res, 200, { cocktail });
     } catch (error) {
       sendJson(res, 400, { error: error.message || 'Invalid cocktail payload' });
@@ -944,10 +1008,34 @@ async function handleBarApi(req, res) {
         updatedAt: new Date().toISOString(),
       };
 
-      await fs.writeFile(barPath, JSON.stringify(payload, null, 2), 'utf8');
+      await withWriteLock(barPath, () => writeJsonAtomic(barPath, payload));
       sendJson(res, 200, payload);
     } catch {
       sendJson(res, 400, { error: 'Invalid bar inventory payload' });
+    }
+    return;
+  }
+
+  sendJson(res, 405, { error: 'Method not allowed' });
+}
+
+async function handleFavoritesApi(req, res) {
+  await fs.mkdir(dataDir, { recursive: true });
+
+  if (req.method === 'GET') {
+    sendJson(res, 200, { favorites: await readFavorites() });
+    return;
+  }
+
+  if (req.method === 'PUT') {
+    try {
+      const body = await readJsonBody(req);
+      const favorites = normalizeFavoriteIds(body.favorites);
+      const payload = { favorites, updatedAt: new Date().toISOString() };
+      await withWriteLock(favoritesPath, () => writeFavorites(favorites));
+      sendJson(res, 200, payload);
+    } catch {
+      sendJson(res, 400, { error: 'Invalid favorites payload' });
     }
     return;
   }
@@ -998,7 +1086,7 @@ async function handleBottlesApi(req, res) {
         updatedAt: new Date().toISOString(),
       };
 
-      await fs.writeFile(bottlesPath, JSON.stringify(payload, null, 2), 'utf8');
+      await withWriteLock(bottlesPath, () => writeJsonAtomic(bottlesPath, payload));
       sendJson(res, 200, payload);
     } catch {
       sendJson(res, 400, { error: 'Invalid bottles catalog payload' });
@@ -1048,6 +1136,11 @@ export const server = createServer(async (req, res) => {
 
     if (url.pathname === '/api/bottles' || url.pathname.endsWith('/api/bottles')) {
       await handleBottlesApi(req, res);
+      return;
+    }
+
+    if (url.pathname === '/api/favorites' || url.pathname.endsWith('/api/favorites')) {
+      await handleFavoritesApi(req, res);
       return;
     }
 

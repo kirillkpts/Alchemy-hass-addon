@@ -3,15 +3,46 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+    --alchemy-bg: #f6f2e9;
+    --alchemy-surface: #fffdf8;
+    --alchemy-surface-raised: #ffffff;
+    --alchemy-border: rgba(46, 39, 30, .14);
+    --alchemy-ink: #2e271e;
+    --alchemy-muted: #71685d;
+    --alchemy-accent: #d99118;
+    --alchemy-accent-strong: #a9670d;
+    --alchemy-success: #3f8d4d;
+    --alchemy-warning: #a66b11;
+    --alchemy-danger: #b75548;
+}
+
+.dark {
+    --alchemy-bg: #0d0d0c;
+    --alchemy-surface: #171715;
+    --alchemy-surface-raised: #22211e;
+    --alchemy-border: rgba(246, 242, 233, .14);
+    --alchemy-ink: #f6f2e9;
+    --alchemy-muted: #a7a197;
+    --alchemy-accent: #f4b83f;
+    --alchemy-accent-strong: #d99118;
+    --alchemy-success: #86c98d;
+    --alchemy-warning: #e4a94e;
+    --alchemy-danger: #e47d70;
+}
+
 
 @font-face {
     font-family: 'sans';
     src: url('../public/GoogleSansFlex-VariableFont.ttf');
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Material Symbols Rounded';
-    src: url('../public/MaterialSymbolsRounded.ttf');
+    src: url('../public/MaterialSymbolsRounded-subset.woff2') format('woff2');
+    /* Keep ligature names from flashing as visible text during cold start. */
+    font-display: block;
 }
 
 *,
@@ -29,16 +60,26 @@ html {
 body {
     width: 100%;
     max-width: 100%;
-    height: 100%;
+    min-height: 100dvh;
     margin: 0;
     overflow-x: hidden;
-    font-family: 'sans';
+    font-family: 'sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-size: 16px;
+    letter-spacing: -.005em;
     background-color: var(--p-surface-0);
     color: var(--p-surface-900);
     /* Darker text for better contrast */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+:where(h1, h2, h3) {
+    letter-spacing: -.025em;
+    text-wrap: balance;
+}
+
+:where(p) {
+    text-wrap: pretty;
 }
 
 app-root {
@@ -52,6 +93,47 @@ svg,
 canvas,
 video {
     max-width: 100%;
+}
+
+:where(button, a, input, select, textarea, [role='button']):focus-visible {
+    outline: 2px solid var(--alchemy-accent);
+    outline-offset: 3px;
+}
+
+:where(button, a, [role='button']) {
+    touch-action: manipulation;
+}
+
+.skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 100;
+    padding: .7rem 1rem;
+    border-radius: .75rem;
+    background: var(--p-surface-0);
+    color: var(--p-surface-950);
+    box-shadow: 0 12px 30px rgb(0 0 0 / .18);
+    pointer-events: none;
+    transform: translateY(-200%);
+    transition: transform 150ms ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.p-button.p-button-primary,
+.p-button.alchemy-primary-button {
+    --p-button-primary-color: var(--p-surface-950) !important;
+    --p-button-primary-hover-color: var(--p-surface-950) !important;
+    --p-button-primary-active-color: var(--p-surface-950) !important;
+    color: var(--p-surface-950) !important;
+}
+
+.p-dialog .p-dialog-close-button {
+    min-width: 44px !important;
+    min-height: 44px !important;
 }
 
 /* Dark mode background override */
@@ -68,7 +150,7 @@ body::before {
     top: 0;
     left: 0;
     width: 100vw;
-    height: 100vh;
+    height: 100dvh;
     background:
         radial-gradient(circle at 15% 50%, color-mix(in srgb, var(--p-primary-500), transparent 96%) 0%, transparent 25%),
         radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--p-primary-500), transparent 96%) 0%, transparent 25%);
@@ -96,6 +178,101 @@ body::before {
     line-height: 1;
     display: inline-block;
     vertical-align: middle;
+}
+
+.app-startup-shell {
+    display: grid;
+    min-height: 100dvh;
+    place-items: center;
+    padding: max(1.5rem, env(safe-area-inset-top)) 1rem max(1.5rem, env(safe-area-inset-bottom));
+    background: var(--p-surface-ground);
+}
+
+.app-startup-card {
+    width: min(100%, 22rem);
+    padding: 1.25rem;
+    border: 1px solid var(--alchemy-border);
+    border-radius: 1.75rem;
+    background: var(--p-surface-card);
+    box-shadow: 0 18px 50px rgb(46 39 30 / .12);
+}
+
+.app-startup-brand {
+    display: flex;
+    align-items: center;
+    gap: .875rem;
+}
+
+.app-startup-brand img {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: 0 0 auto;
+    border-radius: 1rem;
+    object-fit: cover;
+    box-shadow: 0 8px 20px rgb(46 39 30 / .16);
+}
+
+.app-startup-title {
+    margin: 0;
+    color: var(--p-surface-900);
+    font-size: 1.375rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+}
+
+.app-startup-subtitle,
+.app-startup-copy {
+    color: var(--p-surface-600);
+}
+
+.app-startup-subtitle {
+    margin: .125rem 0 0;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.app-startup-copy {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 1.5rem 0 .25rem;
+    font-size: .9375rem;
+    font-weight: 600;
+}
+
+.app-startup-copy p {
+    margin: 0;
+}
+
+.app-startup-progress {
+    width: 2.5rem;
+    height: .25rem;
+    flex: 0 0 auto;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--p-primary-200);
+}
+
+.app-startup-progress::after {
+    content: '';
+    display: block;
+    width: 45%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--p-primary-500);
+}
+
+.dark .app-startup-title {
+    color: var(--p-surface-0);
+}
+
+.dark .app-startup-subtitle,
+.dark .app-startup-copy {
+    color: var(--p-surface-400);
+}
+
+.dark .app-startup-progress {
+    background: var(--p-primary-900);
 }
 
 .filled {
@@ -149,7 +326,7 @@ body::before {
 }
 
 .animate-fade-in {
-    animation: fadeIn 0.8s ease-out forwards;
+    animation: fadeIn 220ms ease-out forwards;
 }
 
 .animate-slide-up {
@@ -332,5 +509,11 @@ body::before {
         animation-iteration-count: 1 !important;
         scroll-behavior: auto !important;
         transition-duration: 1ms !important;
+    }
+}
+
+@media (min-width: 900px) {
+    .mobile-bottom-nav {
+        display: none;
     }
 }

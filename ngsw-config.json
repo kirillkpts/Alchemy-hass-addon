@@ -10,13 +10,32 @@
         "files": [
           "/index.html",
           "/*.css",
-          "/*.js",
+          "/main*.js",
           "/*.ico",
           "/*.png",
-          "/*.webp",
+          "/*.webmanifest",
           "/*.ttf",
           "/media/*.ttf",
-          "/data/*.json",
+          "/data/*.json"
+        ]
+      }
+    },
+    {
+      "name": "javascript-chunks",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
+          "/chunk-*.js"
+        ]
+      }
+    },
+    {
+      "name": "cocktail-images",
+      "installMode": "lazy",
+      "updateMode": "lazy",
+      "resources": {
+        "files": [
           "/imgs/*.webp"
         ]
       }

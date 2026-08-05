@@ -10,6 +10,7 @@ export class ThemeService {
 
   // Signal to track dark mode state
   isDarkMode = signal<boolean>(false);
+  private systemThemeQuery?: MediaQueryList;
 
   constructor() {
     if (isPlatformBrowser(this.platformId)) {
@@ -26,14 +27,20 @@ export class ThemeService {
 
   private initializeTheme(): void {
     const savedTheme = localStorage.getItem(this.STORAGE_KEY);
+    this.systemThemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
     if (savedTheme !== null) {
       // Use saved preference
       this.isDarkMode.set(savedTheme === 'dark');
     } else {
       // Check system preference
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      this.isDarkMode.set(prefersDark);
+      this.isDarkMode.set(this.systemThemeQuery.matches);
+      const onSystemThemeChange = (event: MediaQueryListEvent) => {
+        if (localStorage.getItem(this.STORAGE_KEY) === null) {
+          this.isDarkMode.set(event.matches);
+        }
+      };
+      this.systemThemeQuery.addEventListener('change', onSystemThemeChange);
     }
   }
 
@@ -47,12 +54,12 @@ export class ThemeService {
         htmlElement.classList.remove('dark');
       }
 
-      // Save preference
-      localStorage.setItem(this.STORAGE_KEY, darkMode ? 'dark' : 'light');
     }
   }
 
   toggleTheme(): void {
-    this.isDarkMode.update(current => !current);
+    const next = !this.isDarkMode();
+    localStorage.setItem(this.STORAGE_KEY, next ? 'dark' : 'light');
+    this.isDarkMode.set(next);
   }
 }

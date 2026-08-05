@@ -5,7 +5,8 @@
 
 ## Контекст проекта
 
-- Название: Alchemy; Home Assistant slug — `alchemy_hass_addon`.
+- Название: Alchemy; имя add-on — `alchemy_hass_addon`; фактический Supervisor slug
+  на текущем Home Assistant — `local_alchemy_hass_addon`.
 - Цель: каталог коктейлей, подбор рецептов по домашнему бару, управление инвентарём
   и каталогом бутылок, добавление и импорт пользовательских коктейлей.
 - Основной стек и платформа: Angular 21.0.7, TypeScript strict, PrimeNG 21.1.1,
@@ -18,11 +19,13 @@
   production-сборкой `npm run build:addon`.
 - Команда сборки: `npm run build`; она увеличивает patch-версию в `config.yaml`,
   собирает приложение и создаёт пакет в `build/<version>/alchemy_hass_addon`.
-- Деплой в Home Assistant: `/addons/alchemy_hass_addon`, slug `alchemy_hass_addon`,
-  Ingress/internal port `4200`, прямой mapping `4200/tcp: null`; после деплоя проверить
-  `ha apps info alchemy_hass_addon --raw-json` и `ha apps logs alchemy_hass_addon`.
+- Деплой в Home Assistant: `/addons/alchemy_hass_addon`, Supervisor slug
+  `local_alchemy_hass_addon`, Ingress/internal port `4200`, прямой mapping
+  `4200/tcp: null`; после деплоя проверять `ha apps info local_alchemy_hass_addon
+  --raw-json` и `ha apps logs local_alchemy_hass_addon`.
 - Постоянные данные: `/data`; не копировать, не удалять и не заменять. Внутри хранятся
-  `bar.json`, `bottles.json`, `cocktails.json`, `options.json` и `cocktail-images/`.
+  `bar.json`, `bottles.json`, `cocktails.json`, `favorites.json`, `options.json` и
+  `cocktail-images/`.
 
 Перед началом работы замени все значения в квадратных скобках на реальные данные проекта или явно укажи `не применяется`. Незаполненный шаблон не считается готовым контрактом.
 
@@ -66,7 +69,8 @@
 - SSH user: `root`.
 - SSH key file: `$env:USERPROFILE\.ssh\flow-ha-codex` — локальный приватный ключ.
 - Remote app directory: `/addons/alchemy_hass_addon`.
-- Supervisor slug: `alchemy_hass_addon`.
+- Supervisor slug: `local_alchemy_hass_addon` (фактический slug live-инсталляции;
+  имя и каталог исходного add-on остаются `alchemy_hass_addon`).
 - Published port: `4200/tcp: null`; Ingress использует внутренний порт `4200`.
 - Persistent data: `/data` — не копировать, не удалять и не заменять при загрузке исходников.
 
@@ -85,16 +89,16 @@ if (-not (Test-Path -LiteralPath $keyPath -PathType Leaf)) { throw "SSH key file
 
 ### Обязательная последовательность
 
-1. Только после явного запроса пользователя: получить локальный deployment lock → проверка → сборка → упаковка → staging → загрузка → проверка staging → безопасная замена → `ha store reload` → `ha apps update alchemy_hass_addon` → post-deploy checks. Lock держи до окончания post-deploy checks и освобождай в `finally`.
+1. Только после явного запроса пользователя: получить локальный deployment lock → проверка → сборка → упаковка → staging → загрузка → проверка staging → безопасная замена → `ha store reload` → `ha apps update local_alchemy_hass_addon` → post-deploy checks. Lock держи до окончания post-deploy checks и освобождай в `finally`.
 2. Если lock уже занят другой сессией, остановись; не запускай параллельный деплой и не перезаписывай его staging.
 3. При ошибке проверки или сборки загрузку не выполнять. Загружать только свежий проверенный артефакт.
-4. После сборки извлеки версию из свежего артефакта и прочитай установленную версию через `ha apps info alchemy_hass_addon --raw-json`. Если новая версия не строго выше установленной (`build <= installed`), остановись до staging и загрузки. Одинаковая версия не считается обновлением.
+4. После сборки извлеки версию из свежего артефакта и прочитай установленную версию через `ha apps info local_alchemy_hass_addon --raw-json`. Если новая версия не строго выше установленной (`build <= installed`), остановись до staging и загрузки. Одинаковая версия не считается обновлением.
 5. Staging создавай только под `/addons/.alchemy_hass_addon-stage-*`; проверяй точный путь перед каждой заменой и удаляй только свой staging.
 6. Перед изменением схемы или поведения постоянных данных сначала создай стандартный Home Assistant backup и проверь успешный exit code, наличие backup и включение нужных `/data` в backup. Если backup невозможен или не подтверждён, остановись и запроси подтверждение риска.
 7. До удаления старой версии проверь staging и сохрани путь/артефакт для rollback. Не удаляй старую рабочую версию, пока новая не прошла staging-проверки.
-8. При любой ошибке после начала замены, включая саму замену, не трогай `/data` и восстанови предыдущую рабочую версию; если замена остановилась раньше, сначала проверь, что старая версия действительно цела. После rollback прочитай версию восстановленного артефакта, затем выполни `ha store reload` и `ha apps update alchemy_hass_addon`; проверь, что HA запустил именно эту восстановленную версию, а не ошибочную новую, и выполни те же `info`/`logs` checks. Если update снова выбирает ошибочную версию, rollback не считать успешным.
-9. После безопасной замены проверь `ha apps info alchemy_hass_addon --raw-json` и `ha apps logs alchemy_hass_addon`. Убедись в ожидаемой версии, состоянии `started`, значениях `protected` и AppArmor из конфигурации проекта, правильном port mapping и отсутствии ошибок в логах. Не отключай AppArmor только для обхода ошибки.
-10. `ha apps rebuild` не используй как обычный способ обновления версии: для локального исходника стандартный путь — `ha store reload` затем `ha apps update alchemy_hass_addon`. `rebuild` допускается только когда это отдельно требуется конкретному проекту или диагностике.
+8. При любой ошибке после начала замены, включая саму замену, не трогай `/data` и восстанови предыдущую рабочую версию; если замена остановилась раньше, сначала проверь, что старая версия действительно цела. После rollback прочитай версию восстановленного артефакта, затем выполни `ha store reload` и `ha apps update local_alchemy_hass_addon`; проверь, что HA запустил именно эту восстановленную версию, а не ошибочную новую, и выполни те же `info`/`logs` checks. Если update снова выбирает ошибочную версию, rollback не считать успешным.
+9. После безопасной замены проверь `ha apps info local_alchemy_hass_addon --raw-json` и `ha apps logs local_alchemy_hass_addon`. Убедись в ожидаемой версии, состоянии `started`, значениях `protected` и AppArmor из конфигурации проекта, правильном port mapping и отсутствии ошибок в логах. Не отключай AppArmor только для обхода ошибки.
+10. `ha apps rebuild` не используй как обычный способ обновления версии: для локального исходника стандартный путь — `ha store reload` затем `ha apps update local_alchemy_hass_addon`. `rebuild` допускается только когда это отдельно требуется конкретному проекту или диагностике.
 
 ## UI, данные и документация
 
@@ -112,6 +116,51 @@ if (-not (Test-Path -LiteralPath $keyPath -PathType Leaf)) { throw "SSH key file
 - для deploy-задачи подтверждены post-deploy состояние и логи;
 - в финале кратко указаны результат, изменённые файлы, проверки и оставшиеся ограничения.
 
+## Текущий подтверждённый статус — 2026-08-05
+
+- Live URL: `https://kyryloalchemy.duckdns.org/`.
+- Supervisor app `local_alchemy_hass_addon`: версия `2.0.10`, состояние `started`,
+  `protected: true`, AppArmor `default`, Ingress включён на внутреннем порту `4200`,
+  обновление не ожидается.
+- Read-only post-deploy smoke: `/health` — `200`; `/api/cocktails` — 113 записей,
+  `/api/bar` — 42 позиции, `/api/bottles` — 143 позиции,
+  `/api/favorites` — 2 записи. Проверенные строки логов не содержали
+  `error`/`exception`/`fatal` и имели ready-сигнал.
+- Browser acceptance на iPhone-подобных viewport `393×852` и `430×932` и на
+  desktop `1280×900`: горизонтального overflow нет; проверены PWA metadata,
+  mobile drawer, dialogs с Escape/focus restore, skip-link, фильтры Browse,
+  единственный mobile CTA Details и desktop sidebar.
+- `/data` и пользовательские данные при проверке не читались и не изменялись.
+- В рабочей папке есть Git-репозиторий; перед изменениями сохраняй текущие
+  незакоммиченные изменения и проверяй `git status`.
+
+## Остаток после аудита
+
+Первый iPhone-first foundation, redesign-срез и live-публикация завершены.
+Физическая iPhone-приёмка, отдельный content backlog и дополнительные UI-тесты
+убраны из текущего scope и не считаются оставшимися задачами.
+
+### Visual polish — локальный срез 2026-08-05
+
+- Today и Details получили портретную геометрию изображения: mobile `4:5`,
+  desktop Details `3:4`; изображения больше не живут в альбомном viewport.
+- Cold start теперь показывает один стабильный startup state и не монтирует
+  маршрут до завершения загрузки каталога, bottle catalog, favorites, бара и
+  критического icon-font.
+- Ligature icon-font использует `font-display: block`, поэтому его имена не
+  мелькают как текст; startup не использует Material Symbols до готовности шрифта.
+- Плотность и типографика выровнены: меньше чрезмерных отступов и desktop-заголовков,
+  добавлены стабильные переносы; декоративные пульсации удалены, fade-in сокращён
+  до `220ms`.
+- Кнопка `Приготовить` в Details больше не sticky: на mobile и desktop остаётся
+  одной обычной action-кнопкой в потоке документа и не перекрывает контент при scroll.
+- Локальный quality gate: `npm test` — 16/16, strict TypeScript, server syntax,
+  `git diff --check` и `npm run build:addon` — passed. Срез опубликован как
+  `2.0.10`; post-deploy smoke и свежая мобильная browser-проверка пройдены.
+
+Оставшихся обязательных задач по текущему аудиту нет. Следующая внешняя запись —
+только отдельный deploy нового среза после явного запроса пользователя.
+
 ## Проектные дополнения
 
 Добавляй сюда только правила, которые относятся именно к этому проекту:
@@ -123,8 +172,9 @@ if (-not (Test-Path -LiteralPath $keyPath -PathType Leaf)) { throw "SSH key file
   пользователя в Home Assistant.
 - `config.yaml` — источник версии add-on. `npm run build` изменяет его patch-версию;
   не запускай эту команду только ради проверки.
-- `rootfs/server.mjs` обслуживает `/health`, `/api/bar`, `/api/bottles`, `/api/cocktails`,
-  `/api/import/manual`, `/api/import/ai` и `/api/images`; при изменении этих API проверь
+- `rootfs/server.mjs` обслуживает `/health`, `/api/bar`, `/api/bottles`, `/api/favorites`,
+  `/api/cocktails`, `/api/import/manual`, `/api/import/ai` и `/api/images`; при изменении
+  этих API проверь
   вызывающие методы `CocktailService` и соответствующие Vitest-тесты.
 - OpenAI API key хранится только в настройках Home Assistant `/data/options.json` или
   переменной окружения; не помещай его в исходники, логи, prompts или build-артефакты.
@@ -136,5 +186,5 @@ if (-not (Test-Path -LiteralPath $keyPath -PathType Leaf)) { throw "SSH key file
   путь для этого add-on — `/addons/alchemy_hass_addon`.
 - Service worker может отдавать старый bundle; после сборки проверяй свежий артефакт и
   делай принудительное обновление браузера.
-- В текущей папке нет `.git`; не инициализируй репозиторий и не выполняй Git-операции,
-  требующие working tree, пока репозиторий не будет предоставлен отдельно.
+- В текущей папке есть `.git`; не выполняй destructive Git-операции без явного
+  запроса и всегда сохраняй незакоммиченные изменения пользователя.

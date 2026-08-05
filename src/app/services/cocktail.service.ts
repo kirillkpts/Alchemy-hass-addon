@@ -42,6 +42,16 @@ export interface CatalogReviewItem {
   aliases: string[];
 }
 
+export interface CocktailAvailability {
+  status: 'ready' | 'substitute' | 'missing' | 'incomplete';
+  matchedCount: number;
+  missingCount: number;
+  substitutionCount: number;
+  incompleteIngredients: number;
+  missingIngredients: string[];
+  substitutions: { required: string; substitute: string }[];
+}
+
 export interface IngredientCategory {
   key: string;
   label: string;
@@ -123,7 +133,7 @@ const CANONICAL_INGREDIENTS: CanonicalIngredient[] = [
   providedIn: 'root',
 })
 export class CocktailService {
-  private readonly cocktailsData = signal<CocktailModel[]>([...cocktails] as CocktailModel[]);
+  private readonly cocktailsData = signal<CocktailModel[]>(this.normalizeCocktails(cocktails as unknown[]));
   private readonly cocktailsErrorData = signal<string | undefined>(undefined);
   private readonly cocktailsSavingData = signal(false);
   private readonly barInventoryData = signal<Set<string>>(new Set<string>());
@@ -132,10 +142,23 @@ export class CocktailService {
   private readonly bottleCatalogData = signal<BottleCatalogItem[]>([]);
   private readonly bottleCatalogErrorData = signal<string | undefined>(undefined);
   private readonly bottleCatalogSavingData = signal(false);
+  private readonly favoritesErrorData = signal<string | undefined>(undefined);
+  private readonly favoritesSavingData = signal(false);
   private bottleCatalogLoaded = false;
   private bottleCatalogLoadPromise?: Promise<void>;
   private barInventoryLoaded = false;
   private barInventoryLoadPromise?: Promise<void>;
+  private favoritesLoaded = false;
+  private favoritesLoadPromise?: Promise<void>;
+  private barInventoryWriteQueue: Promise<void> = Promise.resolve();
+  private barInventoryWriteRevision = 0;
+  private barInventoryPendingWrites = 0;
+  private bottleCatalogWriteQueue: Promise<void> = Promise.resolve();
+  private bottleCatalogWriteRevision = 0;
+  private bottleCatalogPendingWrites = 0;
+  private favoritesWriteQueue: Promise<void> = Promise.resolve();
+  private favoritesWriteRevision = 0;
+  private favoritesPendingWrites = 0;
 
   // Performance caches
   private catalogMatchCache = new Map<string, { item: BottleCatalogItem; score: number } | undefined>();
@@ -152,6 +175,8 @@ export class CocktailService {
   bottleCatalog = computed(() => this.bottleCatalogData());
   bottleCatalogError = computed(() => this.bottleCatalogErrorData());
   bottleCatalogSaving = computed(() => this.bottleCatalogSavingData());
+  favoritesError = computed(() => this.favoritesErrorData());
+  favoritesSaving = computed(() => this.favoritesSavingData());
   bottleTypeOptions = INGREDIENT_CATEGORIES.map(category => ({
     key: category.key,
     label: category.label,
@@ -176,7 +201,7 @@ export class CocktailService {
         this.cocktailsData.set(this.normalizeCocktails(data.cocktails));
       }
     } catch {
-      this.cocktailsData.set([...cocktails] as CocktailModel[]);
+      this.cocktailsData.set(this.normalizeCocktails(cocktails as unknown[]));
       this.cocktailsErrorData.set('Не удалось загрузить пользовательские коктейли с сервера.');
     }
   }
@@ -303,6 +328,52 @@ export class CocktailService {
     }
   }
 
+  async loadFavorites(force = false): Promise<void> {
+    if (!force && this.favoritesLoaded) return;
+    if (!force && this.favoritesLoadPromise) return this.favoritesLoadPromise;
+
+    this.favoritesLoadPromise = this.loadFavoritesFromServer();
+    try {
+      await this.favoritesLoadPromise;
+    } finally {
+      this.favoritesLoadPromise = undefined;
+    }
+  }
+
+  private async loadFavoritesFromServer(): Promise<void> {
+    try {
+      this.favoritesErrorData.set(undefined);
+      const response = await fetch('api/favorites', { headers: { Accept: 'application/json' } });
+      if (!response.ok) throw new Error(`Favorites load failed: ${response.status}`);
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('Favorites load returned non-JSON response');
+      }
+
+      const data = await response.json() as { favorites?: unknown };
+      const serverFavorites = new Set(
+        Array.isArray(data.favorites)
+          ? data.favorites.filter((item): item is string => typeof item === 'string' && !!item.trim())
+          : [],
+      );
+      const localFavorites = new Set(this.savedCocktailsData());
+      const migrationKey = 'alchemy-favorites-synced';
+
+      if (localStorage.getItem(migrationKey) !== '1' && localFavorites.size > 0) {
+        const merged = new Set([...serverFavorites, ...localFavorites]);
+        this.setLocalFavorites(merged);
+        await this.enqueueFavoritesWrite(merged);
+        localStorage.setItem(migrationKey, '1');
+      } else {
+        this.setLocalFavorites(serverFavorites);
+        localStorage.setItem(migrationKey, '1');
+      }
+    } catch {
+      this.favoritesErrorData.set('Не удалось синхронизировать избранные рецепты. Оставляем локальный список.');
+    } finally {
+      this.favoritesLoaded = true;
+    }
+  }
+
   private async loadBottleCatalogFromServer(): Promise<void> {
     try {
       this.bottleCatalogErrorData.set(undefined);
@@ -380,8 +451,10 @@ export class CocktailService {
     this.barInventoryLoaded = true;
     this.barInventoryErrorData.set(undefined);
     this.barInventorySavingData.set(true);
+    const revision = ++this.barInventoryWriteRevision;
+    this.barInventoryPendingWrites++;
 
-    try {
+    const request = this.barInventoryWriteQueue.then(async () => {
       const response = await fetch('api/bar', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -391,11 +464,24 @@ export class CocktailService {
       if (!response.headers.get('content-type')?.includes('application/json')) {
         throw new Error('Bar inventory save returned non-JSON response');
       }
+    });
+    this.barInventoryWriteQueue = request.then(() => undefined, () => undefined);
+
+    try {
+      await request;
+      if (revision === this.barInventoryWriteRevision) {
+        this.barInventoryErrorData.set(undefined);
+      }
     } catch {
-      this.barInventoryData.set(previous);
-      this.barInventoryErrorData.set('Не удалось сохранить на сервере. Проверьте, что add-on запущен с новым API.');
+      if (revision === this.barInventoryWriteRevision) {
+        const current = this.barInventoryData();
+        const stillCurrent = current.size === next.length && next.every(item => current.has(item));
+        if (stillCurrent) this.barInventoryData.set(previous);
+        this.barInventoryErrorData.set('Не удалось сохранить на сервере. Проверьте, что add-on запущен с новым API.');
+      }
     } finally {
-      this.barInventorySavingData.set(false);
+      this.barInventoryPendingWrites--;
+      if (this.barInventoryPendingWrites === 0) this.barInventorySavingData.set(false);
     }
   }
 
@@ -419,8 +505,12 @@ export class CocktailService {
       .map(item => this.resolveInventoryName(item))
       .filter(Boolean);
     this.barInventoryData.set(new Set(cleanedInventory));
+    const inventoryChanged = previousInventory.size !== cleanedInventory.length
+      || [...previousInventory].some(item => !cleanedInventory.includes(item));
+    const revision = ++this.bottleCatalogWriteRevision;
+    this.bottleCatalogPendingWrites++;
 
-    try {
+    const request = this.bottleCatalogWriteQueue.then(async () => {
       const response = await fetch('api/bottles', {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -431,15 +521,22 @@ export class CocktailService {
         throw new Error('Bottle catalog save returned non-JSON response');
       }
 
-      if (cleanedInventory.length !== previousInventory.size) {
-        await this.setBarInventory(cleanedInventory);
-      }
+      if (inventoryChanged) await this.setBarInventory(cleanedInventory);
+    });
+    this.bottleCatalogWriteQueue = request.then(() => undefined, () => undefined);
+
+    try {
+      await request;
+      if (revision === this.bottleCatalogWriteRevision) this.bottleCatalogErrorData.set(undefined);
     } catch {
-      this.bottleCatalogData.set(previousCatalog);
-      this.barInventoryData.set(previousInventory);
-      this.bottleCatalogErrorData.set('Не удалось сохранить каталог бутылок на сервере.');
+      if (revision === this.bottleCatalogWriteRevision) {
+        this.bottleCatalogData.set(previousCatalog);
+        this.barInventoryData.set(previousInventory);
+        this.bottleCatalogErrorData.set('Не удалось сохранить каталог бутылок на сервере.');
+      }
     } finally {
-      this.bottleCatalogSavingData.set(false);
+      this.bottleCatalogPendingWrites--;
+      if (this.bottleCatalogPendingWrites === 0) this.bottleCatalogSavingData.set(false);
     }
   }
 
@@ -537,6 +634,21 @@ export class CocktailService {
     const title = typeof source.title === 'string' ? source.title.trim() : '';
     if (!title) return undefined;
 
+    const rawIngredients = Array.isArray(source.ingredients) ? source.ingredients : [];
+    const ingredients = rawIngredients
+      .filter(item => item && typeof item === 'object' && typeof item.name === 'string')
+      .map(item => ({
+        name: item.name.trim(),
+        amount: Number.isFinite(Number(item.amount)) ? Number(item.amount) : 0,
+        unit: typeof item.unit === 'string' ? item.unit.trim() : '',
+      }))
+      .filter(item => item.name);
+    const declaredIncomplete = Number(source.incompleteIngredients);
+    const incompleteIngredients = Math.max(
+      Number.isFinite(declaredIncomplete) ? declaredIncomplete : 0,
+      rawIngredients.length - ingredients.length,
+    );
+
     return {
       id: typeof source.id === 'string' && source.id.trim()
         ? source.id.trim()
@@ -544,22 +656,14 @@ export class CocktailService {
       title,
       description: typeof source.description === 'string' ? source.description.trim() : '',
       base: typeof source.base === 'string' ? source.base.trim() : '',
-      ingredients: Array.isArray(source.ingredients)
-        ? source.ingredients
-          .filter(item => item && typeof item === 'object' && typeof item.name === 'string')
-          .map(item => ({
-            name: item.name.trim(),
-            amount: Number.isFinite(Number(item.amount)) ? Number(item.amount) : 0,
-            unit: typeof item.unit === 'string' ? item.unit.trim() : '',
-          }))
-          .filter(item => item.name)
-        : [],
+      ingredients,
       garnish: typeof source.garnish === 'string' ? source.garnish.trim() : '',
       steps: Array.isArray(source.steps)
         ? source.steps.filter((item): item is string => typeof item === 'string').map(item => item.trim()).filter(Boolean)
         : [],
       img: typeof source.img === 'string' ? source.img.trim() : '',
       glass: typeof source.glass === 'string' ? source.glass.trim() : '',
+      incompleteIngredients: incompleteIngredients || undefined,
       source: typeof source.source === 'string' ? source.source.trim() : undefined,
     };
   }
@@ -595,6 +699,60 @@ export class CocktailService {
 
     this.inventoryMatchCache.set(cacheKey, result);
     return result;
+  }
+
+  getCocktailAvailability(cocktail: CocktailModel, inventory = this.barInventoryData()): CocktailAvailability {
+    let matchedCount = 0;
+    const missingIngredients: string[] = [];
+    const substitutions: { required: string; substitute: string }[] = [];
+
+    for (const ingredient of cocktail.ingredients) {
+      const match = this.getInventoryMatch(ingredient.name, inventory);
+      if (!match.matched) {
+        missingIngredients.push(ingredient.name);
+      } else {
+        matchedCount++;
+        if (match.substitute) {
+          substitutions.push({ required: ingredient.name, substitute: match.substitute });
+        }
+      }
+    }
+
+    return {
+      status: cocktail.incompleteIngredients
+        ? 'incomplete'
+        : missingIngredients.length > 0
+          ? 'missing'
+          : substitutions.length > 0 ? 'substitute' : 'ready',
+      matchedCount,
+      missingCount: missingIngredients.length,
+      substitutionCount: substitutions.length,
+      incompleteIngredients: cocktail.incompleteIngredients || 0,
+      missingIngredients,
+      substitutions,
+    };
+  }
+
+  getTodayCocktail(cocktails: CocktailModel[], inventory = this.barInventoryData()): CocktailModel | undefined {
+    if (cocktails.length === 0) return undefined;
+
+    const ready = cocktails.filter(cocktail => {
+      const availability = this.getCocktailAvailability(cocktail, inventory);
+      return availability.status !== 'missing'
+        && availability.status !== 'incomplete'
+        && availability.missingCount === 0;
+    });
+    const near = cocktails.filter(cocktail => {
+      const availability = this.getCocktailAvailability(cocktail, inventory);
+      return availability.status === 'missing'
+        && availability.missingCount === 1
+        && availability.missingIngredients.every(ingredient => this.isEasyBuyIngredient(ingredient));
+    });
+    const candidates = ready.length > 0 ? ready : near.length > 0 ? near : cocktails;
+    const today = new Date().toISOString().slice(0, 10);
+    let hash = 0;
+    for (const character of today) hash = Math.imul(31, hash) + character.charCodeAt(0);
+    return candidates[(hash >>> 0) % candidates.length];
   }
 
   getDisplayIngredientName(ingredient: string): string {
@@ -1008,19 +1166,55 @@ export class CocktailService {
     return new Set(ar)
   }
 
-  getCocktail(id: string): CocktailModel {
-    return this.cocktailsData().find(x => x.id == id)!
+  getCocktail(id: string): CocktailModel | undefined {
+    return this.cocktailsData().find(x => x.id === id);
   }
 
-  toggleSaveCocktail(id: string) {
-    const saved = new Set(this.savedCocktailsData())
-    if (saved.has(id)) {
-      saved.delete(id)
-    } else {
-      saved.add(id)
+  async toggleSaveCocktail(id: string): Promise<void> {
+    const previous = new Set(this.savedCocktailsData());
+    const next = new Set(previous);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+
+    this.setLocalFavorites(next);
+    this.favoritesSavingData.set(true);
+    const revision = ++this.favoritesWriteRevision;
+    this.favoritesPendingWrites++;
+    const request = this.enqueueFavoritesWrite(next);
+
+    try {
+      await request;
+      if (revision === this.favoritesWriteRevision) this.favoritesErrorData.set(undefined);
+    } catch {
+      if (revision === this.favoritesWriteRevision) {
+        this.setLocalFavorites(previous);
+        this.favoritesErrorData.set('Не удалось сохранить избранное на сервере.');
+      }
+    } finally {
+      this.favoritesPendingWrites--;
+      if (this.favoritesPendingWrites === 0) this.favoritesSavingData.set(false);
     }
-    localStorage.setItem('saved_cocktails', JSON.stringify([...saved]))
-    this.savedCocktailsData.set(saved)
+  }
+
+  private setLocalFavorites(favorites: Set<string>): void {
+    this.savedCocktailsData.set(new Set(favorites));
+    localStorage.setItem('saved_cocktails', JSON.stringify([...favorites]));
+  }
+
+  private enqueueFavoritesWrite(favorites: Set<string>): Promise<void> {
+    const request = this.favoritesWriteQueue.then(async () => {
+      const response = await fetch('api/favorites', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ favorites: [...favorites].sort((a, b) => a.localeCompare(b, 'ru')) }),
+      });
+      if (!response.ok) throw new Error(`Favorites save failed: ${response.status}`);
+      if (!response.headers.get('content-type')?.includes('application/json')) {
+        throw new Error('Favorites save returned non-JSON response');
+      }
+    });
+    this.favoritesWriteQueue = request.then(() => undefined, () => undefined);
+    return request;
   }
 
   formatIngredient(ing: IngredientModel): string {

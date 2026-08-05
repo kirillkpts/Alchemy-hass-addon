@@ -185,7 +185,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Crème de Violette",
         "amount": 1.0,
         "unit": "барная ложка"
       }
@@ -211,7 +211,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Honey Syrup",
         "amount": 2.0,
         "unit": "ч. л."
       },
@@ -346,7 +346,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Worcestershire Sauce",
         "amount": 2.0,
         "unit": "по вкусу"
       },
@@ -485,7 +485,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Curacao",
         "amount": 1.0,
         "unit": "барная ложка"
       },
@@ -495,12 +495,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Simple Syrup",
         "amount": 1.0,
         "unit": "барная ложка"
       },
       {
-        "name": "",
+        "name": "Aromatic Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -531,7 +531,7 @@
         "unit": "шт"
       },
       {
-        "name": "",
+        "name": "White Cane Sugar",
         "amount": 4.0,
         "unit": "ч. л."
       }
@@ -636,7 +636,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Orange Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -667,7 +667,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       },
@@ -789,7 +789,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Absinthe",
         "amount": 1.0,
         "unit": "по вкусу"
       }
@@ -886,7 +886,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Superfine Sugar",
         "amount": 2.0,
         "unit": "барная ложка"
       }
@@ -1224,7 +1224,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Italian Basil leaves",
         "amount": 10.0,
         "unit": "шт"
       }
@@ -1489,7 +1489,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Maraschino Luxardo",
         "amount": 5.0,
         "unit": "капли"
       },
@@ -1509,7 +1509,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Gengibre Slice",
         "amount": 1.0,
         "unit": "шт"
       }
@@ -1546,7 +1546,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Maraschino Luxardo",
         "amount": 1.0,
         "unit": "барная ложка"
       },
@@ -1597,7 +1597,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Sugar",
         "amount": 1.0,
         "unit": "ч. л."
       }
@@ -1904,7 +1904,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura Bitters",
         "amount": 1.0,
         "unit": "по вкусу"
       }
@@ -1966,12 +1966,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Maraschino Luxardo",
         "amount": 1.0,
         "unit": "барная ложка"
       },
       {
-        "name": "",
+        "name": "Orange Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -2064,12 +2064,12 @@
         "unit": "шт"
       },
       {
-        "name": "",
+        "name": "Powdered Sugar",
         "amount": 1.0,
         "unit": "ч. л."
       },
       {
-        "name": "",
+        "name": "Water",
         "amount": 2.0,
         "unit": "ч. л."
       }
@@ -2110,7 +2110,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Mint Leaves",
         "amount": 10.0,
         "unit": "шт"
       },
@@ -2146,12 +2146,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Mint Sprigs",
         "amount": 6.0,
         "unit": "шт"
       },
       {
-        "name": "",
+        "name": "White Cane Sugar",
         "amount": 2.0,
         "unit": "ч. л."
       },
@@ -2188,12 +2188,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Absinthe",
         "amount": 1.0,
         "unit": "ст. л."
       },
       {
-        "name": "",
+        "name": "Grenadine Syrup",
         "amount": 1.0,
         "unit": "ст. л."
       }
@@ -2351,7 +2351,7 @@
     "title": "Old Cuban",
     "ingredients": [
       {
-        "name": "",
+        "name": "Mint Leaves",
         "amount": 7.0,
         "unit": "шт"
       },
@@ -2371,7 +2371,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       },
@@ -2635,7 +2635,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Cloves",
         "amount": 3.0,
         "unit": "шт"
       }
@@ -2739,7 +2739,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Vanilla Sugar",
         "amount": 2.0,
         "unit": "барная ложка"
       },
@@ -2810,7 +2810,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura",
         "amount": 2.0,
         "unit": "капли"
       }
@@ -2860,12 +2860,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Orange Flower Water",
         "amount": 3.0,
         "unit": "по вкусу"
       },
       {
-        "name": "",
+        "name": "Vanilla Extract",
         "amount": 2.0,
         "unit": "капли"
       },
@@ -3011,7 +3011,7 @@
         "unit": "кубик"
       },
       {
-        "name": "",
+        "name": "Peychaud’s Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -3108,7 +3108,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Superfine Sugar",
         "amount": 1.0,
         "unit": "ч. л."
       },
@@ -3379,7 +3379,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       },
@@ -3467,7 +3467,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -3503,7 +3503,7 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Angostura Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -3637,17 +3637,17 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Maraschino Luxardo",
         "amount": 0.5,
         "unit": "барная ложка"
       },
       {
-        "name": "",
+        "name": "Absinthe",
         "amount": 0.25,
         "unit": "барная ложка"
       },
       {
-        "name": "",
+        "name": "Orange Bitters",
         "amount": 3.0,
         "unit": "по вкусу"
       }
@@ -3756,12 +3756,12 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Bénédictine",
         "amount": 1.0,
         "unit": "барная ложка"
       },
       {
-        "name": "",
+        "name": "Peychaud’s Bitters",
         "amount": 2.0,
         "unit": "по вкусу"
       }
@@ -3912,17 +3912,17 @@
         "unit": "мл"
       },
       {
-        "name": "",
+        "name": "Grenadine syrup",
         "amount": 1.0,
         "unit": "ч. л."
       },
       {
-        "name": "",
+        "name": "Angostura bitters",
         "amount": 1.0,
         "unit": "по вкусу"
       },
       {
-        "name": "",
+        "name": "Pernod",
         "amount": 6.0,
         "unit": "капли"
       }

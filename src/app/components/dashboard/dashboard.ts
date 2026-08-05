@@ -1,25 +1,81 @@
-import { Component, inject, signal, computed } from '@angular/core';
-import { ButtonModule } from 'primeng/button';
-import { TagModule } from 'primeng/tag';
-import { Router, RouterLink } from "@angular/router";
+import { Component, inject, signal, computed, OnDestroy } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from "@angular/router";
+import { Subscription } from 'rxjs';
 import { CocktailService } from '../../services/cocktail.service';
-import { CocktailModel } from '../../models/cocktail.model';
 import { Cocktail } from "../../common/cocktail/cocktail";
+import { AddCocktailDialog } from '../add-cocktail-dialog/add-cocktail-dialog';
+import { RouteStateService } from '../../services/route-state.service';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [ButtonModule, TagModule, RouterLink, Cocktail],
+  imports: [RouterLink, Cocktail, AddCocktailDialog],
   templateUrl: './dashboard.html',
   styles: ``,
 })
-export class Dashboard {
-  private cocktailService = inject(CocktailService)
-  
-  drinkofTheDay = computed(() => this.getDrinkOfTheDay(this.cocktailService.cocktails()))
-  random = signal<CocktailModel[]>([])
-  saved = this.cocktailService.savedCocktails
-
+export class Dashboard implements OnDestroy {
+  cocktailService = inject(CocktailService)
+  private routeState = inject(RouteStateService);
+  private activatedRoute = inject(ActivatedRoute);
   router = inject(Router)
+  private routeSubscription?: Subscription;
+  
+  drinkofTheDay = computed(() => this.cocktailService.getTodayCocktail(
+    this.cocktailService.cocktails(),
+    this.cocktailService.barInventory(),
+  ))
+  cocktailAvailability = computed(() => {
+    const drink = this.drinkofTheDay();
+    return drink ? this.cocktailService.getCocktailAvailability(drink) : undefined;
+  });
+  canMakeDrink = computed(() => {
+    return this.cocktailAvailability()?.missingCount === 0;
+  });
+  missingDrinkIngredients = computed(() => {
+    return this.cocktailAvailability()?.missingCount ?? 0;
+  });
+  heroStatus = computed(() => {
+    const availability = this.cocktailAvailability();
+    if (!availability) return 'Рецепты недоступны';
+    if (availability.status === 'incomplete') return 'Состав проверить';
+    if (availability.status === 'ready') return 'Готово сейчас';
+    if (availability.status === 'substitute') return 'Готово с заменой';
+    if (availability.missingCount === 1) return 'Докупить 1';
+    return 'Идея на сегодня';
+  });
+  shoppingSuggestion = computed(() => {
+    const candidates = this.cocktailService.cocktails()
+      .map(cocktail => ({ cocktail, availability: this.cocktailService.getCocktailAvailability(cocktail) }))
+      .filter(item => item.availability.missingCount === 1
+        && item.availability.missingIngredients.every(ingredient => this.cocktailService.isEasyBuyIngredient(ingredient)))
+      .sort((a, b) => a.cocktail.title.localeCompare(b.cocktail.title, 'ru'));
+    return candidates[0];
+  });
+  private shuffleSeed = signal(0)
+  random = computed(() => {
+    this.shuffleSeed();
+    const cocktails = [...this.cocktailService.cocktails()];
+    return cocktails.sort(() => 0.5 - Math.random()).slice(0, 4);
+  })
+  saved = this.cocktailService.savedCocktails
+  savedList = computed(() => {
+    const savedIds = this.saved();
+    return this.cocktailService.cocktails().filter(item => savedIds.has(item.id)).slice(0, 4);
+  });
+  addDialogVisible = signal(false);
+
+  constructor() {
+    this.routeSubscription = this.activatedRoute.queryParamMap.subscribe(params => {
+      if (params.get('action') !== 'add') return;
+
+      this.addDialogVisible.set(true);
+      void this.router.navigate([], {
+        relativeTo: this.activatedRoute,
+        queryParams: { action: null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    });
+  }
 
   greeting = computed(() => {
     const hour = new Date().getHours();
@@ -28,29 +84,7 @@ export class Dashboard {
     return 'Добрый вечер!';
   })
 
-  constructor() {
-    this.shuffle();
-  }
-
-  shuffle = () => {
-    const cocktails = [...this.cocktailService.cocktails()]
-    const shuffled = cocktails.sort(() => 0.5 - Math.random());
-    this.random.set(shuffled.slice(0, 4));
-  }
-
-  private hash(str: string): number {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) {
-      h = Math.imul(31, h) + str.charCodeAt(i);
-    }
-    return h >>> 0;
-  }
-
-  getDrinkOfTheDay(cocktails: CocktailModel[]): CocktailModel {
-    const today = new Date().toISOString().slice(0, 10);
-    const index = this.hash(today) % cocktails.length;
-    return cocktails[index];
-  }
+  shuffle = () => this.shuffleSeed.update(value => value + 1)
 
   goToDetails(id: string) {
     this.router.navigate(['browse', id])
@@ -58,6 +92,19 @@ export class Dashboard {
 
   toggleSave(id: string) {
     this.cocktailService.toggleSaveCocktail(id)
+  }
+
+  openAddDialog(): void {
+    this.addDialogVisible.set(true);
+  }
+
+  openInventory(): void {
+    this.routeState.patchMyBarState({ activeTab: 'inventory' });
+    void this.router.navigate(['/my-bar']);
+  }
+
+  ngOnDestroy(): void {
+    this.routeSubscription?.unsubscribe();
   }
 
 }
